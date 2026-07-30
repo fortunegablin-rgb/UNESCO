@@ -19,10 +19,9 @@ class Dashboard extends BaseDashboard
     public function getWidgets(): array
     {
         return [
-            ContentStatsOverview::class,
-            RecentContent::class,
-            QuickActions::class,
-            AccountWidget::class,
+            \App\Filament\Widgets\WelcomeWidget::class,
+            \App\Filament\Widgets\OnboardingGuideWidget::class,
+            \App\Filament\Widgets\QuickActions::class,
         ];
     }
 }

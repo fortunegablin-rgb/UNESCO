@@ -24,8 +24,9 @@ class PublicationResource extends Resource
     protected static ?string $model = Publication::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
+    protected static string|UnitEnum|null $navigationGroup = 'UNESCO Programs';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Publications';
+
 
     protected static ?int $navigationSort = 1;
 

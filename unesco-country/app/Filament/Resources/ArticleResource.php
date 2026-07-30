@@ -24,8 +24,9 @@ class ArticleResource extends Resource
     protected static ?string $model = Article::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
-
     protected static string|UnitEnum|null $navigationGroup = 'Content';
+
+
 
     protected static ?int $navigationSort = 2;
 

@@ -22,8 +22,9 @@ class CountryResource extends Resource
     protected static ?string $model = Country::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
+    protected static string|UnitEnum|null $navigationGroup = 'Organization';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Reference';
+
 
     protected static ?int $navigationSort = 1;
 

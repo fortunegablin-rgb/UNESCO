@@ -23,8 +23,9 @@ class PageResource extends Resource
     protected static ?string $model = Page::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
-
     protected static string|UnitEnum|null $navigationGroup = 'Content';
+
+
 
     protected static ?int $navigationSort = 1;
 

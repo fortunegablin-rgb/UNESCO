@@ -31,7 +31,8 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(url('/unesco-icon.png'))
             ->brandLogo(url('/unesco-icon.png'))
             ->colors([
-                'primary' => Color::Blue,
+                'primary' => Color::Indigo,
+                'gray' => Color::Slate,
             ])
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
