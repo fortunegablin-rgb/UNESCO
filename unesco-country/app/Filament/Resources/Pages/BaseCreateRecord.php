@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Spatie\Translatable\HasTranslations;
 
 class BaseCreateRecord extends CreateRecord
@@ -13,7 +14,7 @@ class BaseCreateRecord extends CreateRecord
     protected function handleRecordCreation(array $data): Model
     {
         $modelClass = static::getResource()::getModel();
-        $instance = new $modelClass();
+        $instance = new $modelClass;
 
         if (in_array(HasTranslations::class, class_uses_recursive($instance), true)) {
             foreach ($instance->getTranslatableAttributes() as $attribute) {
@@ -31,6 +32,18 @@ class BaseCreateRecord extends CreateRecord
                     $data[$attribute] = $translations;
                 }
             }
+        }
+
+        if ($instance->isFillable('slug') && empty($data['slug'])) {
+            $label = $data['title']['en'] ?? $data['name'] ?? 'content';
+            $base = substr(Str::slug(is_array($label) ? ($label['en'] ?? 'content') : $label), 0, 220) ?: 'content';
+            $slug = $base;
+            $suffix = 2;
+            // Include soft-deleted records because their slugs are still unique in the database.
+            while ($modelClass::withoutGlobalScopes()->where('slug', $slug)->exists()) {
+                $slug = $base.'-'.$suffix++;
+            }
+            $data['slug'] = $slug;
         }
 
         $record = new $modelClass($data);

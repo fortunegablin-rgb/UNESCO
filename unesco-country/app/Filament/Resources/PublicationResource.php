@@ -5,28 +5,30 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\PublicationResource\Pages;
 use App\Models\Publication;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\FileUpload;
-use Filament\Schemas\Schema;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
-use UnitEnum;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Filament\Resources\Resource;
+use UnitEnum;
 
 class PublicationResource extends Resource
 {
     protected static ?string $model = Publication::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
-    protected static string|UnitEnum|null $navigationGroup = 'UNESCO Programs';
 
-
+    protected static string|UnitEnum|null $navigationGroup = 'Publications';
 
     protected static ?int $navigationSort = 1;
 
@@ -70,6 +72,7 @@ class PublicationResource extends Resource
                             ->maxLength(255),
                         DatePicker::make('publication_date'),
                         Select::make('category')
+                            ->default('report')
                             ->options([
                                 'report' => 'Report',
                                 'newsletter' => 'Newsletter',
@@ -80,13 +83,23 @@ class PublicationResource extends Resource
                             ->maxLength(255)
                             ->helperText('ISBN number'),
                         TextInput::make('pages')
-                            ->numeric()
+                            ->integer()
+                            ->minValue(1)
                             ->helperText('Number of pages'),
                         FileUpload::make('cover_image')
+                            ->disk('public')
+                            ->directory('publications/covers')
+                            ->visibility('public')
+                            ->maxSize(10240)
                             ->image()
                             ->helperText('Cover image'),
                         FileUpload::make('file_path')
-                            ->helperText('PDF or document file'),
+                            ->disk('public')
+                            ->directory('publications/files')
+                            ->visibility('public')
+                            ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+                            ->maxSize(20480)
+                            ->helperText('PDF or Word document, up to 20 MB.'),
                     ])
                     ->columns(2),
             ]);
@@ -114,11 +127,11 @@ class PublicationResource extends Resource
                 //
             ])
             ->actions([
-                \Filament\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->bulkActions([
-                \Filament\Actions\BulkActionGroup::make([
-                    \Filament\Actions\DeleteBulkAction::make(),
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

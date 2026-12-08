@@ -1,3 +1,30 @@
+## UNESCO admin portal
+
+Sign in at `/admin`. Access requires an administrator account. Create or promote one from this directory:
+
+```bash
+php artisan migrate
+php artisan unesco:make-admin your@email.com
+php artisan storage:link
+npm run build
+```
+
+The command prompts for a password of at least 12 characters. There are no built-in production credentials.
+
+Use the dashboard to create articles, events, publications and programmes. The website content manager edits homepage copy, notices, leadership, galleries, image replacements and the chatbot setting. Save changes before leaving the editor. Article publishing requires a publication date; French translations are optional.
+
+Uploads use the public disk for article images and publication files. Website-editor uploads are stored under `public/images` and `public/videos`. Both locations must be writable. Keep the `public/storage` symlink when deploying.
+
+The editor accepts images up to 15 MB and videos up to 50 MB; publication documents accept PDF or Word files up to 20 MB. `public/.user.ini` sets PHP upload limits for hosts supporting per-directory configuration. Configure the web server request limit to at least 64 MB as well. For local testing with these upload limits, run from `public/`:
+
+```bash
+php -d upload_max_filesize=50M -d post_max_size=64M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+```
+
+Run `php artisan test` from the application directory for access, login, resource editing, uploads and website-save regression checks. Tests use an isolated in-memory database.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

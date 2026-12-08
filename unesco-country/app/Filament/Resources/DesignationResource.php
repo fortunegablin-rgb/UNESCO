@@ -20,9 +20,8 @@ class DesignationResource extends Resource
     protected static ?string $model = Designation::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
-    protected static string|UnitEnum|null $navigationGroup = 'UNESCO Programs';
 
-
+    protected static string|UnitEnum|null $navigationGroup = 'Reference';
 
     protected static ?int $navigationSort = 2;
 

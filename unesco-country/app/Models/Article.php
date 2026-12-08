@@ -5,9 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use Laravel\Scout\Searchable;
 use Spatie\Translatable\HasTranslations;
 
 class Article extends Model implements HasMedia
@@ -19,6 +19,7 @@ class Article extends Model implements HasMedia
         'excerpt',
         'content',
         'slug',
+        'featured_image',
         'category',
         'status',
         'published_at',

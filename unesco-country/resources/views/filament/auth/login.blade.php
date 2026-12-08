@@ -1,5 +1,5 @@
 <div class="min-h-screen flex">
-    <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-[#003DA5] via-[#0052CC] to-[#0072C6] items-center justify-center relative overflow-hidden">
+    <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-[#085E86] via-[#0A6E96] to-[#0C7CB0] items-center justify-center relative overflow-hidden">
         <div class="absolute inset-0">
             <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-white/5 rounded-full"></div>
             <div class="absolute bottom-[-15%] right-[-10%] w-[600px] h-[600px] bg-white/5 rounded-full"></div>
@@ -7,11 +7,13 @@
         </div>
 
         <div class="relative z-10 text-center text-white px-12 max-w-lg">
-            <img
-                src="{{ url('/unesco-icon.png') }}"
-                alt="UNESCO"
-                class="h-28 mx-auto mb-10 drop-shadow-lg"
-            >
+            <div class="mx-auto mb-10 flex h-36 w-36 items-center justify-center rounded-full bg-white shadow-xl ring-1 ring-white/40">
+                <img
+                    src="{{ url('/unesco-icon.png') }}"
+                    alt="UNESCO"
+                    class="h-24 w-auto"
+                >
+            </div>
             <h1 class="text-4xl font-bold mb-4 tracking-tight">
                 UNESCO Zimbabwe
             </h1>

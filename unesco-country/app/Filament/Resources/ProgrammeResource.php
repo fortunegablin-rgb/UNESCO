@@ -5,28 +5,31 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ProgrammeResource\Pages;
 use App\Models\Programme;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Select;
-use Filament\Schemas\Schema;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
-use UnitEnum;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Filament\Resources\Resource;
+use UnitEnum;
 
 class ProgrammeResource extends Resource
 {
     protected static ?string $model = Programme::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAcademicCap;
-    protected static string|UnitEnum|null $navigationGroup = 'UNESCO Programs';
 
-
+    protected static string|UnitEnum|null $navigationGroup = 'Content';
 
     protected static ?int $navigationSort = 3;
 
@@ -73,6 +76,8 @@ class ProgrammeResource extends Resource
                             ->maxLength(255)
                             ->helperText('Icon identifier'),
                         Repeater::make('themes')
+                            ->defaultItems(0)
+                            ->addActionLabel('Add a theme')
                             ->schema([
                                 TextInput::make('theme')
                                     ->label('Theme')
@@ -81,6 +86,7 @@ class ProgrammeResource extends Resource
                             ->columnSpanFull(),
                         Select::make('status')
                             ->label('Status')
+                            ->default('active')
                             ->options([
                                 'active' => 'Active',
                                 'archived' => 'Archived',
@@ -106,15 +112,16 @@ class ProgrammeResource extends Resource
                     ->dateTime()
                     ->sortable(),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->filters([
-                //
+                SelectFilter::make('status')->options(['active' => 'Active', 'archived' => 'Archived']),
             ])
             ->actions([
-                \Filament\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->bulkActions([
-                \Filament\Actions\BulkActionGroup::make([
-                    \Filament\Actions\DeleteBulkAction::make(),
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

@@ -1,108 +1,199 @@
 @extends('layouts.app')
 
-@section('title', 'Search - UNESCO Zimbabwe')
+@section('title', $query ? 'Search: ' . $query . ' — ZIMNATCOM for UNESCO' : 'Search — ZIMNATCOM for UNESCO')
+@section('meta_description', 'Search the Zimbabwe National Commission for UNESCO website for programmes, UNESCO designations, opportunities, publications and institutional information.')
 
 @section('content')
-    <section class="relative bg-[#003DA5] text-white py-20">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#003DA5] to-[#0072C6] opacity-90"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Search</h1>
-            <p class="text-xl text-blue-100 max-w-2xl mx-auto">Find articles, programmes, events, and publications.</p>
-        </div>
-    </section>
 
-    <section class="py-12 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <form action="{{ route('search', ['language' => $language]) }}" method="GET" class="mb-8">
-                <div class="flex gap-2">
-                    <input type="text" name="q" value="{{ $query }}" placeholder="Search..." autofocus
-                           class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#003DA5] focus:border-[#003DA5] outline-none text-gray-900">
-                    <button type="submit" class="bg-[#003DA5] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0072C6] transition-colors">
-                        Search
-                    </button>
+    <x-page-hero
+        eyebrow="Search"
+        title="Search this website"
+        lead="Find programmes, UNESCO designations, conventions, opportunities, news and institutional information."
+        :breadcrumbs="[['label' => 'Search']]"
+        size="compact">
+        <form action="{{ zim_url('search') }}" method="GET" role="search" class="mt-8 max-w-2xl">
+            <label for="search-input" class="sr-only">Search this website</label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <div class="flex flex-1 items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-4 backdrop-blur-sm">
+                    <x-ico name="search" class="h-4 w-4 shrink-0 text-gold-soft" />
+
+    {{-- Engraved stone surface --}}
+    <div class="stone-engraved">
+                    <input id="search-input" type="search" name="q" value="{{ $query }}" autofocus
+                           placeholder="Try “World Heritage”, “biosphere” or “O3 PLUS”"
+                           class="w-full border-0 bg-transparent py-3.5 text-[15px] text-white placeholder:text-white/45 focus:outline-none">
                 </div>
-            </form>
+                <button type="submit"
+                        class="focus-ring shrink-0 rounded-lg bg-white px-6 py-3.5 text-[14.5px] font-semibold text-navy transition-colors hover:bg-gold-tint">
+                    Search
+                </button>
+            </div>
+        </form>
+    </x-page-hero>
 
-            @if($query && strlen($query) >= 2)
-                <p class="text-gray-600 mb-6">{{ $totalResults }} result{{ $totalResults !== 1 ? 's' : '' }} for "{{ $query }}"</p>
+    <section class="bg-white/45 py-16 md:py-20">
+        <div class="shell">
+            @if ($query === '')
+                {{-- Empty state with suggestions --}}
+                <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div class="lg:col-span-5">
+                        <x-section-heading
+                            eyebrow="Where to start"
+                            title="Popular searches"
+                            lead="Select a topic to see related pages, programmes and designations." />
+                    </div>
+                    <div class="lg:col-span-7">
+                        <ul class="flex flex-wrap gap-2.5">
+                            @foreach ($suggestions as $suggestion)
+                                <li>
+                                    <a href="{{ zim_url('search', ['q' => $suggestion['query']]) }}"
+                                       class="focus-ring inline-flex items-center gap-2 rounded-full border border-stone-deep bg-stone px-4 py-2.5 text-[13.5px] font-medium text-slate-ink transition-colors hover:border-unesco/40 hover:text-unesco-deep">
+                                        <x-ico name="search" class="h-3.5 w-3.5 text-gold" />
+                                        {{ $suggestion['label'] }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
 
-                @if($articles->count())
-                    <div class="mb-8">
-                        <h2 class="text-xl font-bold text-[#003DA5] mb-4">News & Articles</h2>
-                        <div class="space-y-4">
-                            @foreach($articles as $article)
-                                <a href="{{ route('news.show', ['language' => $language, 'slug' => $article->slug]) }}" class="block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                                    <h3 class="font-bold text-gray-900 hover:text-[#003DA5]">{{ $article->getTranslation('title', app()->getLocale()) }}</h3>
-                                    <p class="text-gray-600 text-sm mt-1">{{ Str::limit(strip_tags($article->getTranslation('excerpt', app()->getLocale()) ?? $article->getTranslation('content', app()->getLocale())), 150) }}</p>
+                        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+                            @foreach ([
+                                ['label' => 'UNESCO Programmes', 'route' => 'programmes.index'],
+                                ['label' => 'UNESCO in Zimbabwe', 'route' => 'heritage.index'],
+                                ['label' => 'Opportunities', 'route' => 'opportunities'],
+                                ['label' => 'Publications and Resources', 'route' => 'publications.index'],
+                            ] as $link)
+                                <a href="{{ zim_url($link['route']) }}"
+                                   class="focus-ring group flex items-center justify-between gap-3 rounded-xl border border-stone-deep bg-white px-5 py-4 transition-colors hover:border-unesco/40">
+                                    <span class="font-serif text-[15px] font-semibold text-navy group-hover:text-unesco">{{ $link['label'] }}</span>
+                                    <x-ico name="arrow-right" class="h-4 w-4 text-gold transition-transform group-hover:translate-x-1" />
                                 </a>
                             @endforeach
                         </div>
                     </div>
-                @endif
-
-                @if($programmes->count())
-                    <div class="mb-8">
-                        <h2 class="text-xl font-bold text-[#003DA5] mb-4">Programmes</h2>
-                        <div class="space-y-4">
-                            @foreach($programmes as $programme)
-                                <a href="{{ route('programmes.show', ['language' => $language, 'slug' => $programme->slug]) }}" class="block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                                    <h3 class="font-bold text-gray-900 hover:text-[#003DA5]">{{ $programme->getTranslation('title', app()->getLocale()) }}</h3>
-                                    <p class="text-gray-600 text-sm mt-1">{{ Str::limit(strip_tags($programme->getTranslation('description', app()->getLocale())), 150) }}</p>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                @if($events->count())
-                    <div class="mb-8">
-                        <h2 class="text-xl font-bold text-[#003DA5] mb-4">Events</h2>
-                        <div class="space-y-4">
-                            @foreach($events as $event)
-                                <a href="{{ route('events.show', ['language' => $language, 'slug' => $event->slug]) }}" class="block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                                    <h3 class="font-bold text-gray-900 hover:text-[#003DA5]">{{ $event->getTranslation('title', app()->getLocale()) }}</h3>
-                                    <p class="text-gray-600 text-sm mt-1">{{ Str::limit(strip_tags($event->getTranslation('description', app()->getLocale())), 150) }}</p>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                @if($publications->count())
-                    <div class="mb-8">
-                        <h2 class="text-xl font-bold text-[#003DA5] mb-4">Publications</h2>
-                        <div class="space-y-4">
-                            @foreach($publications as $publication)
-                                <a href="{{ route('publications.show', ['language' => $language, 'slug' => $publication->slug]) }}" class="block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                                    <h3 class="font-bold text-gray-900 hover:text-[#003DA5]">{{ $publication->getTranslation('title', app()->getLocale()) }}</h3>
-                                    <p class="text-gray-600 text-sm mt-1">{{ Str::limit(strip_tags($publication->getTranslation('description', app()->getLocale())), 150) }}</p>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                @if($totalResults === 0)
-                    <div class="text-center py-12">
-                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                        <p class="text-gray-500 text-lg">No results found for "{{ $query }}".</p>
-                        <p class="text-gray-400 mt-2">Try different keywords or check your spelling.</p>
-                    </div>
-                @endif
-            @elseif($query)
-                <div class="text-center py-12">
-                    <p class="text-gray-500">Please enter at least 2 characters to search.</p>
                 </div>
             @else
-                <div class="text-center py-12">
-                    <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <p class="text-gray-500 text-lg">Enter a search term to find content across our site.</p>
+                <div class="flex flex-col gap-3 border-b border-stone-deep pb-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p class="eyebrow text-gold">Search results</p>
+                        <h2 class="mt-2 font-serif text-[1.6rem] font-semibold text-navy">
+                            {{ $totalResults }} {{ \Illuminate\Support\Str::plural('result', $totalResults) }} for “{{ $query }}”
+                        </h2>
+                    </div>
+                    <a href="{{ zim_url('search') }}" class="focus-ring link-quiet text-[14px]">New search</a>
                 </div>
+
+                @if ($totalResults === 0)
+                    <x-empty-state
+                        class="mt-10"
+                        title="No results found"
+                        body="Try a shorter or more general keyword — for example “heritage”, “education” or “culture”. You can also browse the programme directory."
+                        icon="search">
+                        <div class="mt-7 flex flex-wrap justify-center gap-3">
+                            <a href="{{ zim_url('programmes.index') }}"
+                               class="focus-ring inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
+                                Browse programmes
+                            </a>
+                            <a href="{{ zim_url('contact') }}"
+                               class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy/20 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-unesco hover:text-unesco-deep">
+                                Ask the Secretariat
+                            </a>
+                        </div>
+                    </x-empty-state>
+                @else
+                    {{-- Institutional content --}}
+                    @if (! empty($contentResults))
+                        <div class="mt-10">
+                            <p class="eyebrow text-slate-ink/50">On this website</p>
+                            <span class="mt-3 mb-6 block h-px w-10 bg-gold" aria-hidden="true"></span>
+
+                            <ul class="divide-y divide-stone-deep border-y border-stone-deep">
+                                @foreach ($contentResults as $result)
+                                    <li>
+                                        <a href="{{ $result['href'] }}"
+                                           class="focus-ring group grid gap-2 py-5 transition-colors hover:bg-stone/60 sm:grid-cols-12 sm:gap-6 sm:px-4">
+                                            <span class="sm:col-span-3">
+                                                <span class="eyebrow text-gold">{{ $result['kind'] }}</span>
+                                            </span>
+                                            <span class="sm:col-span-9">
+                                                <span class="block font-serif text-[1.1rem] leading-snug font-semibold text-navy group-hover:text-unesco">
+                                                    {{ $result['title'] }}
+                                                </span>
+                                                @if ($result['excerpt'])
+                                                    <span class="mt-1.5 block text-[14px] leading-relaxed text-slate-ink/75">
+                                                        {{ \Illuminate\Support\Str::limit($result['excerpt'], 190) }}
+                                                    </span>
+                                                @endif
+                                                <span class="mt-2 flex items-center gap-2 text-[13px] font-semibold text-unesco-deep">
+                                                    Open page
+                                                    <x-ico name="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    {{-- News --}}
+                    @if ($articles->isNotEmpty())
+                        <div class="mt-14">
+                            <p class="eyebrow text-slate-ink/50">News</p>
+                            <span class="mt-3 mb-6 block h-px w-10 bg-gold" aria-hidden="true"></span>
+                            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                @foreach ($articles as $article)
+                                    <x-card
+                                        :href="zim_url('news.show', ['slug' => $article->slug])"
+                                        :title="$article->title"
+                                        :eyebrow="ucfirst(str_replace('_', ' ', $article->category))"
+                                        :description="\Illuminate\Support\Str::limit(strip_tags((string) $article->excerpt), 140)"
+                                        cta="Read the article" />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    {{-- Events --}}
+                    @if ($events->isNotEmpty())
+                        <div class="mt-14">
+                            <p class="eyebrow text-slate-ink/50">Events</p>
+                            <span class="mt-3 mb-6 block h-px w-10 bg-gold" aria-hidden="true"></span>
+                            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                @foreach ($events as $event)
+                                    <x-card
+                                        :href="zim_url('events.show', ['slug' => $event->slug])"
+                                        :title="$event->title"
+                                        :eyebrow="ucfirst($event->event_type)"
+                                        :description="\Illuminate\Support\Str::limit(strip_tags((string) $event->description), 140)"
+                                        :meta="array_filter([$event->event_date?->format('j F Y'), $event->location])"
+                                        cta="Event details" />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    {{-- Publications --}}
+                    @if ($publications->isNotEmpty())
+                        <div class="mt-14">
+                            <p class="eyebrow text-slate-ink/50">Publications</p>
+                            <span class="mt-3 mb-6 block h-px w-10 bg-gold" aria-hidden="true"></span>
+                            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                @foreach ($publications as $publication)
+                                    <x-card
+                                        :href="zim_url('publications.show', ['slug' => $publication->slug])"
+                                        :title="$publication->title"
+                                        :eyebrow="ucfirst($publication->category)"
+                                        :description="\Illuminate\Support\Str::limit(strip_tags((string) $publication->description), 140)"
+                                        cta="View resource" />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                @endif
             @endif
         </div>
     </section>
+
+    </div>
+
 @endsection

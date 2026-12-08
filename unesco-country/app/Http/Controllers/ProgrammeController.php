@@ -2,28 +2,52 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Programme;
+use App\Models\Article;
+use App\Support\Site;
 use Illuminate\View\View;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ProgrammeController extends Controller
 {
+    /** Areas of competence hub. */
     public function index(): View
     {
-        $programmes = Programme::latest()->get();
-
-        return view('programmes.index', compact('programmes'));
+        return view('programmes.index', [
+            'sectors' => Site::sectors(),
+            'collections' => Site::collections(),
+        ]);
     }
 
-    public function show(string $slug): View
+    /** A single UNESCO programme sector. */
+    public function sector(string $sector): View
     {
-        $programme = Programme::where('slug', $slug)->firstOrFail();
+        $data = Site::sector($sector);
 
-        // Fetch latest 3 published articles (news/stories) related/general
-        $relatedNews = \App\Models\Article::published()
-            ->latest('published_at')
-            ->limit(3)
-            ->get();
+        if (! $data) {
+            throw new NotFoundHttpException('Unknown programme area.');
+        }
 
-        return view('programmes.show', compact('programme', 'relatedNews'));
+        return view('programmes.sector', [
+            'sector' => $data,
+            'otherSectors' => collect(Site::sectors())->except($sector)->values()->all(),
+        ]);
+    }
+
+    /** A single programme within a sector. */
+    public function show(string $sector, string $programme): View
+    {
+        $sectorData = Site::sector($sector);
+        $programmeData = Site::programme($sector, $programme);
+
+        if (! $sectorData || ! $programmeData) {
+            throw new NotFoundHttpException('Unknown programme.');
+        }
+
+        return view('programmes.show', [
+            'sector' => $sectorData,
+            'programme' => $programmeData,
+            'related' => collect($sectorData['programmes'])->except($programme)->take(3)->values()->all(),
+            'relatedArticles' => Article::published()->latest('published_at')->limit(3)->get(),
+        ]);
     }
 }

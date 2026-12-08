@@ -15,7 +15,7 @@ class ArticleResourceTest extends TestCase
 
     public function test_can_render_article_resource_index()
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
 
         $this->actingAs($admin)
             ->get(ArticleResource::getUrl('index'))
@@ -24,7 +24,7 @@ class ArticleResourceTest extends TestCase
 
     public function test_can_render_article_resource_create()
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
 
         $this->actingAs($admin)
             ->get(ArticleResource::getUrl('create'))
@@ -33,7 +33,7 @@ class ArticleResourceTest extends TestCase
 
     public function test_can_create_article()
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
 
         Livewire::actingAs($admin)
             ->test(ArticleResource\Pages\CreateArticle::class)

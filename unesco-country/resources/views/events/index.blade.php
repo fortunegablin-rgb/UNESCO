@@ -1,128 +1,174 @@
 @extends('layouts.app')
 
-@section('title', 'Events - UNESCO Zimbabwe')
-@section('meta_description', 'Conferences, workshops, webinars, and meetings hosted by UNESCO Zimbabwe shaping the future of education and development in Southern Africa.')
-@section('og_title', 'Events - UNESCO Zimbabwe')
-@section('og_description', 'Upcoming conferences, workshops, and events from UNESCO Zimbabwe.')
+@section('title', 'Events Calendar — ZIMNATCOM for UNESCO')
+@section('meta_description', 'Upcoming meetings, workshops, conferences, commemorations and UNESCO international days coordinated through the Zimbabwe National Commission for UNESCO.')
+
+@php
+    $eventsContent = zim_content('events');
+    $activeType = request()->query('type');
+    $types = [
+        'conference' => 'Conferences',
+        'workshop' => 'Workshops',
+        'webinar' => 'Webinars',
+        'meeting' => 'Meetings',
+    ];
+    $upcoming = $events->filter(fn ($e) => $e->event_date && $e->event_date->isFuture());
+    $past = $events->filter(fn ($e) => ! $e->event_date || $e->event_date->isPast());
+@endphp
 
 @section('content')
-    <!-- Hero Section -->
-    <section class="relative bg-[#003DA5] text-white py-20">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#003DA5] to-[#0072C6] opacity-90"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Events</h1>
-            <p class="text-xl text-blue-100 max-w-2xl mx-auto">Conferences, workshops, webinars, and meetings shaping the future of Southern Africa.</p>
-        </div>
-    </section>
 
-    <!-- Filter Tabs -->
-    <section class="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex overflow-x-auto py-4 space-x-1">
-                @php
-                    $currentType = request('type');
-                @endphp
-                <a href="{{ route('events.index') }}" class="px-6 py-2 {{ !$currentType ? 'bg-[#003DA5] text-white' : 'bg-gray-100 text-gray-700 hover:bg-[#E8F4FD] hover:text-[#003DA5]' }} text-sm font-semibold rounded-full whitespace-nowrap transition-colors font-medium">
-                    All
-                </a>
-                <a href="{{ route('events.index', ['type' => 'conference']) }}" class="px-6 py-2 {{ $currentType === 'conference' ? 'bg-[#003DA5] text-white' : 'bg-gray-100 text-gray-700 hover:bg-[#E8F4FD] hover:text-[#003DA5]' }} text-sm font-semibold rounded-full whitespace-nowrap transition-colors font-medium">
-                    Conferences
-                </a>
-                <a href="{{ route('events.index', ['type' => 'workshop']) }}" class="px-6 py-2 {{ $currentType === 'workshop' ? 'bg-[#003DA5] text-white' : 'bg-gray-100 text-gray-700 hover:bg-[#E8F4FD] hover:text-[#003DA5]' }} text-sm font-semibold rounded-full whitespace-nowrap transition-colors font-medium">
-                    Workshops
-                </a>
-                <a href="{{ route('events.index', ['type' => 'webinar']) }}" class="px-6 py-2 {{ $currentType === 'webinar' ? 'bg-[#003DA5] text-white' : 'bg-gray-100 text-gray-700 hover:bg-[#E8F4FD] hover:text-[#003DA5]' }} text-sm font-semibold rounded-full whitespace-nowrap transition-colors font-medium">
-                    Webinars
-                </a>
-                <a href="{{ route('events.index', ['type' => 'meeting']) }}" class="px-6 py-2 {{ $currentType === 'meeting' ? 'bg-[#003DA5] text-white' : 'bg-gray-100 text-gray-700 hover:bg-[#E8F4FD] hover:text-[#003DA5]' }} text-sm font-semibold rounded-full whitespace-nowrap transition-colors font-medium">
-                    Meetings
-                </a>
+    <x-page-hero
+        eyebrow="Events Calendar"
+        title="Events"
+        :lead="$eventsContent['lead']"
+        :breadcrumbs="[['label' => 'Events']]" />
+
+    <x-section-nav />
+
+    {{-- Engraved stone surface --}}
+    <div class="stone-engraved">
+
+    {{-- Listing requirements --}}
+    <section class="bg-white/45 py-14 md:py-16">
+        <div class="shell">
+            <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+                <div class="lg:col-span-7">
+                    <p class="eyebrow text-gold">How events are listed</p>
+                    <span class="mt-3 mb-4 block h-px w-10 bg-gold/50" aria-hidden="true"></span>
+                    <p class="text-[15.5px] leading-relaxed text-slate-ink/85">{{ $eventsContent['fields_heading'] }}:</p>
+                    <ul class="mt-4 grid gap-x-8 sm:grid-cols-2">
+                        @foreach ($eventsContent['fields'] as $field)
+                            <li class="flex items-start gap-2.5 border-b border-stone-deep py-2.5 text-[14px] text-slate-ink">
+                                <x-ico name="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-unesco" />
+                                {{ $field }}
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <p class="eyebrow text-slate-ink/50">Filter by type</p>
+                    <span class="mt-3 mb-4 block h-px w-10 bg-gold" aria-hidden="true"></span>
+                    <nav class="flex flex-wrap gap-2" aria-label="Event types">
+                        <a href="{{ zim_url('events.index') }}"
+                           @if (! $activeType) aria-current="page" @endif
+                           class="focus-ring rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors {{ ! $activeType ? 'bg-navy text-white' : 'border border-stone-deep bg-white text-slate-ink/80 hover:border-unesco/40 hover:text-unesco-deep' }}">
+                            All events
+                        </a>
+                        @foreach ($types as $key => $label)
+                            <a href="{{ zim_url('events.index', ['type' => $key]) }}"
+                               @if ($activeType === $key) aria-current="page" @endif
+                               class="focus-ring rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors {{ $activeType === $key ? 'bg-navy text-white' : 'border border-stone-deep bg-white text-slate-ink/80 hover:border-unesco/40 hover:text-unesco-deep' }}">
+                                {{ $label }}
+                            </a>
+                        @endforeach
+                    </nav>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Events List -->
-    <section class="py-16 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="space-y-6">
-                @forelse($events as $event)
-                    @php
-                        // Format the date parts
-                        $eventDate = $event->event_date;
-                        $day = $eventDate ? \Carbon\Carbon::parse($eventDate)->format('d') : '';
-                        $month = $eventDate ? strtoupper(\Carbon\Carbon::parse($eventDate)->format('M')) : '';
-                        $year = $eventDate ? \Carbon\Carbon::parse($eventDate)->format('Y') : '';
-                        
-                        // Select color based on event type
-                        $typeColors = [
-                            'conference' => 'bg-[#003DA5]',
-                            'workshop' => 'bg-[#0072C6]',
-                            'webinar' => 'bg-[#00A5E0]',
-                            'meeting' => 'bg-purple-600',
-                        ];
-                        $bgColor = $typeColors[$event->event_type] ?? 'bg-[#003DA5]';
-                    @endphp
-                    <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow">
-                        <div class="flex flex-col md:flex-row">
-                            <div class="md:w-48 {{ $bgColor }} text-white p-6 flex flex-col items-center justify-center flex-shrink-0">
-                                <span class="text-3xl font-bold">{{ $day }}</span>
-                                <span class="text-blue-100 text-sm font-semibold">{{ $month }}</span>
-                                <span class="text-blue-200 text-xs mt-1">{{ $year }}</span>
-                            </div>
-                            <div class="p-6 flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-2">
-                                    <span class="bg-[#E8F4FD] text-[#003DA5] text-xs font-semibold px-2 py-1 rounded">
-                                        {{ ucfirst($event->event_type) }}
-                                    </span>
-                                    <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded">
-                                        {{ ucfirst($event->status) }}
-                                    </span>
-                                </div>
-                                <h3 class="text-xl font-bold text-gray-900 mb-2 hover:text-[#003DA5] transition-colors">
-                                    <a href="{{ route('events.show', ['slug' => $event->slug]) }}">{{ $event->title }}</a>
-                                </h3>
-                                <p class="text-gray-600 text-sm mb-3">{{ $event->description }}</p>
-                                <div class="flex flex-wrap items-center text-sm text-gray-500 space-x-4">
-                                    @if($event->location)
-                                        <span class="flex items-center">
-                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            </svg>
-                                            {{ $event->location }}
-                                        </span>
-                                    @endif
-                                </div>
+    {{-- Events --}}
+    <section class="border-t border-stone-deep bg-white/45 py-16 md:py-20">
+        <div class="shell">
+            @if ($events->isNotEmpty())
+                <div class="space-y-14">
+                    {{-- Upcoming --}}
+                    @if ($upcoming->isNotEmpty())
+                        <div>
+                            <x-section-heading eyebrow="Coming up" title="Upcoming events" rule />
+                            <ul class="mt-8 divide-y divide-stone-deep border-y border-stone-deep">
+                                @foreach ($upcoming as $event)
+                                    <li>
+                                        <a href="{{ zim_url('events.show', ['slug' => $event->slug]) }}"
+                                           class="focus-ring group grid gap-6 py-7 transition-colors hover:bg-stone/60 lg:grid-cols-12 lg:gap-10 lg:px-4">
+                                            <div class="lg:col-span-2">
+                                                <span class="flex w-20 flex-col items-center justify-center rounded-xl border border-stone-deep bg-stone py-3 text-center">
+                                                    <span class="text-[11px] font-bold tracking-wider text-gold uppercase">{{ $event->event_date?->format('M') }}</span>
+                                                    <span class="font-serif text-2xl leading-none font-semibold text-navy">{{ $event->event_date?->format('j') }}</span>
+                                                    <span class="mt-1 text-[11px] text-slate-ink/55">{{ $event->event_date?->format('Y') }}</span>
+                                                </span>
+                                            </div>
+
+                                            <div class="lg:col-span-7">
+                                                <span class="eyebrow text-gold">{{ ucfirst($event->event_type) }}</span>
+                                                <h3 class="mt-2 font-serif text-[1.2rem] leading-snug font-semibold text-navy group-hover:text-unesco">
+                                                    {{ $event->title }}
+                                                </h3>
+                                                @if ($event->description)
+                                                    <p class="mt-2.5 text-[14.5px] leading-relaxed text-slate-ink/80">
+                                                        {{ \Illuminate\Support\Str::limit(strip_tags((string) $event->description), 180) }}
+                                                    </p>
+                                                @endif
+                                            </div>
+
+                                            <div class="lg:col-span-3">
+                                                @if ($event->location)
+                                                    <p class="flex items-center gap-2 text-[13.5px] text-slate-ink/70">
+                                                        <x-ico name="pin" class="h-3.5 w-3.5 text-gold" />
+                                                        {{ $event->location }}
+                                                    </p>
+                                                @endif
+                                                @if ($event->event_end_date)
+                                                    <p class="mt-2 flex items-center gap-2 text-[13.5px] text-slate-ink/70">
+                                                        <x-ico name="calendar" class="h-3.5 w-3.5 text-gold" />
+                                                        Ends {{ $event->event_end_date->format('j F Y') }}
+                                                    </p>
+                                                @endif
+                                                <span class="mt-4 inline-flex items-center gap-2 text-[13.5px] font-semibold text-unesco-deep">
+                                                    Event details
+                                                    <x-ico name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                                </span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    {{-- Past --}}
+                    @if ($past->isNotEmpty())
+                        <div>
+                            <x-section-heading eyebrow="Archive" title="Past events" rule />
+                            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                @foreach ($past as $event)
+                                    <x-card
+                                        :href="zim_url('events.show', ['slug' => $event->slug])"
+                                        :title="$event->title"
+                                        :eyebrow="ucfirst($event->event_type)"
+                                        :description="\Illuminate\Support\Str::limit(strip_tags((string) $event->description), 140)"
+                                        :meta="array_filter([$event->event_date?->format('j F Y'), $event->location])"
+                                        cta="Event details" />
+                                @endforeach
                             </div>
                         </div>
-                    </div>
-                @empty
-                    <div class="text-center py-12 bg-white rounded-xl shadow-sm border border-gray-100">
-                        <p class="text-gray-500 text-lg">No events found in this category.</p>
-                    </div>
-                @endforelse
-            </div>
+                    @endif
+                </div>
 
-            <!-- Pagination -->
-            <div class="mt-12 flex justify-center">
-                {{ $events->links() }}
-            </div>
+                <div class="mt-12">{{ $events->links() }}</div>
+            @else
+                <x-empty-state
+                    title="No events are currently listed"
+                    body="The ZIMNATCOM Events Calendar publishes upcoming meetings, workshops, conferences, commemorations and UNESCO international days as they are confirmed by the Secretariat."
+                    icon="calendar">
+                    <div class="mt-7 flex flex-wrap justify-center gap-3">
+                        <a href="{{ zim_url('news.index') }}"
+                           class="focus-ring inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
+                            Visit the News Centre
+                            <x-ico name="arrow-right" class="h-4 w-4" />
+                        </a>
+                        <a href="{{ zim_url('programmes.index') }}"
+                           class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy/20 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-unesco hover:text-unesco-deep">
+                            Explore programmes
+                        </a>
+                    </div>
+                </x-empty-state>
+            @endif
         </div>
     </section>
 
-    <!-- Calendar CTA -->
-    <section class="py-16 bg-[#003DA5] text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold mb-4">Never Miss an Event</h2>
-            <p class="text-blue-100 max-w-2xl mx-auto mb-8">Subscribe to our events calendar to stay informed about upcoming conferences, workshops, and webinars.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#" class="bg-white text-[#003DA5] font-semibold py-3 px-8 rounded-lg hover:bg-blue-50 transition-colors">
-                    Subscribe to Calendar
-                </a>
-                <a href="{{ route('contact', ['language' => $language]) }}" class="border-2 border-white text-white font-semibold py-3 px-8 rounded-lg hover:bg-white/10 transition-colors">
-                    Suggest an Event
-                </a>
-            </div>
-        </div>
-    </section>
+    </div>
+
 @endsection

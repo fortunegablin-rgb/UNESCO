@@ -3,41 +3,70 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
-use App\Models\Programme;
 use App\Models\Event;
 use App\Models\Publication;
+use App\Support\Site;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class SearchController extends Controller
 {
-    public function index(Request $request)
+    /**
+     * Search across the institutional content published in config/zimnatcom.php
+     * plus any news, events and publications held in the database.
+     */
+    public function index(Request $request): View
     {
-        $query = $request->input('q', '');
+        $query = trim((string) $request->input('q', ''));
+
+        $contentResults = Site::search($query);
 
         $articles = collect();
-        $programmes = collect();
         $events = collect();
         $publications = collect();
 
-        if (strlen($query) >= 2) {
-            $articles = Article::search($query)->take(5)->get()
-                ->filter(fn ($a) => $a->status === 'published');
-            $programmes = Programme::search($query)->take(5)->get()
-                ->filter(fn ($p) => $p->status === 'active');
-            $events = Event::search($query)->take(5)->get()
-                ->filter(fn ($e) => $e->status === 'published');
-            $publications = Publication::search($query)->take(5)->get();
-        }
+        if (mb_strlen($query) >= 2) {
+            $articles = Article::published()
+                ->where(function ($q) use ($query) {
+                    $q->where('title', 'like', "%{$query}%")
+                        ->orWhere('excerpt', 'like', "%{$query}%")
+                        ->orWhere('content', 'like', "%{$query}%");
+                })
+                ->latest('published_at')
+                ->limit(10)
+                ->get();
 
-        $results = $articles->concat($programmes)->concat($events)->concat($publications);
+            $events = Event::where('title', 'like', "%{$query}%")
+                ->orWhere('description', 'like', "%{$query}%")
+                ->orWhere('location', 'like', "%{$query}%")
+                ->orderByDesc('event_date')
+                ->limit(10)
+                ->get();
+
+            $publications = Publication::where('title', 'like', "%{$query}%")
+                ->orWhere('description', 'like', "%{$query}%")
+                ->orWhere('author', 'like', "%{$query}%")
+                ->latest('publication_date')
+                ->limit(10)
+                ->get();
+        }
 
         return view('search', [
             'query' => $query,
+            'contentResults' => $contentResults,
             'articles' => $articles,
-            'programmes' => $programmes,
             'events' => $events,
             'publications' => $publications,
-            'totalResults' => $results->count(),
+            'totalResults' => count($contentResults) + $articles->count() + $events->count() + $publications->count(),
+            'suggestions' => [
+                ['label' => 'World Heritage', 'query' => 'World Heritage'],
+                ['label' => 'Biosphere reserves', 'query' => 'biosphere'],
+                ['label' => 'Intangible cultural heritage', 'query' => 'intangible'],
+                ['label' => 'Opportunities', 'query' => 'opportunities'],
+                ['label' => 'Education', 'query' => 'education'],
+                ['label' => 'O3 PLUS', 'query' => 'O3 PLUS'],
+                ['label' => 'Chimanimani', 'query' => 'Chimanimani'],
+            ],
         ]);
     }
 }

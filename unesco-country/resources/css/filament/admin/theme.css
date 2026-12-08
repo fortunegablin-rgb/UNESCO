@@ -6,8 +6,71 @@
 @source '../../../../vendor/filament/**/*.blade.php';
 
 @theme {
-    --color-unesco-blue: #0072C6;
-    --color-unesco-dark: #003DA5;
-    --color-unesco-light: #E8F4FD;
+    --color-unesco-blue: #0C7CB0;
+    --color-unesco-dark: #0A6E96;
+    --color-unesco-light: #E9F9FF;
     --color-unesco-gray: #F5F5F5;
 }
+
+/* A calm publishing workspace, with UNESCO blue as the primary accent. */
+.fi-body { background: #f3f6fa; }
+.fi-topbar { border-bottom: 1px solid #e2e8f0; }
+.fi-sidebar { background: #fff; border-right: 1px solid #e2e8f0; }
+.fi-sidebar-header { border-bottom: 1px solid #edf2f7; }
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn { box-shadow: inset 3px 0 #0a6e96; }
+.fi-header-heading { letter-spacing: -.035em; }
+.fi-section, .fi-ta, .fi-wi-stats-overview-stat { box-shadow: 0 3px 18px rgb(15 23 42 / 3%); }
+.fi-section-header { border-bottom: 1px solid #edf2f7; }
+.admin-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.admin-shortcut { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: .85rem; transition: background .15s, border-color .15s; }
+.admin-shortcut:hover { background: #f0f9ff; border-color: #8bc6dc; }
+.admin-shortcut strong { display: block; font-size: .9rem; color: #12364b; }
+.admin-shortcut small { display: block; margin-top: .4rem; color: #64748b; line-height: 1.5; }
+.admin-shortcut-icon { padding: .65rem; border-radius: .75rem; color: #0a6e96; background: #e9f5fa; }
+.admin-shortcut-arrow { position: absolute; right: 1rem; top: 1rem; color: #64748b; }
+.admin-table-scroll { overflow-x: auto; }
+.admin-recent-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.admin-recent-table th { padding: .75rem 1rem; color: #64748b; font-size: .75rem; font-weight: 600; background: #f8fafc; white-space: nowrap; }
+.admin-recent-table td { padding: 1rem; border-bottom: 1px solid #edf2f7; }
+.admin-recent-table tr:last-child td { border-bottom: 0; }
+.admin-recent-table td:first-child { min-width: 15rem; font-weight: 600; }
+.admin-recent-table td a { color: #0a6e96; }
+.admin-recent-table td a:hover { text-decoration: underline; }
+.admin-recent-table time { color: #64748b; white-space: nowrap; }
+.admin-empty { display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 2.5rem 1rem; text-align: center; color: #64748b; font-weight: 400; }
+.admin-empty strong { color: #334155; }
+.admin-empty svg { color: #0a6e96; }
+.admin-editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.4rem; border-radius: 1rem; background: #e8f3f9; border: 1px solid #cce3ef; }
+.admin-eyebrow { display: block; font-size: .65rem; font-weight: 700; letter-spacing: .16em; color: #0a6e96; margin-bottom: .4rem; }
+.admin-editor-toolbar p { font-size: .9rem; color: #33556b; }
+.admin-editor-tabs { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .5rem; }
+.admin-editor-tabs button { padding: .65rem 1rem; border-radius: .65rem; white-space: nowrap; font-size: .85rem; font-weight: 600; color: #64748b; }
+.admin-editor-tabs button:hover { background: #e2e8f0; }
+.admin-editor-tabs button.is-active { background: #0a6e96; color: white; }
+.admin-unsaved { font-size: .75rem; font-weight: 600; color: #92400e; }
+.admin-validation { padding: 1rem 1.25rem; border: 1px solid #fca5a5; background: #fef2f2; border-radius: .75rem; color: #991b1b; font-size: .875rem; }
+.admin-validation ul { list-style: disc; padding-left: 1.25rem; margin-top: .5rem; }
+.admin-editor-footer { display: flex; justify-content: flex-end; padding: 1rem 0; }
+.site-content-manager input:not([type=file]):not([type=checkbox]), .site-content-manager textarea, .site-content-manager select { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; padding: .65rem .8rem; box-shadow: 0 1px 2px rgb(15 23 42 / 3%); }
+.site-content-manager :is(input, textarea, select, button, a):focus-visible, .admin-shortcut:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.site-content-manager label:focus-within:has(input[type=file]) { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.dark .fi-body { background: #0e1623; }
+.dark .fi-sidebar { background: #111c2b; border-color: #263449; }
+.dark .fi-topbar, .dark .fi-sidebar-header, .dark .fi-section-header { border-color: #263449; }
+.dark .admin-shortcut { border-color: #334155; }
+.dark .admin-shortcut:hover { background: #142e40; border-color: #257597; }
+.dark .admin-shortcut strong, .dark .admin-empty strong { color: #e2e8f0; }
+.dark .admin-shortcut small, .dark .admin-recent-table time { color: #94a3b8; }
+.dark .admin-shortcut-icon { background: #153247; color: #7dd3fc; }
+.dark .admin-recent-table th { background: #172334; color: #94a3b8; }
+.dark .admin-recent-table td { border-color: #263449; }
+.dark .admin-recent-table td a { color: #7dd3fc; }
+.dark .admin-editor-toolbar { background: #142e40; border-color: #27475b; }
+.dark .admin-editor-toolbar p, .dark .admin-eyebrow { color: #a5d8ed; }
+.dark .admin-editor-tabs button { color: #cbd5e1; }
+.dark .admin-editor-tabs button:hover { background: #263449; }
+.dark .admin-editor-tabs button.is-active { background: #0a6e96; color: #fff; }
+.dark .admin-unsaved { color: #fcd34d; }
+.dark .site-content-manager input:not([type=file]):not([type=checkbox]), .dark .site-content-manager textarea, .dark .site-content-manager select { background: #172334; color: #e2e8f0; border-color: #475569; }
+@media (max-width: 1100px) { .admin-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .admin-shortcuts { grid-template-columns: 1fr; } .admin-shortcut { flex-direction: row; align-items: center; padding: 1rem 2rem 1rem 1rem; } .admin-shortcut-icon { flex-shrink: 0; } }

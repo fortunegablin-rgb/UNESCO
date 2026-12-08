@@ -64,8 +64,8 @@ class Event extends Model
 
     public function scopeUpcoming($query)
     {
-        return $query->where('event_date', '>=', now())
-            ->where('status', 'published');
+        return $query->whereDate('event_date', '>=', today())
+            ->where('status', 'upcoming');
     }
 
     public function scopePast($query)

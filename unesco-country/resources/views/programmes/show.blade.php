@@ -1,132 +1,164 @@
 @extends('layouts.app')
 
-@section('title', $programme->title . ' - UNESCO Zimbabwe')
+@section('title', $programme['name'] . ' — ' . $sector['name'] . ' | ZIMNATCOM for UNESCO')
+@section('meta_description', \Illuminate\Support\Str::limit($programme['summary'], 155))
 
 @section('content')
-    <!-- Hero Section -->
-    <section class="relative bg-[#003DA5] text-white py-20">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#003DA5] to-[#0072C6] opacity-90"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="mb-6">
-                <a href="{{ route('programmes.index') }}" class="text-blue-200 hover:text-white text-sm flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                    </svg>
-                    Back to Programmes
-                </a>
-            </nav>
-            <div class="flex items-center mb-4">
-                <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    {{ ucfirst($programme->status) }}
-                </span>
-            </div>
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ $programme->title }}</h1>
-            <p class="text-xl text-blue-100 max-w-3xl">{{ $programme->description }}</p>
-        </div>
-    </section>
 
-    <!-- Programme Content -->
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-3 gap-12">
-                <!-- Main Content -->
-                <div class="lg:col-span-2">
-                    <div class="prose prose-lg max-w-none">
-                        <h2 class="text-2xl font-bold text-gray-900 mb-4">About this Programme</h2>
-                        <div class="text-gray-600 leading-relaxed mb-8 space-y-4">
-                            {!! $programme->content !!}
+    <x-page-hero
+        :eyebrow="$sector['name'] . ' · ' . ($programme['kind'] ?? 'Programme')"
+        :title="$programme['name']"
+        :lead="$programme['summary']"
+        :image="$sector['image']"
+        :breadcrumbs="[
+            ['label' => 'Programmes', 'href' => zim_url('programmes.index')],
+            ['label' => $sector['name'], 'href' => zim_url('programmes.sector', ['sector' => $sector['slug']])],
+            ['label' => $programme['abbr'] ?? $programme['name']],
+        ]"
+        :meta="collect($programme['facts'] ?? [])->take(3)->map(fn ($f) => ['label' => $f['label'], 'value' => $f['value']])->all()" />
+
+    <x-section-nav />
+
+    {{-- Quiet editorial canvas --}}
+    <div class="bg-[#f7f5f0]">
+
+    <section class="bg-white/55 py-16 md:py-20">
+        <div class="shell">
+            <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+
+                {{-- Sidebar --}}
+                <aside class="lg:col-span-4">
+                    <div class="space-y-6 lg:sticky lg:top-28">
+                        <x-page-toc :blocks="$programme['blocks']" />
+
+                        <div class="rounded-2xl border border-[#e3ddd3] bg-white p-6 shadow-[0_14px_34px_-24px_rgba(60,40,25,0.22)]">
+                            <p class="eyebrow text-copper-deep">Programme area</p>
+                            <a href="{{ zim_url('programmes.sector', ['sector' => $sector['slug']]) }}"
+                               class="focus-ring group mt-3 flex items-center justify-between gap-3">
+                                <span class="font-serif text-[15.5px] font-semibold text-navy group-hover:text-unesco">{{ $sector['name'] }}</span>
+                                <x-ico :name="$sector['icon']" class="h-4 w-4 shrink-0 text-gold" />
+                            </a>
+                            <p class="mt-3 text-[13.5px] leading-relaxed text-slate-ink/70">{{ $sector['card'] }}</p>
                         </div>
 
-                        @if($programme->themes && is_array($programme->themes) && count($programme->themes) > 0)
-                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Key Focus Areas</h2>
-                            <div class="grid sm:grid-cols-2 gap-4 mb-8">
-                                @foreach($programme->themes as $theme)
-                                    <div class="flex items-start">
-                                        <div class="w-6 h-6 bg-[#E8F4FD] rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                                            <svg class="w-3 h-3 text-[#003DA5]" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                            </svg>
-                                        </div>
-                                        <span class="text-gray-700 font-medium">{{ $theme }}</span>
+                        @if (! empty($programme['facts']))
+                            <div class="overflow-hidden rounded-2xl border border-[#d9e5ea] bg-white shadow-[0_14px_34px_-24px_rgba(7,46,66,0.24)]">
+                                <div class="flex items-center justify-between bg-[#e8f5fa] px-5 py-4">
+                                    <div>
+                                        <p class="eyebrow text-unesco-deep">Programme at a glance</p>
+                                        <h2 class="mt-1 font-serif text-[1.05rem] font-semibold text-navy">Key facts</h2>
                                     </div>
-                                @endforeach
+                                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-unesco-deep ring-1 ring-[#c7dfea]">
+                                        <x-ico name="document" class="h-4 w-4" />
+                                    </span>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left">
+                                        <caption class="sr-only">Key facts about {{ $programme['name'] }}</caption>
+                                        <tbody class="divide-y divide-[#e8e3dc]">
+                                            @foreach ($programme['facts'] as $fact)
+                                                <tr class="transition-colors hover:bg-[#faf8f4]">
+                                                    <th scope="row" class="w-[56%] px-5 py-3.5 text-[12px] leading-snug font-medium text-[#62584f]">{{ $fact['label'] }}</th>
+                                                    <td class="px-5 py-3.5 text-right font-serif text-[1.1rem] font-semibold text-navy">{{ $fact['value'] }}</td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         @endif
-                    </div>
-                </div>
 
-                <!-- Sidebar -->
-                <div class="lg:col-span-1">
-                    <!-- Key Facts -->
-                    <div class="bg-[#E8F4FD] p-6 rounded-xl mb-8">
-                        <h3 class="text-lg font-bold text-[#003DA5] mb-4">Key Facts</h3>
-                        <div class="space-y-4">
-                            <div>
-                                <span class="text-sm text-gray-500">Region</span>
-                                <p class="font-semibold text-gray-900">Southern Africa</p>
+                        @if (! empty($programme['related']))
+                            <div class="rounded-2xl border border-[#e3ddd3] bg-white p-6">
+                                <p class="eyebrow text-copper-deep">{{ $programme['related_heading'] ?? 'Related' }}</p>
+                                <ul class="mt-4 space-y-2.5">
+                                    @foreach ($programme['related'] as $link)
+                                        <li>
+                                            <a href="{{ zim_href($link['route']) }}"
+                                               class="focus-ring group flex items-center justify-between gap-3 text-[14px] font-medium text-slate-ink transition-colors hover:text-unesco-deep">
+                                                {{ $link['label'] }}
+                                                <x-ico name="arrow-right" class="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
                             </div>
-                            <div>
-                                <span class="text-sm text-gray-500">Status</span>
-                                <p class="font-semibold text-gray-900">{{ ucfirst($programme->status) }}</p>
-                            </div>
-                            @if($programme->icon)
-                                <div>
-                                    <span class="text-sm text-gray-500">Theme Key</span>
-                                    <p class="font-semibold text-gray-900">Registered</p>
-                                </div>
-                            @endif
+                        @endif
+
+                        <div class="rounded-2xl border border-[#c7dfea] bg-[#e8f5fa] p-6">
+                            <p class="eyebrow text-unesco-deep">Engage</p>
+                            <p class="mt-3 text-[14px] leading-relaxed text-slate-ink/85">
+                                Institutions and individuals interested in this programme can contact the Commission.
+                            </p>
+                            <a href="{{ zim_url('contact') }}"
+                               class="focus-ring mt-4 inline-flex items-center gap-2 text-[13.5px] font-semibold text-unesco-deep hover:text-unesco">
+                                Contact the Secretariat
+                                <x-ico name="arrow-right" class="h-4 w-4" />
+                            </a>
                         </div>
                     </div>
+                </aside>
 
-                    <!-- Contact -->
-                    <div class="bg-[#003DA5] text-white p-6 rounded-xl">
-                        <h3 class="text-lg font-bold mb-4">Contact Us</h3>
-                        <p class="text-blue-100 text-sm mb-4">Interested in learning more about this programme?</p>
-                        <a href="{{ route('contact', ['language' => $language]) }}" class="block text-center bg-white text-[#003DA5] font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition-colors">
-                            Get in Touch
-                        </a>
+                {{-- Main content --}}
+                <div class="lg:col-span-8">
+                    <div class="rounded-2xl border border-[#e3ddd3] bg-white p-6 shadow-[0_14px_40px_-28px_rgba(60,40,25,0.2)] sm:p-9 lg:p-11">
+                        <x-content-blocks :blocks="$programme['blocks']" />
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Related News -->
-    @if(isset($relatedNews) && $relatedNews->count() > 0)
-        <section class="py-16 bg-gray-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-2xl font-bold text-gray-900 mb-8">Related News & Updates</h2>
-                <div class="grid md:grid-cols-3 gap-8">
-                    @foreach($relatedNews as $news)
-                        @php
-                            $newsImage = $news->getFirstMediaUrl('featured_image') 
-                                ?: ($news->featured_image ? asset('storage/' . $news->featured_image) : null);
-                        @endphp
-                        <article class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between">
-                            <div>
-                                <div class="h-40 bg-gradient-to-br from-[#003DA5] to-[#0072C6] relative overflow-hidden">
-                                    @if($newsImage)
-                                        <img src="{{ $newsImage }}" alt="{{ $news->title }}" class="w-full h-full object-cover">
-                                    @else
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <svg class="w-10 h-10 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                                            </svg>
-                                        </div>
-                                    @endif
-                                </div>
-                                <div class="p-6">
-                                    <span class="text-xs font-semibold text-[#0072C6]">{{ $news->published_at ? $news->published_at->format('M d, Y') : $news->created_at->format('M d, Y') }}</span>
-                                    <h3 class="text-lg font-bold text-gray-900 mt-2 mb-2 hover:text-[#003DA5] transition-colors line-clamp-2">
-                                        <a href="{{ route('news.show', ['slug' => $news->slug]) }}">{{ $news->title }}</a>
-                                    </h3>
-                                    <p class="text-gray-600 text-sm line-clamp-3">{{ $news->excerpt }}</p>
-                                </div>
-                            </div>
-                        </article>
+    {{-- Related programmes --}}
+    @if (! empty($related))
+        <section class="border-y border-[#e3ddd3] bg-white/45 py-16 md:py-20">
+            <div class="shell">
+                <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    <x-section-heading
+                        eyebrow="Continue exploring"
+                        title="More in {{ $sector['name'] }}" />
+                    <a href="{{ zim_url('programmes.sector', ['sector' => $sector['slug']]) }}"
+                       class="focus-ring link-quiet hidden shrink-0 items-center gap-2 pb-2 text-[14.5px] md:inline-flex">
+                        All {{ $sector['name'] }} programmes
+                        <x-ico name="arrow-right" class="h-4 w-4" />
+                    </a>
+                </div>
+
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($related as $item)
+                        <x-card
+                            :href="zim_url('programmes.programme', ['sector' => $sector['slug'], 'programme' => $item['slug']])"
+                            :title="$item['name']"
+                            :eyebrow="$item['kind'] ?? null"
+                            :description="$item['summary']"
+                            :image="$sector['image']"
+                            cta="Read more" />
                     @endforeach
                 </div>
             </div>
         </section>
     @endif
+
+    {{-- Related news --}}
+    @if ($relatedArticles->isNotEmpty())
+        <section class="bg-white/55 py-16 md:py-20">
+            <div class="shell">
+                <x-section-heading eyebrow="News Centre" title="Related news" />
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($relatedArticles as $article)
+                        <x-card
+                            :href="zim_url('news.show', ['slug' => $article->slug])"
+                            :title="$article->title"
+                            :description="\Illuminate\Support\Str::limit(strip_tags((string) $article->excerpt), 140)"
+                            :eyebrow="ucfirst(str_replace('_', ' ', $article->category))"
+                            :meta="[$article->published_at?->format('j F Y') ?? $article->created_at->format('j F Y')]"
+                            cta="Read the article" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    </div>
+
 @endsection

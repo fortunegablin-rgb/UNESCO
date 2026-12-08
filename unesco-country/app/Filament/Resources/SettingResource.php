@@ -5,24 +5,24 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\SettingResource\Pages;
 use App\Models\Setting;
 use BackedEnum;
-use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use UnitEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Resources\Resource;
+use UnitEnum;
 
 class SettingResource extends Resource
 {
     protected static ?string $model = Setting::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
-    protected static string|UnitEnum|null $navigationGroup = 'Configuration';
 
-
+    protected static string|UnitEnum|null $navigationGroup = 'Management';
 
     protected static ?int $navigationSort = 2;
 
@@ -40,14 +40,15 @@ class SettingResource extends Resource
                             ->unique(ignoreRecord: true)
                             ->maxLength(255)
                             ->helperText('Unique identifier (e.g. contact_email)'),
-                        TextInput::make('group')
+                        Select::make('group')
                             ->required()
-                            ->maxLength(255)
                             ->options([
                                 'contact' => 'Contact Information',
                                 'social' => 'Social Media',
                                 'seo' => 'SEO Defaults',
                                 'general' => 'General',
+                                'content' => 'Website content',
+                                'media' => 'Media',
                             ])
                             ->native(false),
                         Textarea::make('value')
@@ -90,6 +91,8 @@ class SettingResource extends Resource
                         'social' => 'Social Media',
                         'seo' => 'SEO Defaults',
                         'general' => 'General',
+                        'content' => 'Website content',
+                        'media' => 'Media',
                     ]),
             ]);
     }

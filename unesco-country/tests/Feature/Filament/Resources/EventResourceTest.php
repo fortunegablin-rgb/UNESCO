@@ -14,7 +14,7 @@ class EventResourceTest extends TestCase
 
     public function test_can_render_event_resource_index()
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
 
         $this->actingAs($admin)
             ->get(EventResource::getUrl('index'))

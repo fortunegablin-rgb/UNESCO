@@ -3,31 +3,65 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
-use App\Models\Programme;
-use App\Models\Publication;
+use App\Support\Site;
+use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        // 1. Fetch latest 3 published articles (news, stories, press releases)
+        $content = Site::content();
+
         $latestArticles = Article::published()
             ->latest('published_at')
             ->limit(3)
             ->get();
 
-        // 2. Fetch latest 4 active programmes
-        $programmes = Programme::active()
-            ->latest()
-            ->limit(4)
-            ->get();
+        /* Hero showreel — every mp4 dropped into public/videos/clips is picked up
+           automatically, with an optional same-named .jpg beside it used as the
+           poster (so the banner has a frame to paint before the video decodes).
+           Falls back to the configured hero_slides when the folder is empty. */
+        $clipDir = public_path('videos/clips');
 
-        // 3. Fetch latest 3 publications
-        $latestPublications = Publication::latest('publication_date')
-            ->limit(3)
-            ->get();
+        $configuredMedia = $content['media'] ?? [];
+        $mediaOverrides = Site::contentOverrides()['media'] ?? [];
+        $customBannerSlides = array_key_exists('hero_slides', $mediaOverrides) || array_key_exists('hero_images', $mediaOverrides);
 
-        return view('home', compact('latestArticles', 'programmes', 'latestPublications'));
+        $heroClips = collect(File::glob($clipDir . '/*.mp4'))
+            ->sort()
+            ->values()
+            ->map(function (string $path) use ($clipDir) {
+                $name = pathinfo($path, PATHINFO_FILENAME);
+                $poster = $clipDir . '/' . $name . '.jpg';
+
+                return [
+                    'src' => 'videos/clips/' . basename($path),
+                    'poster' => file_exists($poster) ? 'videos/clips/' . basename($poster) : null,
+                ];
+            })
+            ->all();
+
+        $configuredSlides = collect($configuredMedia['hero_slides'] ?? [])->merge($configuredMedia['hero_images'] ?? []);
+        if ($customBannerSlides) {
+            $configuredSlides = collect($mediaOverrides['hero_slides'] ?? [])->merge($mediaOverrides['hero_images'] ?? []);
+        }
+        if ($heroClips === [] || $customBannerSlides) {
+            $heroClips = $configuredSlides
+                ->filter(fn (array $slide) => in_array($slide['type'] ?? 'image', ['video', 'image'], true) && ! empty($slide['src']))
+                ->values()
+                ->all();
+        }
+
+        return view('home', [
+            'content' => $content,
+            'sectors' => Site::sectors(),
+            'heritageStats' => $content['heritage']['stats'],
+            'featured' => $content['home']['featured']['items'],
+            'heroClips' => $heroClips,
+            'notices' => $content['notices'] ?? [],
+            'worldHeritage' => Site::collection('world-heritage')['items'],
+            'latestArticles' => $latestArticles,
+        ]);
     }
 }

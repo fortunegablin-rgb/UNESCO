@@ -24,11 +24,7 @@ class BaseEditRecord extends EditRecord
                 continue;
             }
 
-            $value = $data[$attribute];
-
-            $translations = is_array($value)
-                ? $value
-                : (is_string($value) ? (json_decode($value, true) ?? []) : []);
+            $translations = $record->getTranslations($attribute);
 
             foreach (static::$locales as $locale) {
                 $data["{$attribute}_{$locale}"] = $translations[$locale] ?? '';
@@ -51,7 +47,7 @@ class BaseEditRecord extends EditRecord
     {
         $record = $this->record;
         $modelClass = static::getResource()::getModel();
-        $instance = new $modelClass();
+        $instance = new $modelClass;
 
         if (! in_array(HasTranslations::class, class_uses_recursive($instance), true)) {
             return $data;

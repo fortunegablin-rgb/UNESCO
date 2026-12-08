@@ -5,28 +5,31 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\EventResource\Pages;
 use App\Models\Event;
 use BackedEnum;
-use Filament\Forms\Components\DateTimePicker;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Select;
-use Filament\Schemas\Schema;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
-use UnitEnum;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Filament\Resources\Resource;
+use UnitEnum;
 
 class EventResource extends Resource
 {
     protected static ?string $model = Event::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
-    protected static string|UnitEnum|null $navigationGroup = 'Content';
 
-
+    protected static string|UnitEnum|null $navigationGroup = 'Events';
 
     protected static ?int $navigationSort = 1;
 
@@ -71,9 +74,10 @@ class EventResource extends Resource
                             ->maxLength(255),
                         TextInput::make('location')
                             ->maxLength(255),
-                        DateTimePicker::make('event_date')
+                        DatePicker::make('event_date')
                             ->required(),
-                        DateTimePicker::make('event_end_date'),
+                        DatePicker::make('event_end_date')
+                            ->afterOrEqual('event_date'),
                         Select::make('event_type')
                             ->label('Event Type')
                             ->options([
@@ -84,6 +88,7 @@ class EventResource extends Resource
                             ]),
                         Select::make('status')
                             ->label('Status')
+                            ->default('upcoming')
                             ->options([
                                 'upcoming' => 'Upcoming',
                                 'ongoing' => 'Ongoing',
@@ -91,6 +96,7 @@ class EventResource extends Resource
                             ])
                             ->required(),
                         TextInput::make('registration_url')
+                            ->url()
                             ->maxLength(255)
                             ->columnSpanFull(),
                     ])
@@ -116,15 +122,16 @@ class EventResource extends Resource
                 TextColumn::make('status')
                     ->badge(),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->filters([
-                //
+                SelectFilter::make('status')->options(['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'past' => 'Past']),
             ])
             ->actions([
-                \Filament\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->bulkActions([
-                \Filament\Actions\BulkActionGroup::make([
-                    \Filament\Actions\DeleteBulkAction::make(),
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

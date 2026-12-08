@@ -2,45 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Country;
-use App\Models\Designation;
-use App\Models\TeamMember;
+use App\Support\Site;
 use Illuminate\View\View;
 
 class AboutController extends Controller
 {
     public function index(): View
     {
-        $locale = app()->getLocale();
+        return view('about.index', [
+            'about' => Site::content()['about'],
+            'org' => Site::content()['org'],
+        ]);
+    }
 
-        $teamMembers = TeamMember::query()
-            ->orderBy('name')
-            ->get()
-            ->map(fn ($member) => [
-                'name' => $member->name,
-                'title' => $member->getTranslation('title', $locale) ?? $member->getTranslation('title', 'en'),
-                'bio' => $member->getTranslation('bio', $locale) ?? $member->getTranslation('bio', 'en'),
-                'email' => $member->email,
-                'social_links' => $member->social_links ?? [],
-                'photo' => $member->getFirstMediaUrl('photo') ?: null,
-            ]);
+    public function secretaryGeneral(): View
+    {
+        $about = Site::content()['about'];
 
-        $countries = Country::orderBy('name->' . $locale)->get()
-            ->map(fn ($country) => [
-                'name' => $country->getTranslation('name', $locale) ?? $country->getTranslation('name', 'en'),
-                'code' => $country->code,
-                'profile_url' => $country->profile_url,
-            ]);
+        return view('about.secretary-general', [
+            'message' => $about['secretary_general'],
+            'chairperson' => $about['chairperson'] ?? null,
+        ]);
+    }
 
-        $designations = Designation::with('country')->get();
+    public function governance(): View
+    {
+        $about = Site::content()['about'];
 
-        $designationCounts = [
-            'world_heritage' => $designations->where('type', 'world_heritage')->count(),
-            'biosphere_reserve' => $designations->where('type', 'biosphere_reserve')->count(),
-            'creative_city' => $designations->where('type', 'creative_city')->count(),
-            'intangible_heritage' => $designations->where('type', 'intangible_heritage')->count(),
-        ];
-
-        return view('about', compact('teamMembers', 'countries', 'designationCounts'));
+        return view('about.governance', [
+            'leadership' => $about['leadership'] ?? [],
+            'governance' => $about['governance'],
+            'secretariat' => $about['secretariat'],
+            'legal' => $about['legal'],
+            'functions' => $about['functions'],
+        ]);
     }
 }

@@ -14,7 +14,7 @@ class PageResourceTest extends TestCase
 
     public function test_can_render_page_resource_index()
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
 
         $this->actingAs($admin)
             ->get(PageResource::getUrl('index'))
@@ -23,7 +23,7 @@ class PageResourceTest extends TestCase
 
     public function test_can_render_page_resource_create()
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['is_admin' => true]);
 
         $this->actingAs($admin)
             ->get(PageResource::getUrl('create'))

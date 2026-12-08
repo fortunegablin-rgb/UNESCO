@@ -5,28 +5,33 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ArticleResource\Pages;
 use App\Models\Article;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
-use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
-use UnitEnum;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Filament\Resources\Resource;
+use UnitEnum;
 
 class ArticleResource extends Resource
 {
     protected static ?string $model = Article::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
+
     protected static string|UnitEnum|null $navigationGroup = 'Content';
-
-
 
     protected static ?int $navigationSort = 2;
 
@@ -78,15 +83,26 @@ class ArticleResource extends Resource
                             ->searchable(),
                         Select::make('status')
                             ->label('Status')
+                            ->default('draft')
                             ->options([
                                 'published' => 'Published',
                                 'draft' => 'Draft',
                             ])
                             ->required(),
-                        DatePicker::make('published_at'),
-                        TextInput::make('sdg_alignment')
-                            ->maxLength(255)
-                            ->helperText('SDG alignment (e.g. 4, 13)')
+                        DatePicker::make('published_at')
+                            ->required(fn ($get) => $get('status') === 'published'),
+                        FileUpload::make('featured_image')
+                            ->label('Featured image')
+                            ->image()
+                            ->disk('public')
+                            ->directory('news')
+                            ->visibility('public')
+                            ->imageEditor()
+                            ->columnSpanFull(),
+                        TagsInput::make('sdg_alignment')
+                            ->label('Sustainable Development Goals')
+                            ->nestedRecursiveRules(['integer', 'between:1,17'])
+                            ->helperText('Enter goal numbers from 1 to 17. Press Enter after each number.')
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
@@ -111,15 +127,16 @@ class ArticleResource extends Resource
                     ->dateTime()
                     ->sortable(),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->filters([
-                //
+                SelectFilter::make('status')->options(['draft' => 'Draft', 'published' => 'Published']),
             ])
             ->actions([
-                \Filament\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->bulkActions([
-                \Filament\Actions\BulkActionGroup::make([
-                    \Filament\Actions\DeleteBulkAction::make(),
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

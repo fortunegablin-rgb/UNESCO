@@ -15,19 +15,19 @@ class ContentStatsOverview extends StatsOverviewWidget
     {
         return [
             Stat::make('Total Articles', Article::count())
-                ->description('Published: ' . Article::where('status', 'published')->count())
+                ->description('Published: '.Article::where('status', 'published')->count())
                 ->descriptionIcon('heroicon-m-newspaper')
                 ->color('success'),
-            Stat::make('Upcoming Events', Event::where('event_date', '>=', now())->count())
-                ->description('Draft: ' . Event::where('status', 'draft')->count())
+            Stat::make('Upcoming Events', Event::upcoming()->count())
+                ->description('Ongoing: '.Event::where('status', 'ongoing')->count())
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color('info'),
             Stat::make('Active Programmes', Programme::where('status', 'active')->count())
-                ->description('Total: ' . Programme::count())
+                ->description('Total: '.Programme::count())
                 ->descriptionIcon('heroicon-m-academic-cap')
                 ->color('warning'),
             Stat::make('Publications', Publication::count())
-                ->description('This year: ' . Publication::whereYear('publication_date', now()->year)->count())
+                ->description('This year: '.Publication::whereYear('publication_date', now()->year)->count())
                 ->descriptionIcon('heroicon-m-book-open')
                 ->color('primary'),
         ];
