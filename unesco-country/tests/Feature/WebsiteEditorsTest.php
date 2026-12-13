@@ -91,8 +91,10 @@ class WebsiteEditorsTest extends TestCase
         $this->get('/en')->assertSee('Community notice');
         $editor->set('data.notice_enabled', false);
         $this->assertFalse(Site::content()['home']['notice_enabled']);
+        $this->get('/en')->assertDontSee('class="hero-bulletin"', false)->assertSee('Community notice');
         $editor->set('data.notice_enabled', true);
         $this->assertTrue(Site::content()['home']['notice_enabled']);
+        $this->get('/en')->assertSee('class="hero-bulletin"', false);
         $editor->set('data.items.'.$key.'.in_banner', false);
         $this->assertSame([], WebsiteCms::notices('banner'));
         $editor->set('data.items.'.$key.'.in_banner', true);
