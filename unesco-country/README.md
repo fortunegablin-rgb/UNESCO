@@ -22,7 +22,7 @@ The dashboard links to dedicated editors:
 - **Advertisements:** artwork, destination links, English/French copy, homepage or footer placement, publication windows and order.
 - **Enquiry inbox:** contact submissions and follow-up.
 
-Save changes before leaving an editor or switching languages. Article publishing requires a publication date. Draft, future and expired notices are hidden publicly; the banner notice panel stays hidden when there are no published notices. The older content-manager URL remains available for the chatbot setting and older bookmarks.
+Visibility switches for existing notices, the banner panel and the ticker save immediately. Use Save changes for notice text, dates and newly added notices. Save other changes before leaving an editor or switching languages. Article publishing requires a publication date. Draft, future and expired notices are hidden publicly; the banner notice panel stays hidden when there are no published notices. The older content-manager URL remains available for the chatbot setting and older bookmarks.
 
 New uploads use the public disk under `storage/app/public`. Existing website images and videos remain under `public/images` and `public/videos`. Keep `storage/app/public` writable and the `public/storage` symlink when deploying. Run `php artisan migrate --force` during deployment for advertisement storage and the existing `admi` administrator username correction; the correction preserves the password and skips an occupied `admin` username.
 

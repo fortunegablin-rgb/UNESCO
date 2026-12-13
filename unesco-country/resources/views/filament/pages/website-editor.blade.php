@@ -12,7 +12,7 @@
     <form wire:submit="save" class="cms-editor-form">
         {{ $this->form }}
         <div class="editor-savebar">
-            <div><span wire:dirty class="editor-dirty">Unsaved changes</span>@if ($savedAt)<span wire:dirty.remove class="editor-saved">Saved at {{ $savedAt }}</span>@endif<span class="editor-live-note">Changes appear on the website after saving.</span></div>
+            <div><span wire:dirty class="editor-dirty">Unsaved changes</span>@if ($savedAt)<span wire:dirty.remove class="editor-saved">Saved at {{ $savedAt }}</span>@endif<span class="editor-live-note">{{ $this->saveHint() }}</span></div>
             <x-filament::button type="submit" wire:loading.attr="disabled" wire:target="save">Save changes</x-filament::button>
         </div>
     </form>

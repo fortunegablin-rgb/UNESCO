@@ -80,6 +80,28 @@ class WebsiteEditorsTest extends TestCase
         Livewire::test(NoticesEditor::class)->fillForm(['items' => [array_merge($item, ['url' => 'javascript:alert(1)'])]])->call('save')->assertHasFormErrors();
     }
 
+    public function test_existing_notice_switches_save_immediately_and_can_be_turned_back_on(): void
+    {
+        Site::saveContentOverrides(['notices' => ['items' => [['id' => 'live-notice', 'title' => 'Community notice', 'draft' => false, 'published' => true, 'in_banner' => true, 'in_ticker' => true]]]]);
+        $editor = Livewire::test(NoticesEditor::class);
+        $key = array_key_first($editor->get('data.items'));
+        $editor->set('data.items.'.$key.'.published', false)->assertHasNoErrors();
+        $this->get('/en')->assertDontSee('Community notice');
+        $editor->set('data.items.'.$key.'.published', true)->assertHasNoErrors();
+        $this->get('/en')->assertSee('Community notice');
+        $editor->set('data.notice_enabled', false);
+        $this->assertFalse(Site::content()['home']['notice_enabled']);
+        $editor->set('data.notice_enabled', true);
+        $this->assertTrue(Site::content()['home']['notice_enabled']);
+        $editor->set('data.items.'.$key.'.in_banner', false);
+        $this->assertSame([], WebsiteCms::notices('banner'));
+        $editor->set('data.items.'.$key.'.in_banner', true);
+        $this->assertCount(1, WebsiteCms::notices('banner'));
+        Livewire::test(NoticesEditor::class)->assertFormSet(['notice_enabled' => true]);
+        $this->assertTrue(Site::content()['notices']['items'][0]['published']);
+        $this->assertFalse(Site::content()['notices']['items'][0]['draft']);
+    }
+
     public function test_gallery_uploads_and_hidden_items_are_applied_to_public_gallery(): void
     {
         Storage::fake('public');

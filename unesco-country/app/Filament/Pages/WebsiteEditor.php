@@ -43,6 +43,11 @@ abstract class WebsiteEditor extends Page
         return $schema->components($this->editorFields())->statePath('data');
     }
 
+    public function saveHint(): string
+    {
+        return 'Changes appear on the website after saving.';
+    }
+
     public function save(): void
     {
         abort_unless(in_array($this->locale, ['en', 'fr'], true), 422);
