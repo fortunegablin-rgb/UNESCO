@@ -7,13 +7,13 @@
         ?: ($publication->file_path ? asset('storage/' . $publication->file_path) : null);
 @endphp
 
-@section('title', $publication->title . ' — Publications | ZIMNATCOM for UNESCO')
+@section('title', $publication->title . (' ' . __('— Publications | ZIMNATCOM for UNESCO')))
 @section('meta_description', \Illuminate\Support\Str::limit(strip_tags((string) $publication->description), 155))
 
 @section('content')
 
     <x-page-hero
-        :eyebrow="ucfirst($publication->category) . ($publication->publication_date ? ' · ' . $publication->publication_date->format('F Y') : '')"
+        :eyebrow="ucfirst(__($publication->category)) . ($publication->publication_date ? ' · ' . $publication->publication_date->locale(app()->getLocale())->translatedFormat('F Y') : '')"
         :title="$publication->title"
         :lead="strip_tags((string) $publication->description)"
         :breadcrumbs="[
@@ -39,16 +39,16 @@
                             <a href="{{ $file }}" target="_blank" rel="noopener"
                                class="focus-ring inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
                                 <x-ico name="download" class="h-4 w-4" />
-                                Download publication
+                                {{ __('Download publication') }}
                             </a>
                             <a href="{{ zim_url('publications.index') }}"
                                class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy/20 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-unesco hover:text-unesco-deep">
-                                All publications
+                                {{ __('All publications') }}
                             </a>
                         </div>
                     @else
                         <p class="mt-10 rounded-lg border-l-4 border-gold bg-gold-tint px-6 py-5 text-[14.5px] leading-relaxed text-slate-ink">
-                            A downloadable copy of this resource is not yet available. Contact the Secretariat to request access.
+                            {{ __('A downloadable copy of this resource is not yet available. Contact the Secretariat to request access.') }}
                         </p>
                     @endif
                 </article>
@@ -61,28 +61,28 @@
                         @endif
 
                         <div class="rounded-xl border border-stone-deep bg-stone p-6">
-                            <p class="eyebrow text-slate-ink/50">Resource details</p>
+                            <p class="eyebrow text-slate-ink/50">{{ __('Resource details') }}</p>
                             <dl class="mt-4 divide-y divide-stone-deep">
                                 <div class="py-3 first:pt-0">
-                                    <dt class="text-[12.5px] text-slate-ink/55">Category</dt>
-                                    <dd class="mt-1 text-[14px] font-medium text-navy">{{ ucfirst($publication->category) }}</dd>
+                                    <dt class="text-[12.5px] text-slate-ink/55">{{ __('Category') }}</dt>
+                                    <dd class="mt-1 text-[14px] font-medium text-navy">{{ ucfirst(__($publication->category)) }}</dd>
                                 </div>
                                 @if ($publication->author)
                                     <div class="py-3">
-                                        <dt class="text-[12.5px] text-slate-ink/55">Author</dt>
+                                        <dt class="text-[12.5px] text-slate-ink/55">{{ __('Author') }}</dt>
                                         <dd class="mt-1 text-[14px] font-medium text-navy">{{ $publication->author }}</dd>
                                     </div>
                                 @endif
                                 @if ($publication->publication_date)
                                     <div class="py-3">
-                                        <dt class="text-[12.5px] text-slate-ink/55">Published</dt>
-                                        <dd class="mt-1 text-[14px] font-medium text-navy">{{ $publication->publication_date->format('F Y') }}</dd>
+                                        <dt class="text-[12.5px] text-slate-ink/55">{{ __('Published') }}</dt>
+                                        <dd class="mt-1 text-[14px] font-medium text-navy">{{ $publication->publication_date->locale(app()->getLocale())->translatedFormat('F Y') }}</dd>
                                     </div>
                                 @endif
                                 @if ($publication->pages)
                                     <div class="py-3">
-                                        <dt class="text-[12.5px] text-slate-ink/55">Extent</dt>
-                                        <dd class="mt-1 text-[14px] font-medium text-navy">{{ $publication->pages }} pages</dd>
+                                        <dt class="text-[12.5px] text-slate-ink/55">{{ __('Extent') }}</dt>
+                                        <dd class="mt-1 text-[14px] font-medium text-navy">{{ trans_choice(':count page|:count pages', $publication->pages, ['count' => $publication->pages]) }}</dd>
                                     </div>
                                 @endif
                                 @if ($publication->isbn)
@@ -102,15 +102,15 @@
     @if ($relatedPublications->isNotEmpty())
         <section class="border-t border-stone-deep bg-white/30 py-16 md:py-20">
             <div class="shell">
-                <x-section-heading eyebrow="Continue reading" title="Related resources" />
+                <x-section-heading :eyebrow="__('Continue reading')" :title="__('Related resources')" />
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($relatedPublications as $related)
                         <x-card
                             :href="zim_url('publications.show', ['slug' => $related->slug])"
                             :title="$related->title"
-                            :eyebrow="ucfirst($related->category)"
+                            :eyebrow="ucfirst(__($related->category))"
                             :description="\Illuminate\Support\Str::limit(strip_tags((string) $related->description), 140)"
-                            :meta="array_filter([$related->publication_date?->format('F Y'), $related->author])"
+                            :meta="array_filter([$related->publication_date?->locale(app()->getLocale())->translatedFormat('F Y'), $related->author])"
                             cta="View resource" />
                     @endforeach
                 </div>

@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Media Centre — Photographs, Videos and Press Materials | ZIMNATCOM')
-@section('meta_description', 'The ZIMNATCOM Media Centre provides access to official photographs, videos, speeches, press releases and other communication materials from the Zimbabwe National Commission for UNESCO.')
+@section('title', __('Media Centre — Photographs, Videos and Press Materials | ZIMNATCOM'))
+@section('meta_description', __('The ZIMNATCOM Media Centre provides access to official photographs, videos, speeches, press releases and other communication materials from the Zimbabwe National Commission for UNESCO.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="Resources"
-        title="Media Centre"
+        :eyebrow="__('Resources')"
+        :title="__('Media Centre')"
         :lead="$media['lead']"
-        :breadcrumbs="[['label' => 'Media Centre']]" />
+        :breadcrumbs="[['label' => __('Media Centre')]]" />
 
     <x-section-nav />
 
@@ -50,8 +50,8 @@
                         <div class="mt-6 aspect-[16/9] rounded-xl border border-dashed border-stone-deep bg-stone/60 p-6">
                             <div class="flex h-full flex-col items-center justify-center text-center">
                                 <x-ico name="document" class="h-6 w-6 text-slate-ink/35" />
-                                <p class="mt-3 text-[13.5px] font-medium text-slate-ink/70">Gallery items are published by the Secretariat</p>
-                                <p class="mt-1 max-w-sm text-[12.5px] text-slate-ink/55">Official photographs will appear here as they are released.</p>
+                                <p class="mt-3 text-[13.5px] font-medium text-slate-ink/70">{{ __('Gallery items are published by the Secretariat') }}</p>
+                                <p class="mt-1 max-w-sm text-[12.5px] text-slate-ink/55">{{ __('Official photographs will appear here as they are released.') }}</p>
                             </div>
                         </div>
                     @endif
@@ -79,7 +79,7 @@
                             @foreach ($media['gallery_videos'] as $video)
                                 <figure class="overflow-hidden rounded-xl border border-stone-deep bg-stone/60">
                                     @if (str_contains($video['src'] ?? '', 'youtube.com') || str_contains($video['src'] ?? '', 'youtu.be'))
-                                        <a href="{{ $video['src'] }}" target="_blank" rel="noopener noreferrer" class="flex aspect-video items-center justify-center bg-navy text-white"><span class="rounded-full border border-white/40 px-5 py-3">Play video</span></a>
+                                        <a href="{{ $video['src'] }}" target="_blank" rel="noopener noreferrer" class="flex aspect-video items-center justify-center bg-navy text-white"><span class="rounded-full border border-white/40 px-5 py-3">{{ __('Play video') }}</span></a>
                                     @else
                                         <video controls preload="metadata" class="aspect-video w-full bg-navy"><source src="{{ \App\Support\Site::image($video['src']) }}"></video>
                                     @endif
@@ -91,8 +91,8 @@
                         <div class="mt-6 aspect-[16/9] rounded-xl border border-dashed border-stone-deep bg-stone/60 p-6">
                             <div class="flex h-full flex-col items-center justify-center text-center">
                                 <x-ico name="communication" class="h-6 w-6 text-slate-ink/35" />
-                                <p class="mt-3 text-[13.5px] font-medium text-slate-ink/70">Video features are published by the Secretariat</p>
-                                <p class="mt-1 max-w-sm text-[12.5px] text-slate-ink/55">Programme features and event highlights will appear here.</p>
+                                <p class="mt-3 text-[13.5px] font-medium text-slate-ink/70">{{ __('Video features are published by the Secretariat') }}</p>
+                                <p class="mt-1 max-w-sm text-[12.5px] text-slate-ink/55">{{ __('Programme features and event highlights will appear here.') }}</p>
                             </div>
                         </div>
                     @endif
@@ -108,8 +108,8 @@
         </div>
 
 <x-cta-band
-        title="Media enquiries"
-        body="Journalists and media organisations seeking information, interviews, official statements or assets from the Commission can submit an enquiry to the Secretariat."
+        :title="__('Media enquiries')"
+        :body="__('Journalists and media organisations seeking information, interviews, official statements or assets from the Commission can submit an enquiry to the Secretariat.')"
         :links="[
             ['label' => 'Submit a media enquiry', 'href' => zim_url('contact')],
             ['label' => 'Press releases in the news centre', 'href' => zim_url('news.index', ['category' => 'press_release']), 'style' => 'secondary'],

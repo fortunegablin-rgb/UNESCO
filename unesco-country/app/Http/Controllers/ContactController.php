@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContactMessage;
+use App\Services\ContactNotifications;
 use App\Support\Site;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -42,11 +43,11 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'min:20', 'max:5000'],
             'consent' => ['accepted'],
         ], [
-            'consent.accepted' => 'Please confirm that the Commission may use your details to respond to this enquiry.',
-            'message.min' => 'Please provide a little more detail (at least 20 characters).',
+            'consent.accepted' => __('Please confirm that the Commission may use your details to respond to this enquiry.'),
+            'message.min' => __('Please provide a little more detail (at least 20 characters).'),
         ]);
 
-        DB::table('contact_messages')->insert([
+        $enquiry = ContactMessage::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'organisation' => $validated['organisation'] ?? null,
@@ -61,8 +62,10 @@ class ContactController extends Controller
             'updated_at' => now(),
         ]);
 
+        app(ContactNotifications::class)->dispatch($enquiry);
+
         return redirect()
             ->route('contact', ['language' => app()->getLocale()])
-            ->with('contact_status', 'Thank you. Your enquiry has been received by the ZIMNATCOM Secretariat and will be directed to the relevant programme area.');
+            ->with('contact_status', __('Thank you. Your enquiry has been received by the ZIMNATCOM Secretariat and will be directed to the relevant programme area.'));
     }
 }

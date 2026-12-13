@@ -10,7 +10,7 @@
         <x-ico :name="$icon" class="h-5 w-5" />
     </span>
 
-    <p class="mt-5 font-serif text-lg font-semibold {{ $tone === 'dark' ? 'text-white' : 'text-navy' }}">{{ $title }}</p>
+    <p class="mt-5 font-serif text-lg font-semibold {{ $tone === 'dark' ? 'text-white' : 'text-navy' }}">{{ __($title) }}</p>
 
     @if ($body)
         <p class="mx-auto mt-2.5 max-w-xl text-[14.5px] leading-relaxed {{ $tone === 'dark' ? 'text-white/65' : 'text-slate-ink/75' }}">

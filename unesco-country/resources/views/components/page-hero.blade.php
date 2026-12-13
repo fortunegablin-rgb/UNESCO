@@ -50,7 +50,7 @@
                 <dl class="mt-9 flex flex-wrap gap-x-10 gap-y-5 border-t border-white/15 pt-6">
                     @foreach ($meta as $item)
                         <div>
-                            <dt class="eyebrow text-white/50">{{ $item['label'] }}</dt>
+                            <dt class="eyebrow text-white/50">{{ __($item['label']) }}</dt>
                             <dd class="mt-1.5 font-serif text-[17px] font-semibold text-white">{{ $item['value'] }}</dd>
                         </div>
                     @endforeach

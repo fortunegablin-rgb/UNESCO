@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Notices — ZIMNATCOM for UNESCO')
-@section('meta_description', 'Official notices, calls and public announcements issued by the Zimbabwe National Commission for UNESCO.')
+@section('title', __('Notices — ZIMNATCOM for UNESCO'))
+@section('meta_description', __('Official notices, calls and public announcements issued by the Zimbabwe National Commission for UNESCO.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="Public information"
-        title="Notices"
+        :eyebrow="__('Public information')"
+        :title="__('Notices')"
         :lead="$notices['lead'] ?? ''"
-        :breadcrumbs="[['label' => 'Notices']]" />
+        :breadcrumbs="[['label' => __('Notices')]]" />
 
     <x-section-nav />
 
@@ -18,9 +18,9 @@
             <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
 
                 <div class="lg:col-span-4">
-                    <x-section-heading eyebrow="Notice board" title="Official notices" />
+                    <x-section-heading :eyebrow="__('Notice board')" :title="__('Official notices')" />
                     <p class="mt-5 text-[14.5px] leading-relaxed text-slate-ink/80">
-                        Announcements are listed newest first. For enquiries about a notice, please use the
+                        {{ __('Announcements are listed newest first. For enquiries about a notice, please use the') }}
                         <a href="{{ zim_url('contact') }}" class="link-quiet">official contact channels</a>.
                     </p>
                 </div>
@@ -30,7 +30,7 @@
 
                     @if ($items->isEmpty())
                         <div class="rounded-xl border border-stone-deep bg-stone p-8">
-                            <p class="font-serif text-[1.05rem] text-navy">{{ $notices['empty'] ?? 'There are no notices at present.' }}</p>
+                            <p class="font-serif text-[1.05rem] text-navy">{{ $notices['empty'] ?? __('There are no notices at present.') }}</p>
                         </div>
                     @else
                         <ul class="grid gap-4">
@@ -39,10 +39,10 @@
                                     <div class="flex flex-wrap items-center gap-3">
                                         <time datetime="{{ $notice['date'] }}"
                                               class="text-[12px] font-semibold tracking-wide text-unesco-deep uppercase">
-                                            {{ \Illuminate\Support\Carbon::parse($notice['date'])->format('j F Y') }}
+                                            {{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j F Y') }}
                                         </time>
                                         @if (! empty($notice['draft']))
-                                            <span class="ui-badge ui-badge-gold">Draft</span>
+                                            <span class="ui-badge ui-badge-gold">{{ __('Draft') }}</span>
                                         @endif
                                     </div>
 

@@ -13,6 +13,12 @@
     $currentRoute = request()->route();
     $routeName = $currentRoute?->getName();
     $routeParams = collect($currentRoute?->parameters() ?? [])->except('language')->all();
+    $switchLanguageUrl = function (string $locale) use ($routeName, $routeParams): string {
+        $url = $routeName ? route($routeName, array_merge($routeParams, ['language' => $locale])) : url('/' . $locale);
+        $query = request()->query();
+        return $url . ($query ? '?' . http_build_query($query) : '');
+    };
+
 
     $isActive = function (array $item) use ($routeName, $currentLanguage) {
         $href = $item['href'] ?? '';
@@ -53,7 +59,6 @@
     x-init="scrolled = window.scrollY > 24; window.addEventListener('load', () => { scrolled = window.scrollY > 24 })"
     @scroll.window="scrolled = window.scrollY > 24"
     @keydown.escape.window="open = null; mobileOpen = false"
-    @mouseleave="open = null"
     @focusout="if (!$el.contains($event.relatedTarget)) { open = null }">
 
     {{-- ============================================================
@@ -90,7 +95,8 @@
 
                 <nav
                     class="relative isolate flex w-full min-w-0 flex-1 items-center justify-between gap-3 rounded-full border border-primary/20 bg-sky-deep nav-metal px-2.5 py-2 shadow-nav transition-all duration-500 xl:gap-4"
-                    aria-label="Primary">
+                    aria-label="{{ __('Primary') }}"
+                    @click.outside="open = null; mobileOpen = false">
 
                     {{-- Identity --}}
                     <a href="{{ route('home', ['language' => $currentLanguage]) }}"
@@ -101,10 +107,10 @@
                         <span class="hidden h-8 w-px bg-border xl:block" aria-hidden="true"></span>
                         <span class="hidden flex-col leading-[1.1] xl:flex">
                             <span class="text-[11px] font-bold tracking-[0.1em] text-unesco-deep uppercase lg:text-[12px]">
-                                Zimbabwe National Commission
+                                {{ __('Zimbabwe National Commission') }}
                             </span>
                             <span class="text-[9px] font-semibold tracking-[0.18em] text-unesco-deep uppercase lg:text-[10px]">
-                                for UNESCO
+                                {{ __('for UNESCO') }}
                             </span>
                         </span>
                     </a>
@@ -112,7 +118,7 @@
                     {{-- Desktop nav — pill track --}}
                     <div class="hidden min-w-0 lg:block">
                         <div class="flex items-center gap-0 rounded-full bg-sky-deeper p-0.5 ring-1 ring-primary/20"
-                             @mouseleave="open = null">
+>
                             @foreach ($primaryNav as $i => $item)
                                 @php
                                     $active = $isActive($item);
@@ -126,12 +132,11 @@
                                     @if ($hasMenu)
                                         <button type="button"
                                                 @click="open = open === {{ $i }} ? null : {{ $i }}"
-                                                @mouseenter="open = {{ $i }}"
                                                 :aria-expanded="open === {{ $i }} ? 'true' : 'false'"
                                                 aria-haspopup="true"
                                                 aria-controls="menu-panel-{{ $i }}"
                                                 class="focus-ring flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-semibold transition-all hover:bg-background hover:text-primary hover:shadow-xs {{ $active ? 'bg-background text-primary shadow-xs ring-1 ring-primary/20' : 'text-navy' }}">
-                                            {{ $item['label'] }}
+                                            {{ __($item['label']) }}
                                             <svg class="h-3 w-3 transition-transform duration-200" :class="open === {{ $i }} && 'rotate-180'"
                                                  fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -139,7 +144,6 @@
                                         </button>
 
                                         <div id="menu-panel-{{ $i }}" x-show="open === {{ $i }}" x-cloak
-                                             @mouseenter="open = {{ $i }}"
                                              x-transition:enter="transition ease-out duration-150"
                                              x-transition:enter-start="opacity-0 -translate-y-1"
                                              x-transition:enter-end="opacity-100 translate-y-0"
@@ -170,7 +174,7 @@
                                         <a href="{{ $item['href'] }}"
                                            @if ($active) aria-current="page" @endif
                                            class="focus-ring flex rounded-full px-3 py-2 text-[14px] font-semibold transition-all hover:bg-background hover:text-primary hover:shadow-xs {{ $active ? 'bg-background text-primary shadow-xs ring-1 ring-primary/20' : 'text-navy' }}">
-                                            {{ $item['label'] }}
+                                            {{ __($item['label']) }}
                                         </a>
                                     @endif
                                 </div>
@@ -192,7 +196,7 @@
                         </a>
 
                         {{-- Overflow menu — compact dropdown, not a full-height drawer --}}
-                        <div class="relative xl:hidden" @click.outside="mobileOpen = false">
+                        <div class="relative" @click.outside="mobileOpen = false">
                             <button type="button"
                                     @click="mobileOpen = !mobileOpen"
                                     :aria-expanded="mobileOpen ? 'true' : 'false'"
@@ -235,7 +239,7 @@
                                                         @click="mobileSection = mobileSection === {{ $i }} ? null : {{ $i }}"
                                                         :aria-expanded="mobileSection === {{ $i }} ? 'true' : 'false'"
                                                         class="focus-ring flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[13.5px] font-medium text-foreground transition-colors hover:bg-accent">
-                                                    {{ $item['label'] }}
+                                                    {{ __($item['label']) }}
                                                     <svg class="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200" :class="mobileSection === {{ $i }} && 'rotate-180'"
                                                          fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -264,13 +268,23 @@
                                             @else
                                                 <a href="{{ $item['href'] }}"
                                                    class="focus-ring block rounded-lg px-3 py-2 text-[13.5px] font-medium text-foreground transition-colors hover:bg-accent">
-                                                    {{ $item['label'] }}
+                                                    {{ __($item['label']) }}
                                                 </a>
                                             @endif
                                         </li>
                                     @endforeach
                                 </ul>
 
+                                <div class="mt-2 flex items-center justify-between gap-3 border-t border-border px-3 py-2" aria-label="{{ __('Language') }}">
+                                    <span class="text-[12px] text-muted-foreground">{{ $currentLanguage === 'fr' ? 'Langue' : __('Language') }}</span>
+                                    <div class="flex items-center gap-3">
+                                        @foreach (['en' => 'English', 'fr' => 'Français'] as $locale => $label)
+                                            <a href="{{ $switchLanguageUrl($locale) }}" hreflang="{{ $locale }}" lang="{{ $locale }}"
+                                               @if ($currentLanguage === $locale) aria-current="true" @endif
+                                               class="focus-ring rounded px-1 py-1 text-[12px] font-semibold text-primary hover:underline">{{ $label }}</a>
+                                        @endforeach
+                                    </div>
+                                </div>
                                 <div class="mt-2 border-t border-border pt-2">
                                     <x-button href="{{ route('contact', ['language' => $currentLanguage]) }}" size="sm" icon-trailing="arrow-right" class="w-full">
                                         {{ __('messages.ui.contact_secretariat') }}

@@ -72,6 +72,9 @@ class ProgrammeResource extends Resource
                             ->disabled()
                             ->dehydrated()
                             ->maxLength(255),
+                        Select::make('sector')->label('Programme area')
+                            ->options(collect(config('zimnatcom.sectors', []))->mapWithKeys(fn (array $sector, string $slug) => [$slug => $sector['name']])->all())
+                            ->default('education')->required()->searchable(),
                         TextInput::make('icon')
                             ->maxLength(255)
                             ->helperText('Icon identifier'),
@@ -86,6 +89,7 @@ class ProgrammeResource extends Resource
                             ->columnSpanFull(),
                         Select::make('status')
                             ->label('Status')
+                            ->helperText('Active programmes appear on the public website in the selected programme area.')
                             ->default('active')
                             ->options([
                                 'active' => 'Active',
@@ -104,6 +108,7 @@ class ProgrammeResource extends Resource
                 TextColumn::make('title')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('sector')->label('Programme area')->formatStateUsing(fn (string $state) => config('zimnatcom.sectors.'.$state.'.name', $state))->badge(),
                 TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('status')

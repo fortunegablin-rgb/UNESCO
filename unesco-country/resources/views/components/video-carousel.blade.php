@@ -45,7 +45,7 @@
         @keydown.arrow-left.window="prev()"
         role="region"
         aria-roledescription="carousel"
-        aria-label="{{ $label }}"
+        aria-label="{{ __($label) }}"
         {{ $attributes->merge(['class' => 'relative isolate h-full w-full overflow-hidden bg-hero-navy']) }}>
 
         @foreach ($slides as $n => $slide)
@@ -104,7 +104,7 @@
                     </button>
                 </div>
 
-                <div class="pointer-events-auto flex items-center gap-1.5" role="tablist" aria-label="{{ $label }}">
+                <div class="pointer-events-auto flex items-center gap-1.5" role="tablist" aria-label="{{ __($label) }}">
                     @foreach ($slides as $n => $slide)
                         <button type="button" role="tab"
                                 @click="go({{ $n }})"

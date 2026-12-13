@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $sector['name'] . ' — UNESCO Programmes | ZIMNATCOM')
+@section('title', $sector['name'] . (' ' . __('— UNESCO Programmes | ZIMNATCOM')))
 @section('meta_description', \Illuminate\Support\Str::limit($sector['card'], 155))
 
 @section('content')
@@ -25,7 +25,7 @@
         <div class="shell">
             <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-7">
-                    <x-section-heading eyebrow="Overview" title="UNESCO and {{ $sector['name'] }}" rule />
+                    <x-section-heading :eyebrow="__('Overview')" title="UNESCO and {{ $sector['name'] }}" rule />
                     <div class="prose-gov mt-5">
                         @foreach ($sector['intro'] as $paragraph)
                             <p>{{ $paragraph }}</p>
@@ -35,7 +35,7 @@
 
                 <aside class="lg:col-span-5">
                     <div class="rounded-2xl border border-[#e3ddd3] bg-white p-6 shadow-[0_14px_34px_-24px_rgba(60,40,25,0.22)]">
-                        <p class="eyebrow text-copper-deep">Priority Areas</p>
+                        <p class="eyebrow text-copper-deep">{{ __('Priority Areas') }}</p>
                         <span class="mt-3 mb-3 block h-px w-10 bg-copper/60" aria-hidden="true"></span>
                         <ul class="space-y-0">
                             @foreach ($sector['priority_areas'] as $area)
@@ -93,7 +93,7 @@
                     <span class="accent-bg mt-5 block h-0.5 w-12" aria-hidden="true"></span>
                 </div>
                 <p class="max-w-sm text-[13.5px] leading-relaxed text-slate-ink/70">
-                    Explore the programmes coordinated under this area of competence.
+                    {{ __('Explore the programmes coordinated under this area of competence.') }}
                 </p>
             </div>
 
@@ -103,7 +103,7 @@
                     <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3ddd3] bg-white/70 px-5 py-5 sm:px-7">
                         <div>
                             <p class="eyebrow accent-text">{{ $sector['name'] }} portfolio</p>
-                            <h3 class="mt-1.5 font-serif text-[1.25rem] font-semibold text-navy">Programmes and initiatives</h3>
+                            <h3 class="mt-1.5 font-serif text-[1.25rem] font-semibold text-navy">{{ __('Programmes and initiatives') }}</h3>
                         </div>
                         <span class="text-[10px] font-bold tracking-[0.14em] text-slate-ink/55 uppercase">{{ $programmeCards->count() }} initiatives</span>
                     </div>
@@ -126,7 +126,7 @@
                                         <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
                                             <span class="text-[9px] font-bold tracking-[0.15em] text-copper-deep uppercase">{{ $programme['kind'] ?? 'Programme' }}</span>
                                             @if ($isFeature)
-                                                <span class="rounded-full bg-[#f4e7d4] px-2 py-0.5 text-[8px] font-bold tracking-[0.1em] text-[#75440a] uppercase">Featured</span>
+                                                <span class="rounded-full bg-[#f4e7d4] px-2 py-0.5 text-[8px] font-bold tracking-[0.1em] text-[#75440a] uppercase">{{ __('Featured') }}</span>
                                             @endif
                                         </span>
                                         <span class="mt-1 block font-serif text-[1.08rem] font-semibold leading-snug text-navy transition-colors group-hover:text-unesco-deep sm:text-[1.2rem]">{{ $programme['name'] }}</span>
@@ -156,14 +156,14 @@
                                 {{ $feature['kind'] ?? 'Programme' }}
                             </p>
                             @if (! empty($feature['featured']))
-                                <p class="mt-5 text-[10px] font-bold tracking-[0.2em] text-amber-soft uppercase">Featured initiative</p>
+                                <p class="mt-5 text-[10px] font-bold tracking-[0.2em] text-amber-soft uppercase">{{ __('Featured initiative') }}</p>
                             @endif
                             <h3 class="mt-2 font-serif text-[1.8rem] leading-tight font-semibold sm:text-[2.2rem] md:text-[2.65rem]">{{ $feature['name'] }}</h3>
                             <p class="mt-3 max-w-xl text-[14px] leading-relaxed text-white/80 md:text-[15px]">{{ $feature['summary'] }}</p>
                         </div>
 
                         <span class="inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-white px-5 py-3 text-[12.5px] font-semibold text-navy shadow-lg transition-all group-hover:bg-[#e8f5fa]">
-                            Discover programme
+                            {{ __('Discover programme') }}
                             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white transition-transform group-hover:translate-x-0.5">
                                 <x-ico name="arrow-right" class="h-3.5 w-3.5" />
                             </span>
@@ -193,7 +193,7 @@
 
                             <div class="programme-card-copy">
                                 @if ($isFeature)
-                                    <p class="mb-2 text-[9px] font-bold tracking-[0.18em] text-copper-deep uppercase">Featured initiative</p>
+                                    <p class="mb-2 text-[9px] font-bold tracking-[0.18em] text-copper-deep uppercase">{{ __('Featured initiative') }}</p>
                                 @elseif (! empty($programme['abbr']))
                                     <p class="mb-2 text-[10px] font-bold tracking-[0.18em] text-copper-deep uppercase">{{ $programme['abbr'] }}</p>
                                 @endif
@@ -203,7 +203,7 @@
                                 <div class="programme-card-details">
                                     <p class="mt-4 line-clamp-4 text-[13px] leading-relaxed text-[#5f6a78]">{{ $programme['summary'] }}</p>
                                     <span class="mt-5 inline-flex items-center gap-2 border-t border-[#e3ddd3] pt-4 text-[12px] font-semibold text-copper-deep">
-                                        Explore initiative
+                                        {{ __('Explore initiative') }}
                                         <span class="flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white transition-transform group-hover:translate-x-1">
                                             <x-ico name="arrow-right" class="h-3.5 w-3.5" />
                                         </span>
@@ -223,17 +223,17 @@
 
             @if ($programmes->isEmpty())
                 <p class="mt-12 rounded-lg border border-dashed border-stone-deep bg-white/60 p-8 text-[14px] text-slate-ink/70">
-                    Programmes for this area are being published. Please check back, or contact the Secretariat for current activity.
+                    {{ __('Programmes for this area are being published. Please check back, or contact the Secretariat for current activity.') }}
                 </p>
             @endif
         </div>
     </section>
 
 <x-cta-band
-        title="Engage with the {{ $sector['name'] }} programme"
-        body="Institutions, researchers, educators, practitioners and partners working in this area can engage with the Commission."
+        :title="__('Engage with the :area programme', ['area' => $sector['name']])"
+        :body="__('Institutions, researchers, educators, practitioners and partners working in this area can engage with the Commission.')"
         :links="[
-            ['label' => 'Contact the Secretariat', 'href' => zim_url('contact')],
+            ['label' => __('Contact the Secretariat'), 'href' => zim_url('contact')],
             ['label' => 'All programmes', 'href' => zim_url('programmes.index'), 'style' => 'secondary'],
         ]" />
 

@@ -2,10 +2,12 @@
 
 namespace App\Support;
 
-use App\Models\Setting;
 use App\Models\Article;
+use App\Models\Programme;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 /**
  * Read-side helpers over config/zimnatcom.php.
@@ -16,8 +18,9 @@ use Illuminate\Support\Facades\File;
 class Site
 {
     /** Master content array. */
-    public static function content(): array
+    public static function content(?string $locale = null): array
     {
+        $locale ??= app()->getLocale();
         $defaults = config('zimnatcom', []);
         $overrides = Cache::remember('site.content.overrides', 60, function (): array {
             $value = Setting::query()->where('key', 'site_content_overrides')->value('value');
@@ -26,7 +29,13 @@ class Site
             return is_array($decoded) ? $decoded : [];
         });
 
-        return self::mergeContent($defaults, $overrides);
+        $content = self::mergeContent($defaults, $overrides);
+        if ($locale !== 'en') {
+            $content = PublicTranslations::content($content, $locale);
+            $content = self::mergeContent($content, self::contentOverrides($locale));
+        }
+
+        return $content;
     }
 
     private static function mergeContent(array $defaults, array $overrides): array
@@ -42,18 +51,19 @@ class Site
         return $defaults;
     }
 
-    public static function saveContentOverrides(array $overrides): void
+    public static function saveContentOverrides(array $overrides, ?string $locale = null): void
     {
         Setting::updateOrCreate(
-            ['key' => 'site_content_overrides'],
+            ['key' => ($locale && $locale !== 'en') ? 'site_content_overrides_'.$locale : 'site_content_overrides'],
             ['group' => 'content', 'value' => json_encode($overrides, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)],
         );
         Cache::forget('site.content.overrides');
     }
 
-    public static function contentOverrides(): array
+    public static function contentOverrides(?string $locale = null): array
     {
-        $value = Setting::query()->where('key', 'site_content_overrides')->value('value');
+        $key = ($locale && $locale !== 'en') ? 'site_content_overrides_'.$locale : 'site_content_overrides';
+        $value = Setting::query()->where('key', $key)->value('value');
         $decoded = is_string($value) ? json_decode($value, true) : null;
 
         return is_array($decoded) ? $decoded : [];
@@ -104,7 +114,7 @@ class Site
         ], true);
         foreach (File::allFiles(public_path('images')) as $file) {
             if (in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
-                $relative = 'images/' . str_replace(DIRECTORY_SEPARATOR, '/', substr($file->getPathname(), strlen(public_path('images')) + 1));
+                $relative = 'images/'.str_replace(DIRECTORY_SEPARATOR, '/', substr($file->getPathname(), strlen(public_path('images')) + 1));
                 $paths[$relative] = $relative;
             }
         }
@@ -124,7 +134,7 @@ class Site
 
     public static function org(string $key, mixed $default = null): mixed
     {
-        return data_get(self::content(), 'org.' . $key, $default);
+        return data_get(self::content(), 'org.'.$key, $default);
     }
 
     /* ---------------------------------------------------------------------
@@ -134,7 +144,31 @@ class Site
     /** @return array<string, array> */
     public static function sectors(): array
     {
-        return self::content()['sectors'] ?? [];
+        $sectors = self::content()['sectors'] ?? [];
+        foreach (Programme::withTrashed()->get() as $record) {
+            $baseline = [];
+            foreach ($sectors as &$sector) {
+                if (isset($sector['programmes'][$record->slug])) {
+                    $baseline = $sector['programmes'][$record->slug];
+                    unset($sector['programmes'][$record->slug]);
+                }
+            }
+            unset($sector);
+            if ($record->trashed() || $record->status !== 'active' || ! isset($sectors[$record->sector])) {
+                continue;
+            }
+            $locale = app()->getLocale();
+            $html = $record->getTranslation('content', $locale);
+            $sectors[$record->sector]['programmes'][$record->slug] = array_merge($baseline, [
+                'slug' => $record->slug,
+                'name' => $record->getTranslation('title', $locale),
+                'summary' => $record->getTranslation('description', $locale),
+                'kind' => __('Programme'),
+                'blocks' => filled($html) ? [['type' => 'rich_text', 'html' => $html]] : ($baseline['blocks'] ?? []),
+            ]);
+        }
+
+        return $sectors;
     }
 
     public static function sector(string $slug): ?array
@@ -201,7 +235,7 @@ class Site
         try {
             return route($name, array_merge(['language' => app()->getLocale()], $params));
         } catch (\Throwable) {
-            return url('/' . app()->getLocale());
+            return url('/'.app()->getLocale());
         }
     }
 
@@ -384,7 +418,7 @@ class Site
                 $sector = self::sector($slug);
 
                 if ($sector && ! empty($sector['image'])) {
-                    $optimised = 'images/headers/' . basename($sector['image']);
+                    $optimised = 'images/headers/'.basename($sector['image']);
 
                     return file_exists(public_path($optimised)) ? $optimised : $sector['image'];
                 }
@@ -409,7 +443,7 @@ class Site
         return array_values(array_filter(self::navigation(), fn ($item) => ! empty($item['secondary'])));
     }
 
-        /**
+    /**
      * Compact footer navigation — a short, summarised set of links.
      *
      * @return array<int, array{label: string, href: ?string}>
@@ -443,6 +477,7 @@ class Site
         foreach ($blocks as $block) {
             $parts[] = $block['heading'] ?? '';
             $parts[] = $block['lead'] ?? '';
+            $parts[] = strip_tags($block['html'] ?? '');
             foreach ($block['body'] ?? [] as $paragraph) {
                 $parts[] = $paragraph;
             }
@@ -464,6 +499,8 @@ class Site
         $index = [];
 
         $add = function (string $title, string $kind, string $excerpt, ?string $href, string ...$text) use (&$index) {
+            $title = __($title);
+            $kind = __($kind);
             $t = trim(preg_replace('/\s+/', ' ', implode(' ', array_filter($text))));
             if ($t === '') {
                 return;
@@ -473,7 +510,7 @@ class Site
                 'kind' => $kind,
                 'excerpt' => $excerpt,
                 'href' => $href,
-                'text' => mb_strtolower($title . ' ' . $kind . ' ' . $t),
+                'text' => mb_strtolower(Str::ascii($title.' '.$kind.' '.$t)),
             ];
         };
 
@@ -493,10 +530,10 @@ class Site
             $add($sector['name'], 'Area of Competence', $sector['card'] ?? '',
                 self::href(['name' => 'programmes.sector', 'params' => ['sector' => $sector['slug']]]),
                 implode(' ', $sector['intro'] ?? []), implode(' ', $sector['priority_areas'] ?? []),
-                implode(' ', array_map(fn ($programme) => ($programme['name'] ?? '') . ' ' . ($programme['summary'] ?? ''), $sector['programmes'] ?? [])));
+                implode(' ', array_map(fn ($programme) => ($programme['name'] ?? '').' '.($programme['summary'] ?? ''), $sector['programmes'] ?? [])));
 
             foreach ($sector['programmes'] as $programme) {
-                $add($programme['name'], 'Programme — ' . $sector['name'], $programme['summary'] ?? '',
+                $add($programme['name'], 'Programme — '.$sector['name'], $programme['summary'] ?? '',
                     self::href(['name' => 'programmes.programme', 'params' => ['sector' => $sector['slug'], 'programme' => $programme['slug']]]),
                     $programme['abbr'] ?? '', $programme['kind'] ?? '', $programme['summary'] ?? '', self::blocksToText($programme['blocks'] ?? []));
             }
@@ -537,7 +574,7 @@ class Site
 
         $conventions = self::content()['conventions'] ?? [];
         $add('Conventions and Normative Instruments', 'Page', $conventions['lead'] ?? '', self::href(['name' => 'heritage.conventions']),
-            $conventions['lead'] ?? '', implode(' ', array_map(fn ($a) => $a['name'] . ' ' . ($a['description'] ?? ''), $conventions['areas'] ?? [])));
+            $conventions['lead'] ?? '', implode(' ', array_map(fn ($a) => $a['name'].' '.($a['description'] ?? ''), $conventions['areas'] ?? [])));
 
         $opportunities = self::content()['opportunities'] ?? [];
         $add('Opportunities', 'Page', $opportunities['lead'] ?? '', self::href(['name' => 'opportunities']),
@@ -592,7 +629,7 @@ class Site
             return [];
         }
 
-        $terms = preg_split('/\s+/', mb_strtolower($query), -1, PREG_SPLIT_NO_EMPTY);
+        $terms = preg_split('/\s+/', mb_strtolower(Str::ascii($query)), -1, PREG_SPLIT_NO_EMPTY);
 
         $results = [];
 
@@ -609,7 +646,7 @@ class Site
                 }
 
                 // Title hits rank highest, earlier hits beat later hits.
-                if (mb_stripos($entry['title'], $term) !== false) {
+                if (mb_stripos(Str::ascii($entry['title']), $term) !== false) {
                     $score += 100;
                 }
                 $score += max(0, 30 - (int) ($position / 40));
@@ -631,9 +668,9 @@ class Site
     /** Return relevant excerpts only from the website's own published content. */
     public static function answer(string $question): ?array
     {
-        $stopWords = ['about', 'after', 'also', 'and', 'are', 'can', 'for', 'from', 'has', 'have', 'how', 'into', 'its', 'not', 'our', 'the', 'their', 'there', 'this', 'that', 'what', 'when', 'where', 'which', 'who', 'why', 'with', 'would', 'you', 'your', 'les', 'des', 'une', 'dans', 'pour', 'qui', 'que', 'quoi', 'comment', 'est', 'sont', 'sur', 'avec'];
+        $stopWords = ['about', 'after', 'also', 'and', 'are', 'can', 'for', 'from', 'has', 'have', 'how', 'into', 'its', 'not', 'our', 'the', 'their', 'there', 'this', 'that', 'what', 'when', 'where', 'which', 'who', 'why', 'with', 'would', 'you', 'your', 'les', 'des', 'une', 'dans', 'pour', 'qui', 'que', 'quoi', 'comment', 'est', 'sont', 'sur', 'avec', 'quels', 'quelles', 'quel', 'quelle', 'vous', 'nous', 'proposez', 'existe', 'existent', 'savoir'];
         $terms = array_values(array_filter(
-            preg_split('/\\s+/', mb_strtolower(trim($question)), -1, PREG_SPLIT_NO_EMPTY) ?: [],
+            preg_split('/[^\pL\pN]+/u', mb_strtolower(Str::ascii(trim($question))), -1, PREG_SPLIT_NO_EMPTY) ?: [],
             fn (string $term) => mb_strlen($term) >= 3 && ! in_array($term, $stopWords, true),
         ));
         if ($terms === []) {
@@ -649,7 +686,7 @@ class Site
                     $matchedAllTerms = false;
                     break;
                 }
-                $score += mb_stripos($entry['title'], $term) !== false ? 10 : 1;
+                $score += mb_stripos(Str::ascii($entry['title']), $term) !== false ? 10 : 1;
             }
             if ($matchedAllTerms && $score > 0 && ! empty($entry['excerpt'])) {
                 $entry['score'] = $score;

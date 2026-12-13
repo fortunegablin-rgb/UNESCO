@@ -164,4 +164,12 @@ class AdminPortalTest extends TestCase
         }
         $this->assertSame(['education-update', 'education-update-2'], Article::orderBy('id')->pluck('slug')->all());
     }
+
+    public function test_admin_can_sign_in_with_a_username(): void
+    {
+        $admin = User::factory()->create(['username' => 'admi', 'password' => 'test-password-123', 'is_admin' => true]);
+        Livewire::test(CustomLogin::class)->fillForm(['email' => 'admi', 'password' => 'test-password-123'])
+            ->call('authenticate')->assertHasNoErrors()->assertRedirect('/admin');
+        $this->assertAuthenticatedAs($admin);
+    }
 }

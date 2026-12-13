@@ -4,10 +4,9 @@
 |--------------------------------------------------------------------------
 | Interface strings (French)
 |--------------------------------------------------------------------------
-| Translations of the interface chrome. Institutional body copy remains in
-| config/zimnatcom.php and is published in English until an approved French
-| translation is supplied; the site displays a notice on French routes in the
-| meantime.
+| Interface chrome uses this file. Institutional copy and public page labels
+| use resources/lang/fr.json. Editors can save independent French overrides
+| from the website content manager.
 */
 
 return [

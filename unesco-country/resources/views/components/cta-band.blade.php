@@ -46,7 +46,7 @@
                                   {{ ($link['style'] ?? 'primary') === 'primary'
                                         ? ($tone === 'navy' ? 'bg-white text-hero-blue hover:bg-gold-tint shadow-sm' : 'bg-hero-blue text-white hover:bg-hero-navy')
                                         : ($tone === 'navy' ? 'border border-white/30 text-white hover:border-gold-soft hover:bg-white/5' : 'border border-navy/25 text-navy hover:border-hero-blue hover:text-hero-blue') }}">
-                            {{ $link['label'] }}
+                            {{ __($link['label']) }}
                             <x-ico name="arrow-right" class="h-4 w-4" />
                         </a>
                     @endforeach

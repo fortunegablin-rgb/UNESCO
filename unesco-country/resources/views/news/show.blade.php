@@ -6,7 +6,7 @@
     $published = $article->published_at ?? $article->created_at;
 @endphp
 
-@section('title', $article->title . ' — News | ZIMNATCOM for UNESCO')
+@section('title', $article->title . (' ' . __('— News | ZIMNATCOM for UNESCO')))
 @section('meta_description', \Illuminate\Support\Str::limit(strip_tags((string) $article->excerpt), 155))
 @section('og_title', $article->title)
 @section('og_description', \Illuminate\Support\Str::limit(strip_tags((string) $article->excerpt), 155))
@@ -17,12 +17,12 @@
 @section('content')
 
     <x-page-hero
-        :eyebrow="ucfirst(str_replace('_', ' ', $article->category)) . ' · ' . $published->format('j F Y')"
+        :eyebrow="ucfirst(__(str_replace('_', ' ', $article->category))) . ' · ' . $published->locale(app()->getLocale())->translatedFormat('j F Y')"
         :title="$article->title"
         :lead="strip_tags((string) $article->excerpt)"
         :image="$image ? str_replace(asset(''), '', $image) : null"
         :breadcrumbs="[
-            ['label' => 'News', 'href' => zim_url('news.index')],
+            ['label' => __('News'), 'href' => zim_url('news.index')],
             ['label' => \Illuminate\Support\Str::limit($article->title, 48)],
         ]" />
 
@@ -55,11 +55,11 @@
                         <a href="{{ zim_url('news.index') }}"
                            class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy/20 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-unesco hover:text-unesco-deep">
                             <x-ico name="arrow-right" class="h-4 w-4 rotate-180" />
-                            All news
+                            {{ __('All news') }}
                         </a>
                         <a href="{{ zim_url('news.index', ['category' => $article->category]) }}"
                            class="focus-ring inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
-                            More {{ str_replace('_', ' ', $article->category) }}
+                            {{ __('More') }} {{ str_replace('_', ' ', $article->category) }}
                         </a>
                     </div>
                 </article>
@@ -67,19 +67,19 @@
                 <aside class="lg:col-span-4">
                     <div class="lg:sticky lg:top-28">
                         <div class="rounded-xl border border-stone-deep bg-stone p-6">
-                            <p class="eyebrow text-slate-ink/50">Article details</p>
+                            <p class="eyebrow text-slate-ink/50">{{ __('Article details') }}</p>
                             <dl class="mt-4 divide-y divide-stone-deep">
                                 <div class="py-3 first:pt-0">
-                                    <dt class="text-[12.5px] text-slate-ink/55">Category</dt>
-                                    <dd class="mt-1 text-[14px] font-medium text-navy">{{ ucfirst(str_replace('_', ' ', $article->category)) }}</dd>
+                                    <dt class="text-[12.5px] text-slate-ink/55">{{ __('Category') }}</dt>
+                                    <dd class="mt-1 text-[14px] font-medium text-navy">{{ ucfirst(__(str_replace('_', ' ', $article->category))) }}</dd>
                                 </div>
                                 <div class="py-3">
-                                    <dt class="text-[12.5px] text-slate-ink/55">Published</dt>
-                                    <dd class="mt-1 text-[14px] font-medium text-navy">{{ $published->format('j F Y') }}</dd>
+                                    <dt class="text-[12.5px] text-slate-ink/55">{{ __('Published') }}</dt>
+                                    <dd class="mt-1 text-[14px] font-medium text-navy">{{ $published->locale(app()->getLocale())->translatedFormat('j F Y') }}</dd>
                                 </div>
                                 @if (! empty($article->sdg_alignment))
                                     <div class="py-3 last:pb-0">
-                                        <dt class="text-[12.5px] text-slate-ink/55">SDG alignment</dt>
+                                        <dt class="text-[12.5px] text-slate-ink/55">{{ __('SDG alignment') }}</dt>
                                         <dd class="mt-2 flex flex-wrap gap-1.5">
                                             @foreach ($article->sdg_alignment as $sdg)
                                                 <span class="rounded-full bg-sky px-2.5 py-1 text-[11.5px] font-semibold text-unesco-deep">{{ $sdg }}</span>
@@ -98,15 +98,15 @@
     @if ($relatedArticles->isNotEmpty())
         <section class="border-t border-stone-deep bg-white/30 py-16 md:py-20">
             <div class="shell">
-                <x-section-heading eyebrow="Continue reading" title="Related updates" />
+                <x-section-heading :eyebrow="__('Continue reading')" :title="__('Related updates')" />
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($relatedArticles as $related)
                         <x-card
                             :href="zim_url('news.show', ['slug' => $related->slug])"
                             :title="$related->title"
-                            :eyebrow="ucfirst(str_replace('_', ' ', $related->category))"
+                            :eyebrow="ucfirst(__(str_replace('_', ' ', $related->category)))"
                             :description="\Illuminate\Support\Str::limit(strip_tags((string) $related->excerpt), 140)"
-                            :meta="[($related->published_at ?? $related->created_at)->format('j F Y')]"
+                            :meta="[($related->published_at ?? $related->created_at)->locale(app()->getLocale())->translatedFormat('j F Y')]"
                             cta="Read the article" />
                     @endforeach
                 </div>

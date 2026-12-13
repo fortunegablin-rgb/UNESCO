@@ -32,4 +32,11 @@ class ChatbotTest extends TestCase
         Setting::query()->where('key', 'site_content_overrides')->delete();
         cache()->forget('site.content.overrides');
     }
+
+    public function test_chatbot_validation_returns_json_for_invalid_questions(): void
+    {
+        Site::saveContentOverrides(['chatbot' => ['enabled' => true]]);
+        $this->postJson('/en/chatbot/ask', ['question' => 'a'])
+            ->assertUnprocessable()->assertJsonValidationErrors('question');
+    }
 }

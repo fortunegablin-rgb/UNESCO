@@ -17,7 +17,8 @@ class SearchController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = trim((string) $request->input('q', ''));
+        $validated = $request->validate(['q' => ['nullable', 'string', 'max:200']]);
+        $query = trim($validated['q'] ?? '');
 
         $contentResults = Site::search($query);
 

@@ -103,23 +103,7 @@
 
     @include('components.header')
 
-    @if ($currentLanguage === 'fr')
-        {{-- Institutional content is approved in English; say so rather than
-             silently serving English copy under a French URL. --}}
-        <div class="border-b border-stone-deep bg-gold-tint" lang="fr">
-            <div class="shell">
-                <p class="flex flex-col gap-1 py-3 text-[13px] leading-relaxed text-slate-ink sm:flex-row sm:items-center sm:gap-3">
-                    <span class="eyebrow shrink-0 text-gold">{{ __('messages.ui.information') }}</span>
-                    <span>{{ __('messages.ui.french_notice') }}</span>
-                    <a href="{{ route('home', ['language' => 'en']) }}"
-                       hreflang="en"
-                       class="focus-ring shrink-0 font-semibold text-unesco-deep underline decoration-gold underline-offset-2 hover:text-unesco">
-                        {{ __('messages.ui.continue_in_english') }}
-                    </a>
-                </p>
-            </div>
-        </div>
-    @endif
+
 
     <main id="main-content" tabindex="-1">
         @yield('content')

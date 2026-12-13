@@ -43,7 +43,7 @@
                 :class="tab === {{ $i }}
                     ? 'bg-background text-foreground shadow-xs {{ $variant === 'line' ? 'border-b-gold' : '' }}'
                     : 'text-muted-foreground hover:text-foreground'">
-                {{ $item['label'] }}
+                {{ __($item['label']) }}
                 @if (! empty($item['badge']))
                     <x-badge variant="secondary">{{ $item['badge'] }}</x-badge>
                 @endif

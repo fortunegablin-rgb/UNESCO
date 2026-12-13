@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'UNESCO Conventions and Normative Instruments — Zimbabwe')
-@section('meta_description', 'UNESCO conventions, recommendations and other normative instruments relevant to Zimbabwe, and how ZIMNATCOM supports national engagement with them.')
+@section('title', __('UNESCO Conventions and Normative Instruments — Zimbabwe'))
+@section('meta_description', __('UNESCO conventions, recommendations and other normative instruments relevant to Zimbabwe, and how ZIMNATCOM supports national engagement with them.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="Normative framework"
-        title="UNESCO Conventions and Normative Instruments"
+        :eyebrow="__('Normative framework')"
+        :title="__('UNESCO Conventions and Normative Instruments')"
         :lead="$conventions['lead']"
         :breadcrumbs="[
-            ['label' => 'UNESCO in Zimbabwe', 'href' => zim_url('heritage.index')],
+            ['label' => __('UNESCO in Zimbabwe'), 'href' => zim_url('heritage.index')],
             ['label' => 'Conventions and Normative Instruments'],
         ]" />
 
@@ -26,7 +26,7 @@
             </p>
 
             <div class="mt-12">
-                <p class="eyebrow text-gold">Key Areas</p>
+                <p class="eyebrow text-gold">{{ __('Key Areas') }}</p>
                 <span class="mt-3 mb-8 block h-px w-10 bg-gold" aria-hidden="true"></span>
 
                 @php
@@ -56,7 +56,7 @@
                 </div>
 
                 <div class="rounded-xl border border-stone-deep p-7">
-                    <p class="eyebrow text-slate-ink/50">Note</p>
+                    <p class="eyebrow text-slate-ink/50">{{ __('Note') }}</p>
                     <p class="mt-4 text-[15px] leading-relaxed text-slate-ink/85">{{ $conventions['note'] }}</p>
                 </div>
             </div>
@@ -66,11 +66,11 @@
         </div>
 
 <x-cta-band
-        title="Questions about a UNESCO instrument?"
-        body="The Secretariat can advise national institutions on Zimbabwe's engagement with UNESCO conventions, recommendations and other normative instruments."
+        :title="__('Questions about a UNESCO instrument?')"
+        :body="__('The Secretariat can advise national institutions on Zimbabwe\'s engagement with UNESCO conventions, recommendations and other normative instruments.')"
         :links="[
-            ['label' => 'Contact the Secretariat', 'href' => zim_url('contact')],
-            ['label' => 'UNESCO in Zimbabwe', 'href' => zim_url('heritage.index'), 'style' => 'secondary'],
+            ['label' => __('Contact the Secretariat'), 'href' => zim_url('contact')],
+            ['label' => __('UNESCO in Zimbabwe'), 'href' => zim_url('heritage.index'), 'style' => 'secondary'],
         ]" />
 
 @endsection

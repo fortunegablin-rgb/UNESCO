@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'News Centre — ZIMNATCOM for UNESCO')
-@section('meta_description', 'Updates from the Zimbabwe National Commission for UNESCO: Commission activities, UNESCO programmes, stakeholder engagements, missions, workshops and heritage initiatives.')
+@section('title', __('News Centre — ZIMNATCOM for UNESCO'))
+@section('meta_description', __('Updates from the Zimbabwe National Commission for UNESCO: Commission activities, UNESCO programmes, stakeholder engagements, missions, workshops and heritage initiatives.'))
 
 @php
     $news = zim_content('news');
     $categories = [
-        'all' => 'All updates',
-        'news' => 'News',
-        'story' => 'Stories',
-        'press_release' => 'Press releases',
+        'all' => __('All updates'),
+        'news' => __('News'),
+        'story' => __('Stories'),
+        'press_release' => __('Press releases'),
     ];
     $activeCategory = request()->query('category', 'all');
 @endphp
@@ -17,10 +17,10 @@
 @section('content')
 
     <x-page-hero
-        eyebrow="News Centre"
-        title="News"
+        :eyebrow="__('News Centre')"
+        :title="__('News')"
         :lead="$news['lead']"
-        :breadcrumbs="[['label' => 'News']]" />
+        :breadcrumbs="[['label' => __('News')]]" />
 
     <x-section-nav />
 
@@ -53,7 +53,7 @@
     {{-- Filters --}}
     <section class="border-y border-stone-deep bg-white/30">
         <div class="shell">
-            <nav class="flex flex-wrap items-center gap-2 py-4" aria-label="News categories">
+            <nav class="flex flex-wrap items-center gap-2 py-4" aria-label="{{ __('News categories') }}">
                 @foreach ($categories as $key => $label)
                     @php
                         $isActive = $activeCategory === $key;
@@ -85,10 +85,10 @@
                         <x-card
                             :href="zim_url('news.show', ['slug' => $article->slug])"
                             :title="$article->title"
-                            :eyebrow="ucfirst(str_replace('_', ' ', $article->category))"
+                            :eyebrow="ucfirst(__(str_replace('_', ' ', $article->category)))"
                             :description="\Illuminate\Support\Str::limit(strip_tags((string) $article->excerpt), 160)"
                             :image="$image"
-                            :meta="[$article->published_at?->format('j F Y') ?? $article->created_at->format('j F Y')]"
+                            :meta="[$article->published_at?->locale(app()->getLocale())->translatedFormat('j F Y') ?? $article->created_at->locale(app()->getLocale())->translatedFormat('j F Y')]"
                             cta="Read the article" />
                     @endforeach
                 </div>
@@ -98,18 +98,18 @@
                 </div>
             @else
                 <x-empty-state
-                    title="No updates have been published yet"
-                    body="Announcements, stories and press releases are published here by the ZIMNATCOM Secretariat. In the meantime, you can explore the Commission's programmes and Zimbabwe's UNESCO designations."
+                    :title="__('No updates have been published yet')"
+                    :body="__('Announcements, stories and press releases are published here by the ZIMNATCOM Secretariat. In the meantime, you can explore the Commission\'s programmes and Zimbabwe\'s UNESCO designations.')"
                     icon="news">
                     <div class="mt-7 flex flex-wrap justify-center gap-3">
                         <a href="{{ zim_url('programmes.index') }}"
                            class="focus-ring inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
-                            Explore programmes
+                            {{ __('Explore programmes') }}
                             <x-ico name="arrow-right" class="h-4 w-4" />
                         </a>
                         <a href="{{ zim_url('heritage.index') }}"
                            class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy/20 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-unesco hover:text-unesco-deep">
-                            UNESCO in Zimbabwe
+                            {{ __('UNESCO in Zimbabwe') }}
                         </a>
                     </div>
                 </x-empty-state>
@@ -120,11 +120,11 @@
         </div>
 
 <x-cta-band
-        title="Stay informed"
-        body="Follow ZIMNATCOM through its official communication platforms for news, opportunities, events and updates."
+        :title="__('Stay informed')"
+        :body="__('Follow ZIMNATCOM through its official communication platforms for news, opportunities, events and updates.')"
         :links="[
-            ['label' => 'Events calendar', 'href' => zim_url('events.index')],
-            ['label' => 'Opportunities', 'href' => zim_url('opportunities'), 'style' => 'secondary'],
+            ['label' => __('Events calendar'), 'href' => zim_url('events.index')],
+            ['label' => __('Opportunities'), 'href' => zim_url('opportunities'), 'style' => 'secondary'],
         ]" />
 
 @endsection

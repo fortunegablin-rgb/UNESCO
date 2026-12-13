@@ -101,7 +101,7 @@
         {{-- Footer --}}
         @if ($href && $cta)
             <span class="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold {{ $ctaColor }}">
-                {{ $cta }}
+                {{ __($cta) }}
                 <x-ico name="arrow-right" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
         @endif

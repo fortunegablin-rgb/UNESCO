@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Contact the Zimbabwe National Commission for UNESCO')
-@section('meta_description', 'Contact the ZIMNATCOM Secretariat: P. Bag CY 7732, Causeway, Harare. Physical address: 5th Floor, Block F, New Government Complex, Corner Samora Machel Avenue and S. Muzenda Street, Harare, Zimbabwe.')
+@section('title', __('Contact the Zimbabwe National Commission for UNESCO'))
+@section('meta_description', __('Contact the ZIMNATCOM Secretariat: P. Bag CY 7732, Causeway, Harare. Physical address: 5th Floor, Block F, New Government Complex, Corner Samora Machel Avenue and S. Muzenda Street, Harare, Zimbabwe.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="Contact Us"
-        title="Contact the Zimbabwe National Commission for UNESCO"
-        lead="We welcome enquiries from Government institutions, educational and research institutions, cultural organisations, media practitioners, civil society, development partners, young people and members of the public."
+        :eyebrow="__('Contact Us')"
+        :title="__('Contact the Zimbabwe National Commission for UNESCO')"
+        :lead="__('We welcome enquiries from Government institutions, educational and research institutions, cultural organisations, media practitioners, civil society, development partners, young people and members of the public.')"
         :breadcrumbs="[['label' => 'Contact']]" />
 
     {{-- Engraved stone surface --}}
@@ -47,10 +47,10 @@
                     <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-gold-soft ring-1 ring-white/20">
                         <x-ico name="institution" class="h-5 w-5" />
                     </span>
-                    <h2 class="mt-5 font-serif text-[1.15rem] font-semibold text-white">Reporting Ministry</h2>
+                    <h2 class="mt-5 font-serif text-[1.15rem] font-semibold text-white">{{ __('Reporting Ministry') }}</h2>
                     <p class="mt-3 text-[15px] leading-relaxed text-white/80">{{ $org['ministry'] }}</p>
                     <p class="mt-4 border-t border-white/15 pt-4 text-[13.5px] text-white/60">
-                        Established {{ $org['established'] }} · UNESCO Member State since {{ $org['member_state_since'] }}
+                        {{ __('Established') }} {{ $org['established'] }} {{ __('· UNESCO Member State since') }} {{ $org['member_state_since'] }}
                     </p>
                 </div>
             </div>
@@ -64,7 +64,7 @@
 
                 {{-- Guidance --}}
                 <div class="lg:col-span-5">
-                    <x-section-heading eyebrow="Enquiries" title="How to reach the right programme area" />
+                    <x-section-heading :eyebrow="__('Enquiries')" :title="__('How to reach the right programme area')" />
 
                     <p class="mt-7 text-[15px] leading-relaxed text-slate-ink/85">
                         {{ $contact['general_note'] }}
@@ -104,7 +104,7 @@
                     @else
                         <div class="mt-8 rounded-lg border-l-4 border-gold bg-gold-tint px-5 py-4">
                             <p class="text-[14px] leading-relaxed text-slate-ink">
-                                Enquiries are received through the form on this page and directed to the relevant programme area by the Secretariat.
+                                {{ __('Enquiries are received through the form on this page and directed to the relevant programme area by the Secretariat.') }}
                             </p>
                         </div>
                     @endif
@@ -113,8 +113,8 @@
                 {{-- Form --}}
                 <div class="lg:col-span-7">
                     <div class="rounded-xl border border-stone-deep bg-white p-7 md:p-9">
-                        <p class="eyebrow text-gold">Send an enquiry</p>
-                        <h2 class="mt-3 font-serif text-[1.5rem] font-semibold text-navy">Contact the Secretariat</h2>
+                        <p class="eyebrow text-gold">{{ __('Send an enquiry') }}</p>
+                        <h2 class="mt-3 font-serif text-[1.5rem] font-semibold text-navy">{{ __('Contact the Secretariat') }}</h2>
                         <span class="rule-gold mt-4" aria-hidden="true"></span>
 
                         @if (session('contact_status'))
@@ -128,9 +128,7 @@
                         @if ($errors->any())
                             <div role="alert"
                                  class="mt-6 rounded-lg border-l-4 border-[#A8232F] bg-[#A8232F]/5 px-5 py-4">
-                                <p class="text-[14px] font-semibold text-[#A8232F]">
-                                    Please correct {{ $errors->count() }} {{ \Illuminate\Support\Str::plural('field', $errors->count()) }} before submitting.
-                                </p>
+                                <p class="text-[14px] font-semibold text-[#A8232F]">{{ __('Please correct the highlighted fields before submitting.') }}</p>
                                 <ul class="mt-2 space-y-1">
                                     @foreach ($errors->all() as $error)
                                         <li class="text-[13.5px] text-slate-ink/85">{{ $error }}</li>
@@ -145,7 +143,7 @@
                             <div class="grid gap-6 sm:grid-cols-2">
                                 <div>
                                     <label for="name" class="block text-[13.5px] font-semibold text-navy">
-                                        Full name <span class="text-[#A8232F]" aria-hidden="true">*</span>
+                                        {{ __('Full name') }} <span class="text-[#A8232F]" aria-hidden="true">*</span>
                                     </label>
                                     <input type="text" id="name" name="name" required value="{{ old('name') }}"
                                            autocomplete="name"
@@ -157,7 +155,7 @@
 
                                 <div>
                                     <label for="email" class="block text-[13.5px] font-semibold text-navy">
-                                        Email address <span class="text-[#A8232F]" aria-hidden="true">*</span>
+                                        {{ __('Email address') }} <span class="text-[#A8232F]" aria-hidden="true">*</span>
                                     </label>
                                     <input type="email" id="email" name="email" required value="{{ old('email') }}"
                                            autocomplete="email"
@@ -169,7 +167,7 @@
 
                                 <div>
                                     <label for="organisation" class="block text-[13.5px] font-semibold text-navy">
-                                        Organisation <span class="font-normal text-slate-ink/50">(optional)</span>
+                                        Organisation <span class="font-normal text-slate-ink/50">{{ __('(optional)') }}</span>
                                     </label>
                                     <input type="text" id="organisation" name="organisation" value="{{ old('organisation') }}"
                                            autocomplete="organization"
@@ -178,7 +176,7 @@
 
                                 <div>
                                     <label for="phone" class="block text-[13.5px] font-semibold text-navy">
-                                        Telephone <span class="font-normal text-slate-ink/50">(optional)</span>
+                                        {{ __('Telephone') }} <span class="font-normal text-slate-ink/50">{{ __('(optional)') }}</span>
                                     </label>
                                     <input type="tel" id="phone" name="phone" value="{{ old('phone') }}"
                                            autocomplete="tel"
@@ -188,12 +186,12 @@
 
                             <div>
                                 <label for="enquiry_area" class="block text-[13.5px] font-semibold text-navy">
-                                    Area of enquiry <span class="text-[#A8232F]" aria-hidden="true">*</span>
+                                    {{ __('Area of enquiry') }} <span class="text-[#A8232F]" aria-hidden="true">*</span>
                                 </label>
                                 <select id="enquiry_area" name="enquiry_area" required
                                         class="focus-ring mt-2 w-full rounded-xl border border-stone-deep bg-white px-4 py-3 text-[15px] text-navy focus:border-unesco focus:outline-none @error('enquiry_area') border-[#A8232F] @enderror">
-                                    <option value="">Select the relevant area</option>
-                                    <option value="general" @selected(old('enquiry_area') === 'general')>General enquiries</option>
+                                    <option value="">{{ __('Select the relevant area') }}</option>
+                                    <option value="general" @selected(old('enquiry_area') === 'general')>{{ __('General enquiries') }}</option>
                                     @foreach ($sectors as $sector)
                                         <option value="{{ $sector['slug'] }}" @selected(old('enquiry_area') === $sector['slug'])>
                                             {{ $sector['name'] }}
@@ -207,7 +205,7 @@
 
                             <div>
                                 <label for="subject" class="block text-[13.5px] font-semibold text-navy">
-                                    Subject <span class="text-[#A8232F]" aria-hidden="true">*</span>
+                                    {{ __('Subject') }} <span class="text-[#A8232F]" aria-hidden="true">*</span>
                                 </label>
                                 <input type="text" id="subject" name="subject" required value="{{ old('subject') }}"
                                        class="focus-ring mt-2 w-full rounded-xl border border-stone-deep bg-white px-4 py-3 text-[15px] text-navy placeholder:text-slate-ink/35 focus:border-unesco focus:outline-none @error('subject') border-[#A8232F] @enderror">
@@ -231,7 +229,7 @@
                                 <input type="checkbox" id="consent" name="consent" value="1" @checked(old('consent'))
                                        class="focus-ring mt-1 h-4 w-4 shrink-0 rounded-xl border-stone-deep text-unesco-deep">
                                 <label for="consent" class="text-[13px] leading-relaxed text-slate-ink/80">
-                                    I confirm that the Commission may use the details provided to respond to this enquiry.
+                                    {{ __('I confirm that the Commission may use the details provided to respond to this enquiry.') }}
                                     <span class="text-[#A8232F]" aria-hidden="true">*</span>
                                 </label>
                             </div>
@@ -242,7 +240,7 @@
                             <button type="submit"
                                     class="focus-ring inline-flex items-center gap-2.5 rounded-md bg-navy px-6 py-3.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-unesco-deep">
                                 <x-ico name="mail" class="h-4 w-4" />
-                                Submit enquiry
+                                {{ __('Submit enquiry') }}
                             </button>
                         </form>
                     </div>

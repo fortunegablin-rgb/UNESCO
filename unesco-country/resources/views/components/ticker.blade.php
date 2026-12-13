@@ -23,7 +23,7 @@
 @endphp
 
 @if ($items->isNotEmpty())
-    <div class="border-y border-gold/25 bg-gold-tint" role="region" aria-label="Notice ticker">
+    <div class="border-y border-gold/25 bg-gold-tint" role="region" aria-label="{{ __('Notice ticker') }}">
         <div class="shell">
             <div class="flex items-center gap-4 py-2.5">
 
@@ -33,7 +33,7 @@
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/60"></span>
                         <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold"></span>
                     </span>
-                    {{ $label }}
+                    {{ __($label) }}
                 </p>
 
                 <span class="hidden h-4 w-px shrink-0 bg-gold/25 sm:block" aria-hidden="true"></span>
@@ -54,7 +54,7 @@
                                             <span class="whitespace-nowrap">{{ $notice['title'] }}</span>
                                             @if (! empty($notice['date']))
                                                 <span class="whitespace-nowrap text-[11px] text-navy/75 tabular-nums">
-                                                    {{ \Illuminate\Support\Carbon::parse($notice['date'])->format('j M') }}
+                                                    {{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M') }}
                                                 </span>
                                             @endif
                                         </a>
@@ -63,7 +63,7 @@
                                             <span class="whitespace-nowrap">{{ $notice['title'] }}</span>
                                             @if (! empty($notice['date']))
                                                 <span class="whitespace-nowrap text-[11px] text-navy/75 tabular-nums">
-                                                    {{ \Illuminate\Support\Carbon::parse($notice['date'])->format('j M') }}
+                                                    {{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M') }}
                                                 </span>
                                             @endif
                                         </span>
@@ -77,7 +77,7 @@
                 @if ($href)
                     <a href="{{ $href }}"
                        class="focus-ring group/all hidden shrink-0 items-center gap-1.5 rounded-full text-[12px] font-semibold text-navy transition-colors hover:text-unesco-deep sm:flex">
-                        {{ $linkLabel }}
+                        {{ __($linkLabel) }}
                         <svg class="h-3.5 w-3.5 transition-transform group-hover/all:translate-x-0.5" fill="none"
                              stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/>

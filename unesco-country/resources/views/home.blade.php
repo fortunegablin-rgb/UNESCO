@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Zimbabwe National Commission for UNESCO — Connecting Zimbabwe with UNESCO')
-@section('meta_description', 'The Zimbabwe National Commission for UNESCO (ZIMNATCOM) is the national link between the Government of Zimbabwe and UNESCO, coordinating programmes across education, sciences, social and human sciences, culture, and communication and information.')
-@section('og_title', 'Zimbabwe National Commission for UNESCO')
-@section('og_description', 'Connecting Zimbabwe with UNESCO — programmes, heritage, opportunities and resources.')
+@section('title', __('Zimbabwe National Commission for UNESCO — Connecting Zimbabwe with UNESCO'))
+@section('meta_description', __('The Zimbabwe National Commission for UNESCO (ZIMNATCOM) is the national link between the Government of Zimbabwe and UNESCO, coordinating programmes across education, sciences, social and human sciences, culture, and communication and information.'))
+@section('og_title', __('Zimbabwe National Commission for UNESCO'))
+@section('og_description', __('Connecting Zimbabwe with UNESCO — programmes, heritage, opportunities and resources.'))
 
 @section('content')
 
@@ -37,7 +37,7 @@
         @focusin="stop()"
         @focusout="start()"
         role="region"
-        aria-label="ZIMNATCOM showreel">
+        aria-label="{{ __('ZIMNATCOM showreel') }}">
 
         {{-- Media layer --}}
         <div class="absolute inset-0 -z-20">
@@ -87,7 +87,7 @@
                         <p class="eyebrow text-amber-soft">{{ $content['home']['hero']['eyebrow'] }}</p>
                     @endif
                     <h1 class="display mt-5 text-[3.4rem] leading-[0.95] tracking-tight text-white sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.2rem]">
-                        {{ $content['home']['hero']['banner'] ?? 'Heritage' }}
+                        {{ $content['home']['hero']['banner'] ?? __('Heritage') }}
                     </h1>
                     @if (! empty($content['home']['hero']['title']))
                         <p class="mt-4 max-w-2xl font-serif text-xl font-semibold text-white sm:text-2xl">{{ $content['home']['hero']['title'] }}</p>
@@ -116,7 +116,7 @@
                             <div class="flex items-center justify-between gap-3">
                                 <p class="flex items-center gap-2.5 text-[11.5px] font-bold tracking-[0.18em] text-[#514c45] uppercase">
                                     <span class="inline-block h-1.5 w-1.5 rotate-45 bg-[#8b806d]" aria-hidden="true"></span>
-                                    {{ $notices['heading'] ?? 'Notices' }}
+                                    {{ $notices['heading'] ?? __('Notices') }}
                                 </p>
 
                                 @if ($bannerNotices->isNotEmpty())
@@ -130,7 +130,7 @@
 
                             @if ($bannerNotices->isEmpty())
                                 <p class="mt-4 text-[13.5px] leading-relaxed text-[#5b4a3c]">
-                                    {{ $notices['empty'] ?? 'There are no notices at present.' }}
+                                    {{ $notices['empty'] ?? __('There are no notices at present.') }}
                                 </p>
                             @else
                                 <ul class="mt-1 divide-y divide-[#aaa396]/35">
@@ -138,7 +138,7 @@
                                         <li class="py-3.5">
                                             <time datetime="{{ $notice['date'] }}"
                                                   class="block text-[10px] font-bold tracking-[0.16em] text-[#655c4f] uppercase">
-                                                {{ \Illuminate\Support\Carbon::parse($notice['date'])->format('j M Y') }}
+                                                {{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M Y') }}
                                             </time>
                                             <p class="mt-1.5 text-[13.5px] leading-[1.45] font-medium text-indigo-deep">
                                                 {{ $notice['title'] }}
@@ -150,7 +150,7 @@
 
                             <a href="{{ zim_url('notices.index') }}"
                                class="focus-ring mt-5 inline-flex items-center gap-2 rounded-full border border-[#aaa396]/60 bg-[#e8e5de] px-4 py-2 text-[12.5px] font-semibold text-[#514c45] transition-all duration-300 hover:border-[#57534e] hover:bg-[#57534e] hover:text-white">
-                                View notice board
+                                {{ __('View notice board') }}
                                 <x-ico name="arrow-right" class="h-3.5 w-3.5 text-[#766b5c] transition-transform duration-300 group-hover:translate-x-1" />
                             </a>
                         </div>
@@ -162,7 +162,7 @@
             @if (count($heroClips) > 1)
                 <div class="flex items-center justify-between gap-4 border-t border-white/12 py-5">
                     <p class="text-[11px] font-semibold tracking-[0.18em] text-white/55 uppercase">
-                        Showreel
+                        {{ __('Showreel') }}
                         <span class="ml-2 tabular-nums text-amber-soft" x-text="String(i + 1).padStart(2, '0') + ' / {{ str_pad((string) count($heroClips), 2, '0', STR_PAD_LEFT) }}'"></span>
                     </p>
 
@@ -175,13 +175,13 @@
                             </svg>
                         </button>
 
-                        <div class="flex items-center gap-1.5" role="tablist" aria-label="Showreel clips">
+                        <div class="flex items-center gap-1.5" role="tablist" aria-label="{{ __('Showreel clips') }}">
                             @foreach ($heroClips as $n => $clip)
                                 <button type="button" role="tab" @click="go({{ $n }})"
                                         :aria-selected="i === {{ $n }} ? 'true' : 'false'"
                                         :class="i === {{ $n }} ? 'w-7 bg-amber' : 'w-2.5 bg-white/35 hover:bg-white/65'"
                                         class="h-1.5 rounded-full transition-all duration-300">
-                                    <span class="sr-only">Clip {{ $n + 1 }}</span>
+                                    <span class="sr-only">{{ (__('Clip') . ' ') }}{{ $n + 1 }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -201,7 +201,7 @@
 
     {{-- Notice ticker --}}
     <x-ticker :items="$notices['items'] ?? []"
-              :label="$notices['heading'] ?? 'Notices'"
+              :label="$notices['heading'] ?? __('Notices')"
               :href="zim_url('notices.index')"
               :speed="$content['home']['ticker_speed'] ?? 46" />
 
@@ -212,13 +212,13 @@
         <div class="shell">
             <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
                 <div>
-                    <p class="eyebrow text-copper-deep">Current</p>
-                    <h2 class="display mt-2.5 text-[1.8rem] text-indigo-deep md:text-[2.15rem]">Latest from the Commission</h2>
+                    <p class="eyebrow text-copper-deep">{{ __('Current') }}</p>
+                    <h2 class="display mt-2.5 text-[1.8rem] text-indigo-deep md:text-[2.15rem]">{{ __('Latest from the Commission') }}</h2>
                 </div>
                 <span class="hidden h-px flex-1 bg-gradient-to-r from-copper/35 to-transparent sm:block" aria-hidden="true"></span>
                 <a href="{{ zim_url('news.index') }}" data-reveal
                    class="focus-ring group inline-flex items-center gap-2 rounded-full border border-copper/30 bg-white px-4 py-2 text-[12.5px] font-semibold text-copper-deep transition-colors hover:border-copper hover:bg-copper hover:text-white">
-                    All news
+                    {{ __('All news') }}
                     <x-ico name="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </a>
             </div>
@@ -239,8 +239,8 @@
                         <span class="font-serif text-[1.65rem] leading-none tabular-nums text-copper/55 transition-colors duration-300 group-hover:text-copper-deep"
                               aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
                         <span class="min-w-0 flex-1">
-                            <span class="block text-[13px] font-bold tracking-[0.12em] text-indigo-deep uppercase transition-colors group-hover:text-copper-deep">{{ $row['title'] }}</span>
-                            <span class="mt-2 block text-[13.5px] leading-relaxed text-[#5f6a78]">{{ $row['body'] }}</span>
+                            <span class="block text-[13px] font-bold tracking-[0.12em] text-indigo-deep uppercase transition-colors group-hover:text-copper-deep">{{ __($row['title']) }}</span>
+                            <span class="mt-2 block text-[13.5px] leading-relaxed text-[#5f6a78]">{{ __($row['body']) }}</span>
                         </span>
                         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-transparent text-copper/55 transition-all duration-300 group-hover:border-copper/30 group-hover:bg-white group-hover:text-copper-deep">
                             <x-ico name="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -265,7 +265,7 @@
                               aria-hidden="true"></span>
                         <div class="relative overflow-hidden rounded-2xl shadow-[0_26px_55px_-22px_rgba(20,40,45,0.32)] ring-1 ring-teal/15">
                             <img src="{{ \App\Support\Site::image('images/great-zim-view.jpg') }}"
-                                 alt="The Great Zimbabwe stone enclosure"
+                                 alt="{{ __('The Great Zimbabwe stone enclosure') }}"
                                  class="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-[1.03]"
                                  loading="lazy" decoding="async">
                         </div>
@@ -277,7 +277,7 @@
                 <div class="lg:col-span-6" data-reveal data-reveal-delay="140">
                     <p class="eyebrow text-teal">{{ $content['org']['abbreviation'] }}</p>
                     <h2 class="display mt-3 text-[1.8rem] leading-tight text-indigo-deep md:text-[2.2rem]">
-                        Zimbabwe National Commission for UNESCO
+                        {{ __('Zimbabwe National Commission for UNESCO') }}
                     </h2>
                     <div class="mt-5 flex items-center gap-3" aria-hidden="true">
                         <span class="h-[2px] w-14 bg-gradient-to-r from-teal to-amber"></span>
@@ -289,18 +289,18 @@
 
                     <dl class="mt-7 grid grid-cols-2 gap-4">
                         <div class="rounded-xl border border-teal/18 bg-white/90 px-5 py-4 shadow-sm backdrop-blur-sm">
-                            <dt class="eyebrow text-teal">Established</dt>
+                            <dt class="eyebrow text-teal">{{ __('Established') }}</dt>
                             <dd class="mt-1.5 font-serif text-[16px] font-semibold text-indigo-deep">{{ $content['org']['established'] }}</dd>
                         </div>
                         <div class="rounded-xl border border-teal/18 bg-white/90 px-5 py-4 shadow-sm backdrop-blur-sm">
-                            <dt class="eyebrow text-teal">UNESCO member since</dt>
+                            <dt class="eyebrow text-teal">{{ __('UNESCO member since') }}</dt>
                             <dd class="mt-1.5 font-serif text-[16px] font-semibold text-indigo-deep">{{ $content['org']['member_state_since'] }}</dd>
                         </div>
                     </dl>
 
                     <a href="{{ zim_url('about') }}"
                        class="focus-ring group mt-8 inline-flex items-center gap-2.5 rounded-full bg-teal-deep px-6 py-3 text-[13px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(13,47,61,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal">
-                        More About Us
+                        {{ __('More About Us') }}
                         <x-ico name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </a>
                 </div>
@@ -318,7 +318,7 @@
             <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-4 lg:pt-5" data-reveal>
                     <p class="eyebrow text-copper-deep">{{ __('messages.ui.what_we_do') }}</p>
-                    <h2 class="display mt-4 text-[2.1rem] leading-[1.05] text-walnut-deep md:text-[2.7rem]">Our Services</h2>
+                    <h2 class="display mt-4 text-[2.1rem] leading-[1.05] text-walnut-deep md:text-[2.7rem]">{{ __('Our Services') }}</h2>
                     <span class="mt-6 block h-[2px] w-14 bg-copper" aria-hidden="true"></span>
                     <p class="mt-6 max-w-sm text-[14.5px] leading-[1.8] text-[#62584f]">{{ __('messages.ui.services_lead') }}</p>
 
@@ -332,13 +332,13 @@
 
                     <figure class="relative mt-9 aspect-[4/3] max-w-md overflow-hidden rounded-2xl border border-[#e3d7c8] bg-[#e7ddd0] shadow-[0_18px_40px_-24px_rgba(56,41,31,0.45)]">
                         <img src="{{ \App\Support\Site::image('images/news/science-partnership.jpg') }}"
-                             alt="Young Zimbabwean people collaborating around digital technology"
+                             alt="{{ __('Young Zimbabwean people collaborating around digital technology') }}"
                              class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                              loading="lazy" decoding="async">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#17130f]/75 via-transparent to-transparent" aria-hidden="true"></div>
                         <figcaption class="absolute inset-x-0 bottom-0 p-5 text-white">
-                            <span class="eyebrow text-amber-soft">Knowledge in action</span>
-                            <span class="mt-1.5 block font-serif text-[1.15rem] font-semibold">Building Zimbabwe’s future together</span>
+                            <span class="eyebrow text-amber-soft">{{ __('Knowledge in action') }}</span>
+                            <span class="mt-1.5 block font-serif text-[1.15rem] font-semibold">{{ __('Building Zimbabwe’s future together') }}</span>
                         </figcaption>
                     </figure>
                 </div>
@@ -399,9 +399,9 @@
             <x-section-heading
                 align="center"
                 eyebrow-color="text-copper-deep"
-                eyebrow="In Focus"
+                :eyebrow="__('In Focus')"
                 title="{{ $content['home']['featured']['heading'] }}"
-                lead="Selected UNESCO initiatives currently being implemented with Zimbabwean institutions and partners." />
+                :lead="__('Selected UNESCO initiatives currently being implemented with Zimbabwean institutions and partners.')" />
 
             <div class="mt-11 grid gap-7 md:grid-cols-3">
                 @foreach ($featured as $item)
@@ -428,7 +428,7 @@
                                 {{ \Illuminate\Support\Str::limit($item['description'], 120) }}
                             </p>
                             <span class="mt-5 inline-flex items-center gap-2 text-[12.5px] font-semibold text-copper-deep">
-                                Read more
+                                {{ __('Read more') }}
                                 <x-ico name="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                             </span>
                             </div>
@@ -440,12 +440,12 @@
     </section>
 
     <x-cta-band
-        title="Work with the Commission"
-        body="ZIMNATCOM works with Government institutions, universities, research organisations, cultural institutions, media organisations, civil society, communities, development partners and the private sector."
+        :title="__('Work with the Commission')"
+        :body="__('ZIMNATCOM works with Government institutions, universities, research organisations, cultural institutions, media organisations, civil society, communities, development partners and the private sector.')"
         image="images/cta-section.jpg"
         :links="[
-            ['label' => 'Partnerships', 'href' => zim_url('partnerships')],
-            ['label' => 'Contact the Secretariat', 'href' => zim_url('contact'), 'style' => 'secondary'],
+            ['label' => __('Partnerships'), 'href' => zim_url('partnerships')],
+            ['label' => __('Contact the Secretariat'), 'href' => zim_url('contact'), 'style' => 'secondary'],
         ]" />
 
 @endsection

@@ -25,7 +25,7 @@
                     </span>
                     <span class="flex flex-col leading-tight">
                         <span class="max-w-xs font-serif text-[16px] font-semibold text-navy sm:text-[17px]">
-                            Zimbabwe National Commission for UNESCO
+                            {{ __('Zimbabwe National Commission for UNESCO') }}
                         </span>
                         <span class="mt-2 text-[10px] font-bold tracking-[0.17em] text-copper-deep uppercase">
                             {{ $org['abbreviation'] }} &middot; Zimbabwe
@@ -37,18 +37,18 @@
                     {{ $org['tagline'] }}
                 </p>
                 <span class="mt-6 block h-px w-16 bg-gradient-to-r from-copper to-amber" aria-hidden="true"></span>
-                <p class="mt-4 text-[11px] font-semibold tracking-[0.14em] text-[#496577] uppercase">A national link. A global mission.</p>
+                <p class="mt-4 text-[11px] font-semibold tracking-[0.14em] text-[#496577] uppercase">{{ __('A national link. A global mission.') }}</p>
             </div>
 
             {{-- Explore links --}}
             <div class="lg:col-span-4">
-                <h2 class="eyebrow text-copper-deep">Explore</h2>
-                <nav class="mt-5 grid grid-cols-2 gap-x-5 gap-y-3" aria-label="Footer navigation">
+                <h2 class="eyebrow text-copper-deep">{{ __('Explore') }}</h2>
+                <nav class="mt-5 grid grid-cols-2 gap-x-5 gap-y-3" aria-label="{{ __('Footer navigation') }}">
                     @foreach ($links as $link)
                         <a href="{{ $link['href'] }}"
                            class="focus-ring group flex w-fit items-center gap-2 rounded-sm text-[13px] text-[#26485b] transition-colors hover:text-unesco-deep">
                             <span class="h-1 w-1 rotate-45 bg-copper/80 transition-colors group-hover:bg-copper-deep" aria-hidden="true"></span>
-                            {{ $link['label'] }}
+                            {{ __($link['label']) }}
                         </a>
                     @endforeach
                 </nav>
@@ -56,7 +56,7 @@
 
             {{-- Official location --}}
             <div class="lg:col-span-3">
-                <h2 class="eyebrow text-copper-deep">Visit the Commission</h2>
+                <h2 class="eyebrow text-copper-deep">{{ __('Visit the Commission') }}</h2>
                 <address class="mt-5 not-italic text-[13px] leading-[1.8] text-[#26485b]">
                     @foreach ($contact['physical'] ?? [] as $line)
                         <span class="block">{{ $line }}</span>
@@ -64,7 +64,7 @@
                 </address>
                 <a href="{{ route('contact', ['language' => $currentLanguage]) }}"
                    class="focus-ring group mt-5 inline-flex items-center gap-2 rounded-full border border-navy/25 bg-white/45 px-4 py-2 text-[12px] font-semibold text-navy transition-all hover:border-navy/50 hover:bg-white/75">
-                    Contact the Secretariat
+                    {{ __('Contact the Secretariat') }}
                     <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
                     </svg>

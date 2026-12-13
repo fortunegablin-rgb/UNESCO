@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Partnerships — Working with the Commission | ZIMNATCOM for UNESCO')
-@section('meta_description', 'ZIMNATCOM works with Government institutions, universities, research organisations, cultural institutions, media organisations, civil society, communities, development partners and the private sector.')
+@section('title', __('Partnerships — Working with the Commission | ZIMNATCOM for UNESCO'))
+@section('meta_description', __('ZIMNATCOM works with Government institutions, universities, research organisations, cultural institutions, media organisations, civil society, communities, development partners and the private sector.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="Working Together"
-        title="Partnerships"
+        :eyebrow="__('Working Together')"
+        :title="__('Partnerships')"
         :lead="$partnerships['lead']"
-        :breadcrumbs="[['label' => 'Partnerships']]" />
+        :breadcrumbs="[['label' => __('Partnerships')]]" />
 
     <x-section-nav />
 
@@ -43,11 +43,11 @@
                 <aside class="lg:col-span-5">
                     <div class="lg:sticky lg:top-28">
                         <div class="rounded-xl border border-stone-deep bg-sky/50 p-7">
-                            <p class="eyebrow text-unesco-deep">Get in touch</p>
+                            <p class="eyebrow text-unesco-deep">{{ __('Get in touch') }}</p>
                             <p class="mt-4 text-[15px] leading-relaxed text-slate-ink/85">{{ $partnerships['cta'] }}</p>
                             <a href="{{ zim_url('contact') }}"
                                class="focus-ring mt-6 inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
-                                Contact the Secretariat
+                                {{ __('Contact the Secretariat') }}
                                 <x-ico name="arrow-right" class="h-4 w-4" />
                             </a>
                         </div>
@@ -61,9 +61,9 @@
     <section class="border-y border-stone-deep bg-white/30 py-16 md:py-20">
         <div class="shell">
             <x-section-heading
-                eyebrow="Our partners"
+                :eyebrow="__('Our partners')"
                 :title="$partnerships['partners_heading']"
-                lead="UNESCO's mandate can only be advanced through cooperation across Government, institutions, communities and development partners." />
+                :lead="__('UNESCO\'s mandate can only be advanced through cooperation across Government, institutions, communities and development partners.')" />
 
             <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($partnerships['partners'] as $group)
@@ -89,11 +89,11 @@
         </div>
 
 <x-cta-band
-        title="Propose a collaboration"
-        body="Organisations interested in partnering with ZIMNATCOM can contact the Commission with information about their area of interest and proposed collaboration."
+        :title="__('Propose a collaboration')"
+        :body="__('Organisations interested in partnering with ZIMNATCOM can contact the Commission with information about their area of interest and proposed collaboration.')"
         :links="[
-            ['label' => 'Contact the Secretariat', 'href' => zim_url('contact')],
-            ['label' => 'Explore programmes', 'href' => zim_url('programmes.index'), 'style' => 'secondary'],
+            ['label' => __('Contact the Secretariat'), 'href' => zim_url('contact')],
+            ['label' => __('Explore programmes'), 'href' => zim_url('programmes.index'), 'style' => 'secondary'],
         ]" />
 
 @endsection

@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Message from the Chairperson — ZIMNATCOM for UNESCO')
-@section('meta_description', 'A welcome message from the Chairperson of the Zimbabwe National Commission for UNESCO on the Commission\'s role in connecting Zimbabwe with UNESCO.')
+@section('title', __('Message from the Chairperson — ZIMNATCOM for UNESCO'))
+@section('meta_description', __('A welcome message from the Chairperson of the Zimbabwe National Commission for UNESCO on the Commission\'s role in connecting Zimbabwe with UNESCO.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="About the Commission"
-        title="Message from the Chairperson"
+        :eyebrow="__('About the Commission')"
+        :title="__('Message from the Chairperson')"
         :lead="$message['title']"
         :breadcrumbs="[
             ['label' => 'About', 'href' => zim_url('about')],
-            ['label' => 'Message from the Chairperson'],
+            ['label' => __('Message from the Chairperson')],
         ]" />
 
     <x-section-nav />
@@ -44,7 +44,7 @@
                                             <x-ico name="institution" class="h-7 w-7" />
                                         </span>
                                         <p class="mt-4 px-6 font-serif text-[15px] font-semibold text-white">
-                                            Zimbabwe National Commission for UNESCO
+                                            {{ __('Zimbabwe National Commission for UNESCO') }}
                                         </p>
                                     </div>
                                 </div>
@@ -52,7 +52,7 @@
 
                             <p class="mt-6 eyebrow text-gold">{{ $chairperson['role'] }}</p>
                             <p class="mt-2 font-serif text-[16px] leading-snug font-semibold text-navy">{{ $chairperson['name'] }}</p>
-                            <p class="mt-1 text-[13.5px] leading-relaxed text-slate-ink/75">Zimbabwe National Commission for UNESCO</p>
+                            <p class="mt-1 text-[13.5px] leading-relaxed text-slate-ink/75">{{ __('Zimbabwe National Commission for UNESCO') }}</p>
                         </div>
                     </div>
                 </aside>
@@ -80,16 +80,16 @@
                         <a href="{{ zim_url('programmes.index') }}"
                            class="focus-ring group flex items-center justify-between gap-4 rounded-xl border border-stone-deep bg-white px-5 py-4 transition-colors hover:border-unesco/40">
                             <span>
-                                <span class="eyebrow text-gold">Explore</span>
-                                <span class="mt-1 block font-serif text-[15.5px] font-semibold text-navy group-hover:text-unesco">UNESCO Programmes</span>
+                                <span class="eyebrow text-gold">{{ __('Explore') }}</span>
+                                <span class="mt-1 block font-serif text-[15.5px] font-semibold text-navy group-hover:text-unesco">{{ __('UNESCO Programmes') }}</span>
                             </span>
                             <x-ico name="arrow-right" class="h-4 w-4 text-gold transition-transform group-hover:translate-x-1" />
                         </a>
                         <a href="{{ zim_url('opportunities') }}"
                            class="focus-ring group flex items-center justify-between gap-4 rounded-xl border border-stone-deep bg-white px-5 py-4 transition-colors hover:border-unesco/40">
                             <span>
-                                <span class="eyebrow text-gold">Take part</span>
-                                <span class="mt-1 block font-serif text-[15.5px] font-semibold text-navy group-hover:text-unesco">Opportunities</span>
+                                <span class="eyebrow text-gold">{{ __('Take part') }}</span>
+                                <span class="mt-1 block font-serif text-[15.5px] font-semibold text-navy group-hover:text-unesco">{{ __('Opportunities') }}</span>
                             </span>
                             <x-ico name="arrow-right" class="h-4 w-4 text-gold transition-transform group-hover:translate-x-1" />
                         </a>

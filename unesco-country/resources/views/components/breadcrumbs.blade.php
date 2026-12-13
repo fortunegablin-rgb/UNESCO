@@ -7,10 +7,10 @@
         $current = $tone === 'dark' ? 'text-white/90' : 'text-navy';
     @endphp
 
-    <nav aria-label="Breadcrumb" {{ $attributes }}>
+    <nav aria-label="{{ __('Breadcrumb') }}" {{ $attributes }}>
         <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] {{ $base }}">
             <li class="flex items-center gap-2">
-                <a href="{{ route('home', ['language' => app()->getLocale()]) }}" class="focus-ring transition-colors {{ $hover }}">Home</a>
+                <a href="{{ route('home', ['language' => app()->getLocale()]) }}" class="focus-ring transition-colors {{ $hover }}">{{ __('Home') }}</a>
             </li>
 
             @foreach ($items as $item)
@@ -20,9 +20,9 @@
                     </svg>
 
                     @if (! empty($item['href']) && ! $loop->last)
-                        <a href="{{ $item['href'] }}" class="focus-ring transition-colors {{ $hover }}">{{ $item['label'] }}</a>
+                        <a href="{{ $item['href'] }}" class="focus-ring transition-colors {{ $hover }}">{{ __($item['label']) }}</a>
                     @else
-                        <span class="font-medium {{ $current }}" @if ($loop->last) aria-current="page" @endif>{{ $item['label'] }}</span>
+                        <span class="font-medium {{ $current }}" @if ($loop->last) aria-current="page" @endif>{{ __($item['label']) }}</span>
                     @endif
                 </li>
             @endforeach

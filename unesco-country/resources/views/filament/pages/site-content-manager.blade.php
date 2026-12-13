@@ -3,8 +3,9 @@
         <div class="admin-editor-toolbar">
             <div><span class="admin-eyebrow">WEBSITE EDITOR</span><p>Update your website, one section at a time.</p></div>
             <div class="flex flex-wrap items-center gap-3">
+                <label class="text-sm font-medium">Content language<select wire:model.live="locale" class="ml-2 rounded-lg border-gray-300 text-sm"><option value="en">English</option><option value="fr">Français</option></select><span class="block text-xs font-normal text-gray-500">Save before switching languages.</span></label>
                 <span wire:dirty class="admin-unsaved">Unsaved changes</span>
-                <x-filament::button tag="a" href="{{ url('/en') }}" target="_blank" color="gray" icon="heroicon-o-arrow-top-right-on-square">View website</x-filament::button>
+                <x-filament::button tag="a" href="{{ url('/' . $locale) }}" target="_blank" color="gray" icon="heroicon-o-arrow-top-right-on-square">View website</x-filament::button>
                 <x-filament::button type="submit" wire:loading.attr="disabled" icon="heroicon-o-check">Save changes</x-filament::button>
             </div>
         </div>

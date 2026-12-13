@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'UNESCO in Zimbabwe — World Heritage, Biosphere Reserves and Living Heritage')
-@section('meta_description', 'Zimbabwe has five World Heritage properties, two biosphere reserves, three UNESCO Chairs and UNITWIN networks, two elements of intangible cultural heritage and one Memory of the World inscription.')
+@section('title', __('UNESCO in Zimbabwe — World Heritage, Biosphere Reserves and Living Heritage'))
+@section('meta_description', __('Zimbabwe has five World Heritage properties, two biosphere reserves, three UNESCO Chairs and UNITWIN networks, two elements of intangible cultural heritage and one Memory of the World inscription.'))
 
 @section('content')
 
     <x-page-hero
         :eyebrow="$heritage['eyebrow']"
-        title="UNESCO in Zimbabwe"
+        :title="__('UNESCO in Zimbabwe')"
         :lead="$heritage['lead']"
-        :breadcrumbs="[['label' => 'UNESCO in Zimbabwe']]" />
+        :breadcrumbs="[['label' => __('UNESCO in Zimbabwe')]]" />
 
     <x-section-nav />
 
@@ -51,7 +51,7 @@
 
                     <a href="{{ zim_url('heritage.collection', ['collection' => $collection['slug']]) }}"
                        class="focus-ring hidden shrink-0 items-center gap-2 pb-2 text-[14.5px] font-semibold text-unesco-deep hover:text-unesco md:inline-flex">
-                        View all
+                        {{ __('View all') }}
                         <x-ico name="arrow-right" class="h-4 w-4" />
                     </a>
                 </div>
@@ -94,15 +94,13 @@
                     </div>
                     <div class="lg:col-span-7">
                         <div class="rounded-xl border border-stone-deep bg-stone p-7">
-                            <p class="eyebrow text-gold">Inscription on the International Register</p>
+                            <p class="eyebrow text-gold">{{ __('Inscription on the International Register') }}</p>
                             <p class="mt-4 text-[15.5px] leading-relaxed text-slate-ink/85">
-                                {{ $documentary['convention'] }} The Memory of the World Programme promotes the preservation and accessibility of
-                                documentary heritage — manuscripts, archives, audiovisual materials, books, photographs, recordings and other records
-                                of significant cultural or historical value.
+                                {{ $documentary['convention'] }} {{ __('The Memory of the World Programme promotes the preservation and accessibility of documentary heritage — manuscripts, archives, audiovisual materials, books, photographs, recordings and other records of significant cultural or historical value.') }}
                             </p>
                             <a href="{{ zim_url('programmes.programme', ['sector' => 'communication-and-information', 'programme' => 'memory-of-the-world']) }}"
                                class="focus-ring mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-unesco-deep hover:text-unesco">
-                                About the Memory of the World Programme
+                                {{ __('About the Memory of the World Programme') }}
                                 <x-ico name="arrow-right" class="h-4 w-4" />
                             </a>
                         </div>
@@ -121,13 +119,13 @@
                 <div class="max-w-2xl">
                     <x-section-heading
                         tone="dark"
-                        eyebrow="Normative framework"
-                        title="UNESCO Conventions and Normative Instruments"
-                        lead="Zimbabwe's engagement with UNESCO conventions and recommendations supports international cooperation and the strengthening of national systems." />
+                        :eyebrow="__('Normative framework')"
+                        :title="__('UNESCO Conventions and Normative Instruments')"
+                        :lead="__('Zimbabwe\'s engagement with UNESCO conventions and recommendations supports international cooperation and the strengthening of national systems.')" />
                 </div>
                 <a href="{{ zim_url('heritage.conventions') }}"
                    class="focus-ring inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:bg-gold-tint">
-                    View instruments
+                    {{ __('View instruments') }}
                     <x-ico name="arrow-right" class="h-4 w-4" />
                 </a>
             </div>

@@ -26,6 +26,8 @@ class SiteContentManager extends Page
 
     protected string $view = 'filament.pages.site-content-manager';
 
+    public string $locale = 'en';
+
     public array $data = [];
 
     #[Locked]
@@ -52,7 +54,7 @@ class SiteContentManager extends Page
 
     public function mount(): void
     {
-        $content = Site::content();
+        $content = Site::content($this->locale);
         $this->data = [
             'hero' => $content['home']['hero'] ?? [],
             'flag_video_path' => $content['media']['flag_video'] ?? 'videos/zim-flag-wash.mp4',
@@ -73,15 +75,24 @@ class SiteContentManager extends Page
             'chatbot_enabled' => (bool) ($content['chatbot']['enabled'] ?? false),
             'about_intro' => $content['about']['lead'] ?? '',
             'about_body' => implode("\n\n", $content['about']['body'] ?? []),
-            'areas' => collect(Site::sectors())->map(fn (array $sector) => ['name' => $sector['name'], 'intro' => implode("\n\n", $sector['intro'] ?? [])])->all(),
+            'areas' => collect($content['sectors'] ?? [])->map(fn (array $sector) => ['name' => $sector['name'], 'intro' => implode("\n\n", $sector['intro'] ?? [])])->all(),
         ];
 
         $this->loadImageRows();
     }
 
+    public function updatedLocale(): void
+    {
+        abort_unless(in_array($this->locale, ['en', 'fr'], true), 422);
+        $this->resetValidation();
+        $this->reset(['imageUploads', 'galleryPhotoUploads', 'galleryVideoUploads', 'headerFlagVideoUpload', 'chairpersonPhotoUpload', 'leadershipPhotoUploads', 'bannerImageUploads', 'heroSlideUploads']);
+        $this->mount();
+    }
+
     public function save(): void
     {
         $this->validate([
+            'locale' => ['required', 'in:en,fr'],
             'headerFlagVideoUpload' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:51200'],
             'chairpersonPhotoUpload' => ['nullable', 'image', 'max:15360'],
             'leadershipPhotoUploads.*' => ['nullable', 'image', 'max:15360'],
@@ -178,7 +189,7 @@ class SiteContentManager extends Page
             }
             $galleryVideos[] = ['title' => pathinfo($upload->getClientOriginalName(), PATHINFO_FILENAME), 'src' => 'videos/gallery/'.$filename, 'caption' => ''];
         }
-        $overrides = Site::contentOverrides();
+        $overrides = Site::contentOverrides($this->locale);
         $overrides['home']['hero'] = $this->data['hero'] ?? [];
         $overrides['home']['ticker_speed'] = (int) ($this->data['ticker_speed'] ?? 46);
         $overrides['notices'] = [
@@ -224,7 +235,7 @@ class SiteContentManager extends Page
         $overrides['media']['gallery_photos'] = $galleryPhotos;
         $overrides['media']['gallery_videos'] = $galleryVideos;
         $overrides['chatbot']['enabled'] = (bool) ($this->data['chatbot_enabled'] ?? false);
-        Site::saveContentOverrides($overrides);
+        Site::saveContentOverrides($overrides, $this->locale);
 
         $this->saveImageReplacements();
         $this->imageUploads = [];

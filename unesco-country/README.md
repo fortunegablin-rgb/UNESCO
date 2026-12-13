@@ -1,10 +1,10 @@
 ## UNESCO admin portal
 
-Sign in at `/admin`. Access requires an administrator account. Create or promote one from this directory:
+Sign in at `/admin` with your username or email address. Access requires an administrator account. Create or promote one from this directory:
 
 ```bash
 php artisan migrate
-php artisan unesco:make-admin your@email.com
+php artisan unesco:make-admin your@email.com --username=your-username
 php artisan storage:link
 npm run build
 ```
@@ -22,6 +22,24 @@ php -d upload_max_filesize=50M -d post_max_size=64M -S 127.0.0.1:8000 ../vendor/
 ```
 
 Run `php artisan test` from the application directory for access, login, resource editing, uploads and website-save regression checks. Tests use an isolated in-memory database.
+
+### Programmes and translations
+
+Active programmes created in admin appear immediately in the selected area of the public programme directory, on their detail pages and in site search. Set the programme area and fill the English and French tabs. Archived or deleted programmes are hidden publicly. The edit page provides a website preview link.
+
+The public `/fr` site uses the maintained French catalogue in `resources/lang/fr.json`. Routes and media paths are shared across languages. In Website content, choose English or Français to edit that language; save before switching. French content overrides are stored separately from English overrides.
+
+### Contact enquiries and email delivery
+
+Open **Enquiry inbox** in admin to search submissions, mark them new/read/replied and add private follow-up notes. Original sender details and message text are read-only. Public contact submissions are retained even when email is unavailable.
+
+Use **Notification inbox** to set the recipient address, or configure `CONTACT_NOTIFICATION_EMAIL` in the environment. An inbox address saved in admin takes precedence. Configure a live Laravel mail transport (for example `MAIL_MAILER=smtp` with the provider's host, port, credentials and authorised sender), then run a queue worker:
+
+```bash
+php artisan queue:work --tries=3 --timeout=30
+```
+
+The `log` and `array` mailers do not deliver email; the inbox shows **not_configured** for these modes. Delivery is shown as pending, sent or failed. Jobs retry three times, and failed or previously unconfigured messages can be sent from the inbox once the mail configuration is corrected. Restart queue workers after changing mail configuration. No SMTP credentials or production admin passwords are stored in source control.
 
 ---
 

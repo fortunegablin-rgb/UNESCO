@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Governance and Secretariat — ZIMNATCOM for UNESCO')
-@section('meta_description', 'How the Zimbabwe National Commission for UNESCO is organised within the national institutional framework, and how the ZIMNATCOM Secretariat supports the Commission\'s mandate.')
+@section('title', __('Governance and Secretariat — ZIMNATCOM for UNESCO'))
+@section('meta_description', __('How the Zimbabwe National Commission for UNESCO is organised within the national institutional framework, and how the ZIMNATCOM Secretariat supports the Commission\'s mandate.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="About the Commission"
-        title="Governance and Secretariat"
+        :eyebrow="__('About the Commission')"
+        :title="__('Governance and Secretariat')"
         :lead="$governance['lead']"
         :breadcrumbs="[
             ['label' => 'About', 'href' => zim_url('about')],
-            ['label' => 'Governance and Secretariat'],
+            ['label' => __('Governance and Secretariat')],
         ]" />
 
     <x-section-nav />
@@ -29,9 +29,9 @@
                     <div data-reveal>
                         <p class="eyebrow flex items-center gap-3 text-gold-ink">
                             <span class="h-px w-8 bg-gold/50" aria-hidden="true"></span>
-                            Leadership
+                            {{ __('Leadership') }}
                         </p>
-                        <h2 class="display mt-3 text-[1.85rem] text-navy md:text-[2.35rem]">Commission Leadership</h2>
+                        <h2 class="display mt-3 text-[1.85rem] text-navy md:text-[2.35rem]">{{ __('Commission Leadership') }}</h2>
                     </div>
                 </div>
 
@@ -70,7 +70,7 @@
     <section class="bg-white py-16 md:py-20">
         <div class="shell">
             <div class="max-w-3xl" data-reveal>
-                <x-section-heading eyebrow="Framework" title="Working within national structures" rule />
+                <x-section-heading :eyebrow="__('Framework')" :title="__('Working within national structures')" rule />
                 <div class="prose-gov mt-7">
                     @foreach ($governance['body'] as $paragraph)
                         <p>{{ $paragraph }}</p>
@@ -80,9 +80,9 @@
 
             @php
                 $rail = [
-                    ['icon' => 'flag', 'title' => 'Government of Zimbabwe', 'body' => 'Responsible ministries, departments and agencies, together with national institutions, provide the national policy and institutional context for Zimbabwe\'s engagement with UNESCO.'],
-                    ['icon' => 'institution', 'title' => 'Zimbabwe National Commission for UNESCO', 'body' => 'The Commission operates as the national coordinating mechanism for UNESCO-related programmes and activities, situated under the ' . zim_content('org.ministry') . '.'],
-                    ['icon' => 'globe', 'title' => 'UNESCO and other National Commissions', 'body' => 'The Commission works with UNESCO and with National Commissions for UNESCO in other Member States to facilitate international cooperation and participation in UNESCO programmes and processes.'],
+                    ['icon' => 'flag', 'title' => __('Government of Zimbabwe'), 'body' => __('Responsible ministries, departments and agencies, together with national institutions, provide the national policy and institutional context for Zimbabwe\'s engagement with UNESCO.')],
+                    ['icon' => 'institution', 'title' => __('Zimbabwe National Commission for UNESCO'), 'body' => (__('The Commission operates as the national coordinating mechanism for UNESCO-related programmes and activities, situated under the') . ' ') . zim_content('org.ministry') . '.'],
+                    ['icon' => 'globe', 'title' => __('UNESCO and other National Commissions'), 'body' => __('The Commission works with UNESCO and with National Commissions for UNESCO in other Member States to facilitate international cooperation and participation in UNESCO programmes and processes.')],
                 ];
             @endphp
 
@@ -99,7 +99,7 @@
                             </span>
 
                             <span class="mt-5 block text-[10.5px] font-bold tracking-[0.18em] text-gold-ink uppercase tabular-nums">
-                                Step {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                                {{ __('Step') }} {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
                             </span>
                             <h3 class="mt-1.5 font-serif text-[1.1rem] leading-snug font-semibold text-navy">{{ $block['title'] }}</h3>
                             <p class="mt-2.5 text-[14px] leading-relaxed text-slate-ink/80">{{ $block['body'] }}</p>
@@ -118,7 +118,7 @@
         <div class="shell">
             <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-5" data-reveal>
-                    <x-section-heading eyebrow="Day-to-day coordination" :title="$secretariat['heading']" />
+                    <x-section-heading :eyebrow="__('Day-to-day coordination')" :title="$secretariat['heading']" />
                     <div class="prose-gov mt-7">
                         @foreach ($secretariat['body'] as $paragraph)
                             <p>{{ $paragraph }}</p>
@@ -134,7 +134,7 @@
                 <div class="lg:col-span-7" data-reveal data-reveal-delay="120">
                     <div class="overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-stone-deep">
                         <div class="flex items-center justify-between gap-4 border-b border-gold/25 px-6 py-4">
-                            <p class="text-[10.5px] font-bold tracking-[0.18em] text-navy uppercase">Programme Areas</p>
+                            <p class="text-[10.5px] font-bold tracking-[0.18em] text-navy uppercase">{{ __('Programme Areas') }}</p>
                             <span class="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true"></span>
                         </div>
 
@@ -142,11 +142,11 @@
                             @foreach ($secretariat['areas'] as $area)
                                 @php
                                     $slug = match ($area) {
-                                        'Education' => 'education',
+                                        __('Education') => 'education',
                                         'Sciences' => 'sciences',
-                                        'Social and Human Sciences' => 'social-and-human-sciences',
+                                        __('Social and Human Sciences') => 'social-and-human-sciences',
                                         'Culture' => 'culture',
-                                        'Communication and Information' => 'communication-and-information',
+                                        __('Communication and Information') => 'communication-and-information',
                                         default => null,
                                     };
                                 @endphp
@@ -185,7 +185,7 @@
 
                 <div class="relative grid gap-10 lg:grid-cols-12 lg:gap-16">
                     <div class="lg:col-span-4">
-                        <p class="eyebrow text-gold-ink">Establishment</p>
+                        <p class="eyebrow text-gold-ink">{{ __('Establishment') }}</p>
                         <h2 class="display mt-3 text-[1.6rem] text-navy md:text-[1.9rem]">{{ $legal['heading'] }}</h2>
                         <span class="mt-5 block h-px w-12 bg-gold" aria-hidden="true"></span>
                     </div>
@@ -200,11 +200,11 @@
                         <div class="mt-8 flex flex-wrap gap-3">
                             <a href="{{ zim_url('about') }}"
                                class="focus-ring inline-flex items-center gap-2 rounded-md border border-navy/25 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-navy/60 hover:bg-white/60">
-                                About the Commission
+                                {{ __('About the Commission') }}
                             </a>
                             <a href="{{ zim_url('contact') }}"
                                class="focus-ring group inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
-                                Contact the Secretariat
+                                {{ __('Contact the Secretariat') }}
                                 <x-ico name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </a>
                         </div>

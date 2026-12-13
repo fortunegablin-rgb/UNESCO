@@ -5,9 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use Laravel\Scout\Searchable;
 use Spatie\Translatable\HasTranslations;
 
 class Programme extends Model implements HasMedia
@@ -19,6 +19,7 @@ class Programme extends Model implements HasMedia
         'description',
         'content',
         'slug',
+        'sector',
         'status',
         'icon',
         'themes',

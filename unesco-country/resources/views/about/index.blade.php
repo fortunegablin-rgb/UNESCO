@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'About ZIMNATCOM — Zimbabwe National Commission for UNESCO')
-@section('meta_description', 'The Zimbabwe National Commission for UNESCO (ZIMNATCOM) is the national link between the Government of Zimbabwe and UNESCO. Established by Presidential Decree on 3 March 1987.')
-@section('og_title', 'About the Zimbabwe National Commission for UNESCO')
+@section('title', __('About ZIMNATCOM — Zimbabwe National Commission for UNESCO'))
+@section('meta_description', __('The Zimbabwe National Commission for UNESCO (ZIMNATCOM) is the national link between the Government of Zimbabwe and UNESCO. Established by Presidential Decree on 3 March 1987.'))
+@section('og_title', __('About the Zimbabwe National Commission for UNESCO'))
 
 @section('content')
 
@@ -12,8 +12,8 @@
     <div class="antique-page" style="background-image: url('{{ asset('images/great-zimbabwe.jpg') }}')">
 
     <x-page-hero
-        eyebrow="About Us"
-        title="The Zimbabwe National Commission for UNESCO"
+        :eyebrow="__('About Us')"
+        :title="__('The Zimbabwe National Commission for UNESCO')"
         :lead="$about['lead']"
         :breadcrumbs="[['label' => 'About']]" />
 
@@ -33,7 +33,7 @@
                     </div>
 
                     <div class="mt-10 rounded-xl border border-stone-deep bg-stone p-7">
-                        <p class="eyebrow text-gold">Our Mandate</p>
+                        <p class="eyebrow text-gold">{{ __('Our Mandate') }}</p>
                         <p class="mt-4 font-serif text-[1.15rem] leading-relaxed text-navy">
                             {{ $about['mandate'] }}
                         </p>
@@ -42,7 +42,7 @@
 
                 <aside class="lg:col-span-5">
                     <div class="lg:sticky lg:top-28">
-                        <p class="eyebrow text-slate-ink/50">Institutional Record</p>
+                        <p class="eyebrow text-slate-ink/50">{{ __('Institutional Record') }}</p>
                         <span class="mt-3 mb-5 block h-px w-10 bg-gold" aria-hidden="true"></span>
 
                         <dl class="divide-y divide-stone-deep border-y border-stone-deep">
@@ -55,7 +55,7 @@
                         </dl>
 
                         <div class="mt-6 rounded-xl border border-stone-deep p-6">
-                            <p class="eyebrow text-gold">On this section</p>
+                            <p class="eyebrow text-gold">{{ __('On this section') }}</p>
                             <ul class="mt-4 space-y-2.5">
                                 @foreach ([
                                     ['label' => 'Message from the Chairperson', 'route' => 'about.secretary-general'],
@@ -65,7 +65,7 @@
                                     <li>
                                         <a href="{{ zim_url($link['route']) }}"
                                            class="focus-ring group flex items-center justify-between gap-3 text-[14px] font-medium text-slate-ink transition-colors hover:text-unesco-deep">
-                                            {{ $link['label'] }}
+                                            {{ __($link['label']) }}
                                             <x-ico name="arrow-right" class="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
                                         </a>
                                     </li>
@@ -81,7 +81,7 @@
     {{-- Vision and mission --}}
     <section class="border-y border-stone-deep bg-white/75 py-16 md:py-20">
         <div class="shell">
-            <x-section-heading eyebrow="Direction" title="Vision and Mission" align="center" />
+            <x-section-heading :eyebrow="__('Direction')" :title="__('Vision and Mission')" align="center" />
 
             <div class="mt-14 flex flex-col items-center justify-center gap-10 lg:flex-row lg:gap-0">
 
@@ -92,7 +92,7 @@
                             <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-gold-soft ring-1 ring-white/20">
                                 <x-ico name="globe" class="h-5 w-5" />
                             </span>
-                            <h3 class="eyebrow mt-5 text-gold-soft">Our Vision</h3>
+                            <h3 class="eyebrow mt-5 text-gold-soft">{{ __('Our Vision') }}</h3>
                             <p class="mt-3 font-serif text-[1rem] leading-relaxed">
                                 {{ $org['vision'] }}
                             </p>
@@ -106,7 +106,7 @@
                             <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-sky text-primary ring-1 ring-primary/15">
                                 <x-ico name="compass" class="h-5 w-5" />
                             </span>
-                            <h3 class="eyebrow mt-5 text-gold">Our Mission</h3>
+                            <h3 class="eyebrow mt-5 text-gold">{{ __('Our Mission') }}</h3>
                             <p class="mt-3 font-serif text-[1rem] leading-relaxed text-navy">
                                 {{ $org['mission'] }}
                             </p>
@@ -122,7 +122,7 @@
             <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-5">
                     <x-section-heading
-                        eyebrow="Establishment"
+                        :eyebrow="__('Establishment')"
                         :title="$about['legal']['heading']" />
                 </div>
                 <div class="lg:col-span-7">
@@ -134,7 +134,7 @@
 
                     <dl class="mt-8 grid gap-px overflow-hidden rounded-xl border border-stone-deep bg-stone-deep sm:grid-cols-2">
                         <div class="bg-white px-6 py-5">
-                            <dt class="eyebrow text-slate-ink/55">Established</dt>
+                            <dt class="eyebrow text-slate-ink/55">{{ __('Established') }}</dt>
                             <dd class="mt-2 font-serif text-xl font-semibold text-navy">{{ $org['established'] }}</dd>
                         </div>
                         <div class="bg-white px-6 py-5">
@@ -151,9 +151,9 @@
     <section class="border-t border-stone-deep bg-white/75 py-16 md:py-20">
         <div class="shell">
             <x-section-heading
-                eyebrow="What the Commission does"
-                title="Our Functions"
-                :lead="'The Commission\'s functions include:'" />
+                :eyebrow="__('What the Commission does')"
+                :title="__('Our Functions')"
+                :lead="__('The Commission\'s functions include:')" />
 
             <ol class="mt-12 grid gap-x-10 gap-y-0 md:grid-cols-2">
                 @foreach ($about['functions'] as $function)
@@ -171,11 +171,11 @@
         </div>
 
 <x-cta-band
-        title="Governance of the Commission"
-        body="See how ZIMNATCOM is organised within the national institutional framework, and how the Secretariat supports the Commission's mandate."
+        :title="__('Governance of the Commission')"
+        :body="__('See how ZIMNATCOM is organised within the national institutional framework, and how the Secretariat supports the Commission\'s mandate.')"
         :links="[
-            ['label' => 'Governance and Secretariat', 'href' => zim_url('about.governance')],
-            ['label' => 'Message from the Chairperson', 'href' => zim_url('about.secretary-general'), 'style' => 'secondary'],
+            ['label' => __('Governance and Secretariat'), 'href' => zim_url('about.governance')],
+            ['label' => __('Message from the Chairperson'), 'href' => zim_url('about.secretary-general'), 'style' => 'secondary'],
         ]" />
 
 @endsection

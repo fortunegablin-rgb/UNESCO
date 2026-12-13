@@ -45,7 +45,7 @@
                     :aria-expanded="isOpen({{ $i }}) ? 'true' : 'false'"
                     aria-controls="accordion-panel-{{ $i }}"
                     class="focus-ring flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-[15px] font-medium transition-all hover:underline hover:decoration-gold hover:underline-offset-4 {{ $triggerColor }}">
-                    <span class="pretty">{{ $item['title'] }}</span>
+                    <span class="pretty">{{ __($item['title']) }}</span>
                     <svg class="pointer-events-none mt-0.5 h-4 w-4 shrink-0 transition-transform duration-200"
                          :class="isOpen({{ $i }}) && 'rotate-180'"
                          fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $collection['label'] . ' in Zimbabwe — UNESCO Designations')
+@section('title', $collection['label'] . (' ' . __('in Zimbabwe — UNESCO Designations')))
 @section('meta_description', \Illuminate\Support\Str::limit($collection['summary'], 155))
 
 @section('content')
@@ -10,7 +10,7 @@
         :title="$collection['label'] . ' in Zimbabwe'"
         :lead="$collection['summary']"
         :breadcrumbs="[
-            ['label' => 'UNESCO in Zimbabwe', 'href' => zim_url('heritage.index')],
+            ['label' => __('UNESCO in Zimbabwe'), 'href' => zim_url('heritage.index')],
             ['label' => $collection['label']],
         ]" />
 
@@ -77,7 +77,7 @@
 
                                 <a href="{{ zim_url('heritage.show', ['collection' => $collection['slug'], 'slug' => $item['slug']]) }}"
                                    class="focus-ring mt-auto flex items-center gap-2 pt-6 text-[13.5px] font-semibold text-unesco-deep">
-                                    View details
+                                    {{ __('View details') }}
                                     <x-ico name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                 </a>
                             </div>
@@ -91,11 +91,11 @@
         </div>
 
 <x-cta-band
-        title="Explore Zimbabwe's other UNESCO designations"
-        body="World Heritage properties, biosphere reserves, living heritage and documentary heritage together reflect Zimbabwe's engagement with UNESCO."
+        :title="__('Explore Zimbabwe\'s other UNESCO designations')"
+        :body="__('World Heritage properties, biosphere reserves, living heritage and documentary heritage together reflect Zimbabwe\'s engagement with UNESCO.')"
         :links="[
             ['label' => 'All designations', 'href' => zim_url('heritage.index')],
-            ['label' => 'Conventions and instruments', 'href' => zim_url('heritage.conventions'), 'style' => 'secondary'],
+            ['label' => __('Conventions and instruments'), 'href' => zim_url('heritage.conventions'), 'style' => 'secondary'],
         ]" />
 
 @endsection

@@ -9,15 +9,16 @@ class PublicationController extends Controller
 {
     public function index(): View
     {
+        $validated = request()->validate(['search' => ['nullable', 'string', 'max:200']]);
         $query = Publication::latest('publication_date');
 
         // Search support
-        if ($search = request()->query('search')) {
-            $query->where(function($q) use ($search) {
+        if ($search = ($validated['search'] ?? null)) {
+            $query->where(function ($q) use ($search) {
                 // Since Spatie Translatable stores JSON, we can do a JSON search or like search on title
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('author', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('author', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
 

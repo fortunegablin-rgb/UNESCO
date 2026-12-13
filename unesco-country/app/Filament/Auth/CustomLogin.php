@@ -3,11 +3,25 @@
 namespace App\Filament\Auth;
 
 use Filament\Auth\Pages\Login;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Illuminate\Contracts\Support\Htmlable;
 
 class CustomLogin extends Login
 {
     protected string $view = 'filament.auth.login';
+
+    protected function getEmailFormComponent(): Component
+    {
+        return TextInput::make('email')->label('Username or email')->required()->maxLength(190)->autocomplete('username')->autofocus();
+    }
+
+    protected function getCredentialsFromFormData(#[\SensitiveParameter] array $data): array
+    {
+        $login = strtolower(trim($data['email']));
+
+        return [filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username' => $login, 'password' => $data['password']];
+    }
 
     public function getLayout(): string
     {

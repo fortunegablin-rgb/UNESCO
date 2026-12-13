@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'UNESCO Opportunities — Fellowships, Grants and Calls | ZIMNATCOM')
-@section('meta_description', 'UNESCO opportunities for individuals and institutions in Zimbabwe: fellowships, scholarships, grants, research programmes, training, calls for proposals and international networks.')
+@section('title', __('UNESCO Opportunities — Fellowships, Grants and Calls | ZIMNATCOM'))
+@section('meta_description', __('UNESCO opportunities for individuals and institutions in Zimbabwe: fellowships, scholarships, grants, research programmes, training, calls for proposals and international networks.'))
 
 @section('content')
 
     <x-page-hero
-        eyebrow="Take part"
-        title="Opportunities"
+        :eyebrow="__('Take part')"
+        :title="__('Opportunities')"
         :lead="$opportunities['lead']"
-        :breadcrumbs="[['label' => 'Opportunities']]" />
+        :breadcrumbs="[['label' => __('Opportunities')]]" />
 
     <x-section-nav />
 
@@ -40,8 +40,7 @@
 
                     <div class="mt-8 rounded-lg border-l-4 border-unesco bg-sky/50 px-6 py-5">
                         <p class="text-[14.5px] leading-relaxed text-slate-ink">
-                            Current openings are published through the Commission's official communication channels.
-                            Announcements issued by the Secretariat will also appear in the <a href="{{ zim_url('news.index') }}" class="link-quiet">News Centre</a>.
+                            {{ __('Current openings are published through the Commission\'s official communication channels. Announcements issued by the Secretariat will also appear in the') }} <a href="{{ zim_url('news.index') }}" class="link-quiet">{{ __('News Centre') }}</a>.
                         </p>
                     </div>
                 </div>
@@ -62,7 +61,7 @@
                         </div>
 
                         <div class="mt-6 rounded-xl border border-stone-deep bg-stone p-7">
-                            <p class="eyebrow text-gold">By programme area</p>
+                            <p class="eyebrow text-gold">{{ __('By programme area') }}</p>
                             <ul class="mt-4 space-y-2.5">
                                 @foreach ($sectors as $sector)
                                     <li>
@@ -84,10 +83,10 @@
         </div>
 
 <x-cta-band
-        title="Applying through the National Commission"
-        body="Where applications are required to pass through the National Commission, this is clearly indicated in the relevant announcement. Contact the Secretariat if you are unsure whether a call requires national nomination."
+        :title="__('Applying through the National Commission')"
+        :body="__('Where applications are required to pass through the National Commission, this is clearly indicated in the relevant announcement. Contact the Secretariat if you are unsure whether a call requires national nomination.')"
         :links="[
-            ['label' => 'Contact the Secretariat', 'href' => zim_url('contact')],
+            ['label' => __('Contact the Secretariat'), 'href' => zim_url('contact')],
             ['label' => 'Read the news', 'href' => zim_url('news.index'), 'style' => 'secondary'],
         ]" />
 

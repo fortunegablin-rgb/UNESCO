@@ -1,4 +1,4 @@
-@props(['links' => null, 'label' => 'Section navigation'])
+@props(['links' => null, 'label' => __('Section navigation')])
 
 @php
     /**
@@ -29,7 +29,7 @@
                     <a href="{{ $link['href'] }}"
                        @if ($active) aria-current="page" @endif
                        class="focus-ring shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 {{ $active ? 'bg-sky text-primary ring-1 ring-primary/20' : 'text-muted-foreground hover:bg-accent hover:text-foreground' }}">
-                        {{ $link['label'] }}
+                        {{ __($link['label']) }}
                     </a>
                 @endforeach
             </nav>

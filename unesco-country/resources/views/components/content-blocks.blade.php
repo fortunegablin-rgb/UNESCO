@@ -13,7 +13,9 @@
             $anchor = $heading ? \Illuminate\Support\Str::slug($heading) : null;
         @endphp
 
-        @if ($type === 'text' && ! empty($block['body']))
+        @if ($type === 'rich_text')
+            <section class="prose-gov">{!! \Filament\Forms\Components\RichEditor\RichContentRenderer::make($block['html'] ?? '')->toHtml() !!}</section>
+        @elseif ($type === 'text' && ! empty($block['body']))
             @if (! empty($block['callout']))
                 <aside class="relative rounded-lg border-l-4 border-gold bg-gold-tint px-6 py-6 md:px-8" role="note">
                     @if ($heading)
@@ -120,7 +122,7 @@
                 <dl class="mt-5 divide-y divide-stone-deep border-y border-stone-deep">
                     @foreach ($block['items'] as $item)
                         <div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:gap-8">
-                            <dt class="eyebrow shrink-0 text-slate-ink/55 sm:w-52 sm:pt-1">{{ $item['label'] }}</dt>
+                            <dt class="eyebrow shrink-0 text-slate-ink/55 sm:w-52 sm:pt-1">{{ __($item['label']) }}</dt>
                             <dd class="text-[15.5px] font-medium text-navy">{{ $item['value'] }}</dd>
                         </div>
                     @endforeach

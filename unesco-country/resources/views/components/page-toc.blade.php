@@ -1,4 +1,4 @@
-@props(['blocks' => [], 'title' => 'On this page'])
+@props(['blocks' => [], 'title' => __('On this page')])
 
 @php
     $headings = collect($blocks)

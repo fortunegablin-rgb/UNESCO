@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Publications and Resources — ZIMNATCOM for UNESCO')
-@section('meta_description', 'Reports, strategic plans, policy documents, guidelines, UNESCO publications and other resources from the Zimbabwe National Commission for UNESCO.')
+@section('title', __('Publications and Resources — ZIMNATCOM for UNESCO'))
+@section('meta_description', __('Reports, strategic plans, policy documents, guidelines, UNESCO publications and other resources from the Zimbabwe National Commission for UNESCO.'))
 
 @php
     $pubs = zim_content('publications');
     $categories = [
-        'report' => 'Reports',
-        'newsletter' => 'Newsletters',
-        'handbook' => 'Handbooks',
-        'policy' => 'Policy documents',
+        'report' => __('Reports'),
+        'newsletter' => __('Newsletters'),
+        'handbook' => __('Handbooks'),
+        'policy' => __('Policy documents'),
     ];
     $activeCategory = request()->query('category');
     $search = request()->query('search');
@@ -18,8 +18,8 @@
 @section('content')
 
     <x-page-hero
-        eyebrow="Resources"
-        title="Publications and Resources"
+        :eyebrow="__('Resources')"
+        :title="__('Publications and Resources')"
         :lead="$pubs['lead']"
         :breadcrumbs="[['label' => 'Publications']]" />
 
@@ -49,11 +49,11 @@
                 <div class="lg:col-span-5">
                     {{-- Search and filter --}}
                     <form action="{{ zim_url('publications.index') }}" method="GET" role="search" class="rounded-xl border border-stone-deep bg-stone p-6">
-                        <label for="publication-search" class="eyebrow text-slate-ink/50">Search resources</label>
+                        <label for="publication-search" class="eyebrow text-slate-ink/50">{{ __('Search resources') }}</label>
                         <div class="mt-3 flex items-center gap-2 rounded-xl border border-stone-deep bg-white px-3">
                             <x-ico name="search" class="h-4 w-4 text-slate-ink/40" />
                             <input id="publication-search" type="search" name="search" value="{{ $search }}"
-                                   placeholder="Title, author or subject…"
+                                   placeholder="{{ __('Title, author or subject…') }}"
                                    class="focus-ring w-full border-0 bg-transparent py-3 text-[14px] text-navy placeholder:text-slate-ink/40 focus:outline-none">
                         </div>
 
@@ -63,14 +63,14 @@
 
                         <button type="submit"
                                 class="focus-ring mt-4 w-full rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
-                            Search resources
+                            {{ __('Search resources') }}
                         </button>
                     </form>
 
                     @if ($search)
                         <p class="mt-4 text-[13.5px] text-slate-ink/70">
-                            Showing results for <strong class="text-navy">“{{ $search }}”</strong>.
-                            <a href="{{ zim_url('publications.index') }}" class="link-quiet">Clear</a>
+                            {{ __('Showing results for') }} <strong class="text-navy">“{{ $search }}”</strong>.
+                            <a href="{{ zim_url('publications.index') }}" class="link-quiet">{{ __('Clear') }}</a>
                         </p>
                     @endif
                 </div>
@@ -81,11 +81,11 @@
     {{-- Filters --}}
     <section class="border-y border-stone-deep bg-white/30">
         <div class="shell">
-            <nav class="flex flex-wrap items-center gap-2 py-4" aria-label="Publication categories">
+            <nav class="flex flex-wrap items-center gap-2 py-4" aria-label="{{ __('Publication categories') }}">
                 <a href="{{ $search ? zim_url('publications.index', ['search' => $search]) : zim_url('publications.index') }}"
                    @if (! $activeCategory) aria-current="page" @endif
                    class="focus-ring rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors {{ ! $activeCategory ? 'bg-navy text-white' : 'border border-stone-deep bg-white text-slate-ink/80 hover:border-unesco/40 hover:text-unesco-deep' }}">
-                    All resources
+                    {{ __('All resources') }}
                 </a>
                 @foreach ($categories as $key => $label)
                     @php
@@ -116,19 +116,19 @@
                         <x-card
                             :href="zim_url('publications.show', ['slug' => $publication->slug])"
                             :title="$publication->title"
-                            :eyebrow="ucfirst($publication->category)"
+                            :eyebrow="ucfirst(__($publication->category))"
                             :description="\Illuminate\Support\Str::limit(strip_tags((string) $publication->description), 150)"
                             :image="$cover"
                             :meta="array_filter([
-                                $publication->publication_date?->format('F Y'),
+                                $publication->publication_date?->locale(app()->getLocale())->translatedFormat('F Y'),
                                 $publication->author,
-                                $publication->pages ? $publication->pages . ' pages' : null,
+                                $publication->pages ? trans_choice(':count page|:count pages', $publication->pages, ['count' => $publication->pages]) : null,
                             ])"
                             cta="View resource">
                             @if ($file)
                                 <span class="mt-4 inline-flex items-center gap-2 self-start text-[13px] font-semibold text-unesco-deep">
                                     <x-ico name="download" class="h-3.5 w-3.5" />
-                                    Download available
+                                    {{ __('Download available') }}
                                 </span>
                             @endif
                         </x-card>
@@ -138,21 +138,21 @@
                 <div class="mt-12">{{ $publications->links() }}</div>
             @else
                 <x-empty-state
-                    title="{{ $search || $activeCategory ? 'No resources match your search' : 'No resources have been published yet' }}"
+                    title="{{ $search || $activeCategory ? __('No resources match your search') : __('No resources have been published yet') }}"
                     body="{{ $search || $activeCategory
-                        ? 'Try a different keyword or clear the filters to see every resource held in the centre.'
-                        : 'Reports, strategic plans, policy documents, guidelines and UNESCO publications are published here by the ZIMNATCOM Secretariat.' }}"
+                        ? __('Try a different keyword or clear the filters to see every resource held in the centre.')
+                        : __('Reports, strategic plans, policy documents, guidelines and UNESCO publications are published here by the ZIMNATCOM Secretariat.') }}"
                     icon="library">
                     <div class="mt-7 flex flex-wrap justify-center gap-3">
                         @if ($search || $activeCategory)
                             <a href="{{ zim_url('publications.index') }}"
                                class="focus-ring inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-unesco-deep">
-                                Clear filters
+                                {{ __('Clear filters') }}
                             </a>
                         @endif
                         <a href="{{ zim_url('media') }}"
                            class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy/20 px-5 py-3 text-[14px] font-semibold text-navy transition-colors hover:border-unesco hover:text-unesco-deep">
-                            Visit the Media Centre
+                            {{ __('Visit the Media Centre') }}
                         </a>
                     </div>
                 </x-empty-state>
