@@ -134,10 +134,16 @@
 .library-details { padding: 17px; }
 .library-group { font-size: 9px; color: #83928a; text-transform: uppercase; letter-spacing: .08em; }
 .library-details h2 { font-size: 13px; font-weight: 600; color: #2c4751; margin: 4px 0 13px; overflow-wrap: anywhere; }
-.library-file { font-size: 10px; color: #63796f; display: flex; flex-direction: column; gap: 8px; }
-.library-file input { width: 100%; font-size: 10px; }
+.library-file { font-size: 12px; font-weight: 600; color: #365767; display: flex; flex-direction: column; gap: 9px; cursor: pointer; }
+.library-file input, .library-upload input[type="file"] { width: 100%; min-width: 0; font-size: 12px; font-weight: 400; color: #52665e; cursor: pointer; }
+.library-file input::file-selector-button, .library-upload input[type="file"]::file-selector-button { margin-right: 10px; padding: 10px 15px; min-height: 40px; border: 1px solid #275c70; border-radius: 5px; background: #eaf2f5; color: #17495e; font: inherit; font-weight: 650; cursor: pointer; transition: background .15s, border-color .15s; }
+.library-file input:hover::file-selector-button, .library-upload input[type="file"]:hover::file-selector-button { background: #d5e8ef; border-color: #153e50; }
+.library-file input:focus-visible, .library-upload input[type="file"]:focus-visible { outline: 3px solid #4196b4; outline-offset: 4px; border-radius: 5px; }
+.dark .library-file input, .dark .library-upload input[type="file"] { color: #b2c8be; }
+.dark .library-file input::file-selector-button, .dark .library-upload input[type="file"]::file-selector-button { background: #315b6a; border-color: #83b1bf; color: #fff; }
+.dark .library-file input:hover::file-selector-button, .dark .library-upload input[type="file"]:hover::file-selector-button { background: #407184; }
 .library-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 11px; }
-.library-actions button { color: #426879; text-decoration: underline; font-size: 11px; }
+.library-actions button { color: #315c70; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; font-weight: 600; cursor: pointer; padding: 8px 0; }
 .library-actions .library-replace { color: white; background: #275c70; border-radius: 4px; padding: 7px 10px; text-decoration: none; }
 .library-replaced { font-size: 10px; color: #50805b; margin-bottom: 9px; }
 .library-error { font-size: 11px; color: #ad3e36; margin-top: 8px; }
