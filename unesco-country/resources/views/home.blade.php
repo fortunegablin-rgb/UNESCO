@@ -23,8 +23,8 @@
             reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
             start() {
                 this.stop();
-                if (this.reduced || this.total < 2) return;
-                this.timer = setInterval(() => { this.i = (this.i + 1) % this.total }, 9000);
+                if (this.reduced || this.total < 2 || ! @js($content['home']['banner_autoplay'] ?? true)) return;
+                this.timer = setInterval(() => { this.i = (this.i + 1) % this.total }, {{ max(3, min(30, (int) ($content['home']['banner_interval'] ?? 9))) * 1000 }});
             },
             stop() { if (this.timer) { clearInterval(this.timer); this.timer = null } },
             go(n) { this.i = n; this.start() },
@@ -105,57 +105,24 @@
                     @endif
                 </div>
 
-                {{-- Right: a pale-stone notice register with quiet charcoal
-                     detailing, for neutral contrast against the indigo banner. --}}
-                @php $bannerNotices = collect($notices['items'] ?? [])->sortByDesc('date')->take(2); @endphp
-                <div class="lg:col-span-5">
-                    <div class="group relative overflow-hidden rounded-2xl border border-[#d3d0ca] bg-[#f3f1ec]/[0.97] shadow-[0_26px_60px_-22px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#8d877d]/70">
-                        <span class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#57534e] via-[#a69b87] to-[#d0c5ae]" aria-hidden="true"></span>
-
-                        <div class="p-6 sm:p-7">
-                            <div class="flex items-center justify-between gap-3">
-                                <p class="flex items-center gap-2.5 text-[11.5px] font-bold tracking-[0.18em] text-[#514c45] uppercase">
-                                    <span class="inline-block h-1.5 w-1.5 rotate-45 bg-[#8b806d]" aria-hidden="true"></span>
-                                    {{ $notices['heading'] ?? __('Notices') }}
-                                </p>
-
-                                @if ($bannerNotices->isNotEmpty())
-                                    <span class="rounded-full border border-[#aaa396]/50 bg-[#e8e5de] px-2.5 py-0.5 text-[10.5px] font-bold tabular-nums text-[#514c45]">
-                                        {{ str_pad((string) $bannerNotices->count(), 2, '0', STR_PAD_LEFT) }}
-                                    </span>
-                                @endif
-                            </div>
-
-                            <span class="mt-3.5 block h-px w-full bg-[#8b806d]/25" aria-hidden="true"></span>
-
-                            @if ($bannerNotices->isEmpty())
-                                <p class="mt-4 text-[13.5px] leading-relaxed text-[#5b4a3c]">
-                                    {{ $notices['empty'] ?? __('There are no notices at present.') }}
-                                </p>
-                            @else
-                                <ul class="mt-1 divide-y divide-[#aaa396]/35">
-                                    @foreach ($bannerNotices as $notice)
-                                        <li class="py-3.5">
-                                            <time datetime="{{ $notice['date'] }}"
-                                                  class="block text-[10px] font-bold tracking-[0.16em] text-[#655c4f] uppercase">
-                                                {{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M Y') }}
-                                            </time>
-                                            <p class="mt-1.5 text-[13.5px] leading-[1.45] font-medium text-indigo-deep">
-                                                {{ $notice['title'] }}
-                                            </p>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
-
-                            <a href="{{ zim_url('notices.index') }}"
-                               class="focus-ring mt-5 inline-flex items-center gap-2 rounded-full border border-[#aaa396]/60 bg-[#e8e5de] px-4 py-2 text-[12.5px] font-semibold text-[#514c45] transition-all duration-300 hover:border-[#57534e] hover:bg-[#57534e] hover:text-white">
-                                {{ __('View notice board') }}
-                                <x-ico name="arrow-right" class="h-3.5 w-3.5 text-[#766b5c] transition-transform duration-300 group-hover:translate-x-1" />
-                            </a>
-                        </div>
+                @if (($content['home']['notice_enabled'] ?? true) && ! empty($notices['items']))
+                    <div class="lg:col-span-5">
+                        <aside class="hero-bulletin" aria-labelledby="hero-notice-heading">
+                            <header><h2 id="hero-notice-heading">{{ $notices['heading'] ?? __('Notices') }}</h2><a href="{{ zim_url('notices.index') }}">{{ __('All notices') }} <span aria-hidden="true">→</span></a></header>
+                            <ol>
+                                @foreach (array_slice($notices['items'], 0, 2) as $notice)
+                                    <li>
+                                        @if (! empty($notice['date']))<time datetime="{{ $notice['date'] }}">{{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M') }}</time>@else<span class="hero-notice-date">{{ __('Notice') }}</span>@endif
+                                        <div><h3><a href="{{ ($notice['url'] ?? null) ?: (zim_url('notices.index').'#'.\App\Support\WebsiteCms::noticeAnchor($notice)) }}">{{ $notice['title'] }}</a></h3>
+                                            @if ($loop->first && ! empty($notice['body']))<p>{{ \Illuminate\Support\Str::limit($notice['body'], 115) }}</p>@endif
+                                        </div>
+                                    </li>
+                                @endforeach
+                            </ol>
+                            <footer>{{ __('Official notices') }}</footer>
+                        </aside>
                     </div>
-                </div>
+                @endif
             </div>
 
             {{-- Showreel controls --}}
@@ -199,11 +166,13 @@
         </div>
     </section>
 
-    {{-- Notice ticker --}}
-    <x-ticker :items="$notices['items'] ?? []"
-              :label="$notices['heading'] ?? __('Notices')"
-              :href="zim_url('notices.index')"
-              :speed="$content['home']['ticker_speed'] ?? 46" />
+    @if ($content['home']['ticker_enabled'] ?? true)
+        <x-ticker :items="\App\Support\WebsiteCms::notices('ticker')"
+                  :label="$content['home']['ticker_label'] ?? $notices['heading'] ?? __('Notices')"
+                  :href="zim_url('notices.index')" :speed="$content['home']['ticker_speed'] ?? 46" />
+    @endif
+
+    <x-advertisements placement="homepage" />
 
     {{-- ============================================================
          01 · Gateway — a copper-ruled ledger on warm ivory.
@@ -223,6 +192,21 @@
                 </a>
             </div>
 
+            @if ($latestArticles->isNotEmpty())
+                <div class="homepage-news-grid">
+                    @foreach ($latestArticles as $article)
+                        @php
+                            $image = $article->getFirstMediaUrl('featured_image') ?: ($article->featured_image ? 'storage/'.$article->featured_image : null);
+                        @endphp
+                        <article class="homepage-news-item">
+                            @if ($image)<a href="{{ zim_url('news.show', ['slug' => $article->slug]) }}"><img src="{{ \App\Support\Site::image($image) }}" alt="{{ $article->title }}" loading="lazy"></a>@endif
+                            <time datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->locale(app()->getLocale())->translatedFormat('j F Y') }}</time>
+                            <h3><a href="{{ zim_url('news.show', ['slug' => $article->slug]) }}">{{ $article->title }}</a></h3>
+                            @if ($article->excerpt)<p>{{ \Illuminate\Support\Str::limit(strip_tags($article->excerpt), 160) }}</p>@endif
+                        </article>
+                    @endforeach
+                </div>
+            @else
             <div class="mt-10 grid overflow-hidden rounded-2xl border border-[#e4dccf] bg-white shadow-[0_14px_40px_-26px_rgba(60,40,25,0.22)] sm:grid-cols-2">
                 @foreach ([
                     ['title' => 'Latest News', 'href' => zim_url('news.index'),
@@ -248,6 +232,7 @@
                     </a>
                 @endforeach
             </div>
+            @endif
         </div>
     </section>
 

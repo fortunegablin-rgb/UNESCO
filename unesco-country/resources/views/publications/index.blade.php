@@ -108,8 +108,8 @@
                 <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($publications as $publication)
                         @php
-                            $cover = $publication->getFirstMediaUrl('cover')
-                                ?: ($publication->cover_image ? asset('storage/' . $publication->cover_image) : null);
+                            $cover = $publication->getFirstMediaUrl('cover_image')
+                                ?: ($publication->cover_image ? \App\Support\Site::image('storage/' . $publication->cover_image) : null);
                             $file = $publication->getFirstMediaUrl('file') ?: ($publication->file_path ? asset('storage/' . $publication->file_path) : null);
                         @endphp
 

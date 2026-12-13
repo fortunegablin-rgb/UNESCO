@@ -17,6 +17,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -28,12 +29,12 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(CustomLogin::class)
-            ->brandName('UNESCO Zimbabwe')
+            ->brandName('ZIMNATCOM')
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()
-            ->navigationGroups(['Website', 'Content', 'Events', 'Publications', 'People', 'Reference', 'Management'])
+            ->navigationGroups(['Homepage', 'Content', 'Media', 'Campaigns', 'Administration'])
             ->favicon(url('/unesco-icon.png'))
-            ->brandLogo(url('/unesco-icon.png'))
+            ->brandLogo(fn () => new HtmlString(view('filament.brand')->render()))
             ->colors([
                 'primary' => Color::hex('#0A6E96'),
             ])

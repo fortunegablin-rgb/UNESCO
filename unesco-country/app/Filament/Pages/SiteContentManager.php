@@ -12,6 +12,8 @@ use Livewire\WithFileUploads;
 
 class SiteContentManager extends Page
 {
+    protected static bool $shouldRegisterNavigation = false;
+
     use WithFileUploads;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-pencil-square';
@@ -127,7 +129,7 @@ class SiteContentManager extends Page
             'data.ticker_speed' => ['required', 'integer', 'min:20', 'max:120'],
         ]);
 
-        $notices = $this->cleanRows($this->data['notices'] ?? [], ['title', 'date', 'body', 'url']);
+        $notices = $this->cleanRows($this->data['notices'] ?? [], ['title', 'date', 'body', 'url', 'id', 'draft', 'published', 'expires_at', 'in_banner', 'in_ticker']);
         $leadership = $this->cleanRows($this->data['leadership'] ?? [], ['name', 'role', 'photo', 'focus', 'note']);
         $heroImages = $this->cleanRows($this->data['hero_images'] ?? [], ['type', 'src', 'caption']);
         foreach ($this->bannerImageUploads as $upload) {

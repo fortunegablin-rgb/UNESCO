@@ -29,10 +29,6 @@
 
                 {{-- Fixed label --}}
                 <p class="hidden shrink-0 items-center gap-2 text-[10.5px] font-bold tracking-[0.18em] text-gold uppercase sm:flex">
-                    <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
-                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/60"></span>
-                        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold"></span>
-                    </span>
                     {{ __($label) }}
                 </p>
 

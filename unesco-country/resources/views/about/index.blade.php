@@ -9,7 +9,7 @@
     {{-- Great Zimbabwe photographic backdrop, About page only. Set inline so the
          URL resolves against the app host: the stylesheet is served by Vite in
          development, where a root-relative /images path would 404. --}}
-    <div class="antique-page" style="background-image: url('{{ asset('images/great-zimbabwe.jpg') }}')">
+    <div class="antique-page" style="background-image: url('{{ \App\Support\Site::image('images/great-zimbabwe.jpg') }}')">
 
     <x-page-hero
         :eyebrow="__('About Us')"

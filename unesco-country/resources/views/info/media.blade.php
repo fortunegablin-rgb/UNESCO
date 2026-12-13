@@ -42,7 +42,7 @@
                             @foreach ($media['gallery_photos'] as $photo)
                                 <figure class="overflow-hidden rounded-xl border border-stone-deep bg-stone/60">
                                     <img src="{{ \App\Support\Site::image($photo['src']) }}" alt="{{ $photo['alt'] ?? $photo['title'] ?? '' }}" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async">
-                                    @if (! empty($photo['caption']) || ! empty($photo['title']))<figcaption class="p-3 text-xs text-slate-ink/75">{{ $photo['caption'] ?? $photo['title'] }}</figcaption>@endif
+                                    @if (! empty($photo['caption']) || ! empty($photo['title']))<figcaption class="p-3 text-xs text-slate-ink/75">{{ ($photo['caption'] ?? null) ?: $photo['title'] }}</figcaption>@endif
                                 </figure>
                             @endforeach
                         </div>
@@ -83,7 +83,7 @@
                                     @else
                                         <video controls preload="metadata" class="aspect-video w-full bg-navy"><source src="{{ \App\Support\Site::image($video['src']) }}"></video>
                                     @endif
-                                    @if (! empty($video['caption']) || ! empty($video['title']))<figcaption class="p-3 text-xs text-slate-ink/75">{{ $video['caption'] ?? $video['title'] }}</figcaption>@endif
+                                    @if (! empty($video['caption']) || ! empty($video['title']))<figcaption class="p-3 text-xs text-slate-ink/75">{{ ($video['caption'] ?? null) ?: $video['title'] }}</figcaption>@endif
                                 </figure>
                             @endforeach
                         </div>

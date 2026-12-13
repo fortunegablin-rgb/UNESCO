@@ -2,7 +2,7 @@
 
 @php
     $image = $article->getFirstMediaUrl('featured_image')
-        ?: ($article->featured_image ? asset('storage/' . $article->featured_image) : null);
+        ?: ($article->featured_image ? \App\Support\Site::image('storage/' . $article->featured_image) : null);
     $published = $article->published_at ?? $article->created_at;
 @endphp
 
@@ -36,7 +36,7 @@
             <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
                 <article class="lg:col-span-8">
                     @if ($image)
-                        <img src="{{ $image }}" alt=""
+                        <img src="{{ \App\Support\Site::image($image) }}" alt=""
                              class="mb-10 aspect-[16/9] w-full rounded-xl border border-stone-deep object-cover" loading="lazy">
                     @endif
 

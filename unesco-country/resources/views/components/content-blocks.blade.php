@@ -14,7 +14,7 @@
         @endphp
 
         @if ($type === 'rich_text')
-            <section class="prose-gov">{!! \Filament\Forms\Components\RichEditor\RichContentRenderer::make($block['html'] ?? '')->toHtml() !!}</section>
+            <section class="prose-gov">{!! \App\Support\Site::renderRichText($block['html'] ?? '') !!}</section>
         @elseif ($type === 'text' && ! empty($block['body']))
             @if (! empty($block['callout']))
                 <aside class="relative rounded-lg border-l-4 border-gold bg-gold-tint px-6 py-6 md:px-8" role="note">

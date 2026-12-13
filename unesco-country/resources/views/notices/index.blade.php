@@ -26,7 +26,7 @@
                 </div>
 
                 <div class="lg:col-span-8">
-                    @php $items = collect($notices['items'] ?? [])->sortByDesc('date')->values(); @endphp
+                    @php $items = collect($notices['items'] ?? [])->values(); @endphp
 
                     @if ($items->isEmpty())
                         <div class="rounded-xl border border-stone-deep bg-stone p-8">
@@ -35,19 +35,19 @@
                     @else
                         <ul class="grid gap-4">
                             @foreach ($items as $notice)
-                                <li class="rounded-xl border border-stone-deep bg-white p-6 shadow-xs">
+                                <li id="{{ \App\Support\WebsiteCms::noticeAnchor($notice) }}" class="scroll-mt-28 rounded-xl border border-stone-deep bg-white p-6 shadow-xs">
                                     <div class="flex flex-wrap items-center gap-3">
-                                        <time datetime="{{ $notice['date'] }}"
+                                        @if (! empty($notice['date']))<time datetime="{{ $notice['date'] }}"
                                               class="text-[12px] font-semibold tracking-wide text-unesco-deep uppercase">
                                             {{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j F Y') }}
-                                        </time>
+                                        </time>@endif
                                         @if (! empty($notice['draft']))
                                             <span class="ui-badge ui-badge-gold">{{ __('Draft') }}</span>
                                         @endif
                                     </div>
 
                                     <h2 class="mt-2 font-serif text-[1.15rem] font-semibold leading-snug text-navy">
-                                        {{ $notice['title'] }}
+                                        @if (! empty($notice['url']))<a href="{{ $notice['url'] }}" class="hover:underline">{{ $notice['title'] }}</a>@else{{ $notice['title'] }}@endif
                                     </h2>
 
                                     @if (! empty($notice['body']))

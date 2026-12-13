@@ -11,9 +11,20 @@ npm run build
 
 The command prompts for a password of at least 12 characters. There are no built-in production credentials.
 
-Use the dashboard to create articles, events, publications and programmes. The website content manager edits homepage copy, notices, leadership, galleries, image replacements and the chatbot setting. Save changes before leaving the editor. Article publishing requires a publication date; French translations are optional.
+The dashboard links to dedicated editors:
 
-Uploads use the public disk for article images and publication files. Website-editor uploads are stored under `public/images` and `public/videos`. Both locations must be writable. Keep the `public/storage` symlink when deploying.
+- **Banner:** opening words, ordered photo/video slides, video cover pictures and automatic playback.
+- **Notices & ticker:** ordered announcements, draft/published state, publication and expiry dates, banner/ticker visibility, links and ticker speed.
+- **Pages & content:** English and French text for the homepage, institutional pages, leadership, programme areas, existing programmes, heritage, contact details and footer.
+- **News, Programmes, Events and Publications:** articles, programme information, event dates and registration, reports and downloadable files.
+- **Gallery:** photo/video uploads, YouTube links, captions, descriptions, ordering and visibility.
+- **Image library:** searchable website pictures, uploads, site-wide replacements and restoration of originals.
+- **Advertisements:** artwork, destination links, English/French copy, homepage or footer placement, publication windows and order.
+- **Enquiry inbox:** contact submissions and follow-up.
+
+Save changes before leaving an editor or switching languages. Article publishing requires a publication date. Draft, future and expired notices are hidden publicly; the banner notice panel stays hidden when there are no published notices. The older content-manager URL remains available for the chatbot setting and older bookmarks.
+
+New uploads use the public disk under `storage/app/public`. Existing website images and videos remain under `public/images` and `public/videos`. Keep `storage/app/public` writable and the `public/storage` symlink when deploying. Run `php artisan migrate --force` during deployment for advertisement storage and the existing `admi` administrator username correction; the correction preserves the password and skips an occupied `admin` username.
 
 The editor accepts images up to 15 MB and videos up to 50 MB; publication documents accept PDF or Word files up to 20 MB. `public/.user.ini` sets PHP upload limits for hosts supporting per-directory configuration. Configure the web server request limit to at least 64 MB as well. For local testing with these upload limits, run from `public/`:
 
@@ -27,7 +38,7 @@ Run `php artisan test` from the application directory for access, login, resourc
 
 Active programmes created in admin appear immediately in the selected area of the public programme directory, on their detail pages and in site search. Set the programme area and fill the English and French tabs. Archived or deleted programmes are hidden publicly. The edit page provides a website preview link.
 
-The public `/fr` site uses the maintained French catalogue in `resources/lang/fr.json`. Routes and media paths are shared across languages. In Website content, choose English or Français to edit that language; save before switching. French content overrides are stored separately from English overrides.
+The public `/fr` site uses the maintained French catalogue in `resources/lang/fr.json`. Routes and media paths are shared across languages. In the banner, notices, gallery and page editors, choose English or Français to edit that language; save before switching. French content overrides are stored separately from English overrides.
 
 ### Contact enquiries and email delivery
 

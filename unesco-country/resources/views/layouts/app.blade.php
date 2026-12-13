@@ -49,15 +49,15 @@
     <meta property="og:description" content="@yield('og_description', $meta['default_description'])">
     <meta property="og:url" content="{{ request()->url() }}">
     <meta property="og:locale" content="{{ $currentLanguage === 'fr' ? 'fr_FR' : 'en_ZW' }}">
-    <meta property="og:image" content="@yield('og_image', asset('Logo_UNESCO_2021_blue.webp'))">
+    <meta property="og:image" content="@yield('og_image', \App\Support\Site::image('Logo_UNESCO_2021_blue.webp'))">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', $org['name'])">
     <meta name="twitter:description" content="@yield('og_description', $meta['default_description'])">
-    <meta name="twitter:image" content="@yield('og_image', asset('Logo_UNESCO_2021_blue.webp'))">
+    <meta name="twitter:image" content="@yield('og_image', \App\Support\Site::image('Logo_UNESCO_2021_blue.webp'))">
 
-    <link rel="icon" href="{{ asset('unesco-icon.png') }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ asset('unesco-icon.png') }}">
+    <link rel="icon" href="{{ \App\Support\Site::image('unesco-icon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ \App\Support\Site::image('unesco-icon.png') }}">
 
     {{-- Structured data: the Commission as a government organisation --}}
     @hasSection('structured_data')
@@ -71,7 +71,7 @@
             'alternateName' => $org['abbreviation'],
             'description' => $meta['default_description'],
             'url' => url('/'),
-            'logo' => asset('Logo_UNESCO_2021_blue.webp'),
+            'logo' => \App\Support\Site::image('Logo_UNESCO_2021_blue.webp'),
             'foundingDate' => '1987-03-03',
             'parentOrganization' => ['@type' => 'GovernmentOrganization', 'name' => $org['ministry']],
             'address' => [
@@ -93,6 +93,7 @@
     {{ Vite::fonts() }}
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>:root { --site-stone-texture: url(@json(\App\Support\Site::image('images/textures/stone-engraved.jpg'))); }</style>
 </head>
 <body class="min-h-full bg-white font-sans text-slate-ink antialiased">
 
@@ -109,6 +110,7 @@
         @yield('content')
     </main>
 
+    <x-advertisements placement="site_footer" />
     @include('components.footer')
     @include('components.site-chatbot')
 

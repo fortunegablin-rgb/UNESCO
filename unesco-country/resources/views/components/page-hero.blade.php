@@ -43,8 +43,9 @@
                 <h1 class="display mt-4 {{ $titleSize }} text-white">{{ $title }}</h1>
             @endif
 
-            {{-- The `lead` paragraph is no longer rendered in page headers; the
-                 prop is still accepted so callers keep working unchanged. --}}
+            @if ($lead)
+                <p class="mt-5 max-w-3xl text-[15px] leading-relaxed text-white/80">{{ $lead }}</p>
+            @endif
 
             @if (! empty($meta))
                 <dl class="mt-9 flex flex-wrap gap-x-10 gap-y-5 border-t border-white/15 pt-6">

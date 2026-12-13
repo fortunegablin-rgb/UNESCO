@@ -28,9 +28,11 @@ class PublicationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Publications';
+    protected static string|UnitEnum|null $navigationGroup = 'Content';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 5;
+
+    protected static ?string $navigationLabel = 'Publications';
 
     protected static array $translatableAttributes = ['title', 'description'];
 

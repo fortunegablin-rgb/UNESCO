@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @php
-    $cover = $publication->getFirstMediaUrl('cover')
-        ?: ($publication->cover_image ? asset('storage/' . $publication->cover_image) : null);
+    $cover = $publication->getFirstMediaUrl('cover_image')
+        ?: ($publication->cover_image ? \App\Support\Site::image('storage/' . $publication->cover_image) : null);
     $file = $publication->getFirstMediaUrl('file')
         ?: ($publication->file_path ? asset('storage/' . $publication->file_path) : null);
 @endphp
@@ -56,7 +56,7 @@
                 <aside class="lg:col-span-4">
                     <div class="space-y-6 lg:sticky lg:top-28">
                         @if ($cover)
-                            <img src="{{ $cover }}" alt=""
+                            <img src="{{ \App\Support\Site::image($cover) }}" alt=""
                                  class="w-full rounded-xl border border-stone-deep object-cover" loading="lazy">
                         @endif
 

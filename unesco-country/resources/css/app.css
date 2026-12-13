@@ -654,7 +654,7 @@
    seamless 1/f noise so the tile repeats without a visible seam. */
 @utility stone-engraved {
     background-color: #e6e1d8;
-    background-image: url('/images/textures/stone-engraved.jpg');
+    background-image: var(--site-stone-texture, url('/images/textures/stone-engraved.jpg'));
     background-size: 900px 900px;
     background-repeat: repeat;
 }
@@ -1106,3 +1106,33 @@ header[data-scrolled="true"] .masthead-pad {
 header[data-scrolled="true"] .masthead-rule {
     opacity: 0;
 }
+
+/* Notice board: an editorial register on the opening photograph. */
+.hero-bulletin { background: #fafaf7; color: #1d303b; border: 1px solid #d9dedc; border-top: 3px solid #274a59; border-radius: 3px; }
+.hero-bulletin header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 20px 24px 15px; border-bottom: 1px solid #dce0dc; }
+.hero-bulletin header h2 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
+.hero-bulletin header > a { font-size: 11px; color: #46616c; white-space: nowrap; }
+.hero-bulletin ol { margin: 0; padding: 0 24px; list-style: none; }
+.hero-bulletin li { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 17px; padding: 20px 0; border-bottom: 1px solid #dce0dc; }
+.hero-bulletin li:last-child { border-bottom: 0; }
+.hero-bulletin time, .hero-notice-date { padding-top: 3px; font-size: 11px; line-height: 1.5; color: #67746e; font-weight: 500; }
+.hero-bulletin h3 { margin: 0; font-family: var(--font-serif, Georgia, serif); font-size: 19px; line-height: 1.27; font-weight: 600; letter-spacing: -.012em; }
+.hero-bulletin h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero-bulletin li p { margin: 9px 0 0; color: #56645f; font-size: 12px; line-height: 1.6; }
+.hero-bulletin footer { padding: 11px 24px; border-top: 1px solid #dce0dc; color: #728079; font-size: 10px; letter-spacing: .035em; }
+.homepage-news-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; margin-top: 36px; }
+.homepage-news-item img { aspect-ratio: 16/10; object-fit: cover; width: 100%; margin-bottom: 16px; }
+.homepage-news-item time { color: #64736e; font-size: 11px; }
+.homepage-news-item h3 { margin: 8px 0; font-family: var(--font-serif, Georgia, serif); font-size: 23px; line-height: 1.2; color: #153c50; }
+.homepage-news-item h3 a:hover { text-decoration: underline; }
+.homepage-news-item p { font-size: 14px; color: #596864; line-height: 1.6; }
+.site-advertisements { padding-top: 32px; padding-bottom: 32px; }
+.site-advertisement { display: flex; border: 1px solid #d9dfdc; background: #fff; margin-bottom: 16px; }
+.site-advertisement-image { display: block; width: 32%; flex-shrink: 0; }
+.site-advertisement-image img { height: 100%; max-height: 290px; min-height: 180px; width: 100%; object-fit: cover; }
+.site-advertisement-copy { padding: 25px 30px; }
+.site-advertisement-label { margin: 0 0 10px; text-transform: uppercase; color: #718079; font-size: 9px; letter-spacing: .1em; }
+.site-advertisement-copy h2 { font-family: var(--font-serif, Georgia, serif); font-size: 27px; color: #173c4c; line-height: 1.15; }
+.site-advertisement-copy > p:not(.site-advertisement-label) { font-size: 14px; line-height: 1.6; margin-top: 12px; color: #586863; }
+.site-advertisement-link { display: inline-block; margin-top: 17px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .homepage-news-grid { grid-template-columns: 1fr; } .site-advertisement { flex-direction: column; } .site-advertisement-image { width: 100%; } .site-advertisement-copy { padding: 22px; } .hero-bulletin header { padding: 17px 20px; } .hero-bulletin ol { padding: 0 20px; } }

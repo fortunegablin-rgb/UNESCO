@@ -5,8 +5,10 @@ namespace App\Support;
 use App\Models\Article;
 use App\Models\Programme;
 use App\Models\Setting;
+use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -71,6 +73,12 @@ class Site
 
     public static function image(string $path): string
     {
+        foreach (array_unique([url('/'), rtrim(config('app.url'), '/')]) as $origin) {
+            if (str_starts_with($path, $origin.'/')) {
+                $path = substr($path, strlen($origin) + 1);
+                break;
+            }
+        }
         $overrides = Cache::remember('site.image.overrides', 60, function (): array {
             $value = Setting::query()->where('key', 'site_image_overrides')->value('value');
             $decoded = is_string($value) ? json_decode($value, true) : null;
@@ -81,11 +89,18 @@ class Site
         $url = str_starts_with($resolved, '/') ? url($resolved) : asset($resolved);
         $absolutePath = public_path(ltrim($resolved, '/'));
 
-        if (! str_starts_with($resolved, 'http') && ! is_file($absolutePath)) {
+        if (! str_starts_with($resolved, 'http') && ! is_file($absolutePath) && ! (str_starts_with($resolved, 'storage/') && Storage::disk('public')->exists(substr($resolved, 8)))) {
             return asset($path);
         }
 
         return $url;
+    }
+
+    public static function renderRichText(string|array|null $content): string
+    {
+        $html = RichContentRenderer::make($content)->toHtml();
+
+        return preg_replace_callback('~(<img\b[^>]*\bsrc=)([\"\'])(.*?)\2~i', fn ($match) => $match[1].$match[2].e(self::image(html_entity_decode($match[3], ENT_QUOTES))).$match[2], $html);
     }
 
     public static function saveImageOverrides(array $overrides): void
@@ -128,6 +143,13 @@ class Site
             }
         };
         $walk(config('zimnatcom', []));
+        $walk(self::content('en'));
+        $walk(self::content('fr'));
+        foreach (Storage::disk('public')->allFiles() as $file) {
+            if (in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
+                $paths['storage/'.$file] = 'storage/'.$file;
+            }
+        }
 
         return array_keys($paths);
     }

@@ -167,8 +167,8 @@ class AdminPortalTest extends TestCase
 
     public function test_admin_can_sign_in_with_a_username(): void
     {
-        $admin = User::factory()->create(['username' => 'admi', 'password' => 'test-password-123', 'is_admin' => true]);
-        Livewire::test(CustomLogin::class)->fillForm(['email' => 'admi', 'password' => 'test-password-123'])
+        $admin = User::factory()->create(['username' => 'admin', 'password' => 'test-password-123', 'is_admin' => true]);
+        Livewire::test(CustomLogin::class)->fillForm(['email' => 'admin', 'password' => 'test-password-123'])
             ->call('authenticate')->assertHasNoErrors()->assertRedirect('/admin');
         $this->assertAuthenticatedAs($admin);
     }

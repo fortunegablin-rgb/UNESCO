@@ -33,6 +33,8 @@ class ProgrammeResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    protected static ?string $navigationLabel = 'Programmes';
+
     protected static array $translatableAttributes = ['title', 'description', 'content'];
 
     protected static array $locales = ['en', 'fr'];

@@ -1,0 +1,1 @@
+<span class="desk-brand"><img src="{{ asset('unesco-icon.png') }}" alt="UNESCO"><span><strong>ZIMNATCOM</strong><small>Website administration</small></span></span>

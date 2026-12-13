@@ -79,7 +79,7 @@
                     @foreach ($articles as $article)
                         @php
                             $image = $article->getFirstMediaUrl('featured_image')
-                                ?: ($article->featured_image ? asset('storage/' . $article->featured_image) : null);
+                                ?: ($article->featured_image ? \App\Support\Site::image('storage/' . $article->featured_image) : null);
                         @endphp
 
                         <x-card

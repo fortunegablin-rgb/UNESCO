@@ -19,9 +19,12 @@ class InfoController extends Controller
 
     public function media(): View
     {
-        return view('info.media', [
-            'media' => Site::content()['media'],
-        ]);
+        $media = Site::content()['media'];
+        foreach (['gallery_photos', 'gallery_videos'] as $key) {
+            $media[$key] = array_values(array_filter($media[$key] ?? [], fn ($item) => ! ($item['draft'] ?? false)));
+        }
+
+        return view('info.media', ['media' => $media]);
     }
 
     public function partnerships(): View

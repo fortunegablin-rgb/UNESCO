@@ -33,7 +33,9 @@ class ArticleResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Content';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $navigationLabel = 'News';
 
     protected static array $translatableAttributes = ['title', 'excerpt', 'content'];
 

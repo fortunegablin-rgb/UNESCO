@@ -18,6 +18,8 @@ use Filament\Resources\Resource;
 
 class TeamMemberResource extends Resource
 {
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static ?string $model = TeamMember::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
