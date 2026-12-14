@@ -1,41 +1,120 @@
 @if ((bool) data_get(\App\Support\Site::content(), 'chatbot.enabled', false))
-    <div x-data="siteChatbot()" class="fixed right-4 bottom-4 z-[70] sm:right-6 sm:bottom-6">
-        <section x-show="open" x-cloak x-transition class="mb-3 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#dbe6e9] bg-white shadow-[0_24px_70px_-24px_rgba(6,35,52,.35)]" aria-label="{{ __('Ask the website') }}">
-            <header class="bg-navy px-5 py-4 text-white">
-                <div class="flex items-center justify-between gap-4">
-                    <div><p class="font-serif text-base font-semibold">{{ __('Ask UNESCO Zimbabwe') }}</p><p class="mt-1 text-xs text-white/70">{{ __('Answers from this website') }}</p></div>
-                    <button type="button" @click="open=false" class="rounded-full p-2 text-white/75 hover:bg-white/10 hover:text-white" aria-label="{{ __('Close chat') }}">✕</button>
+    <div x-data="siteChatbot()" @keydown.escape="if (open) { $event.stopPropagation(); closeChat() }" class="site-chat">
+        <section id="website-chat" x-show="open" x-cloak x-transition.opacity class="site-chat-panel" aria-labelledby="website-chat-heading">
+            <header class="site-chat-header">
+                <span class="site-chat-mark"><x-ico name="communication" class="h-5 w-5" aria-hidden="true" /></span>
+                <div>
+                    <h2 id="website-chat-heading">{{ __('Ask UNESCO Zimbabwe') }}</h2>
+                    <p>{{ __('Answers from this website') }}</p>
                 </div>
+                <button type="button" x-ref="close" @click="closeChat()" class="site-chat-close" aria-label="{{ __('Close chat') }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-5 w-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+                </button>
             </header>
-            <div class="max-h-80 space-y-4 overflow-y-auto bg-[#faf9f6] p-4" aria-live="polite">
-                <p class="max-w-[90%] rounded-xl rounded-tl-sm bg-white p-3 text-sm leading-relaxed text-slate-700 shadow-sm">{{ __('Hello. Ask me about programmes, UNESCO initiatives, notices, or information published on this website.') }}</p>
-                <template x-for="(message,index) in messages" :key="index">
-                    <div class="ml-auto max-w-[92%] rounded-xl rounded-tr-sm bg-sky-100 p-3 text-sm leading-relaxed text-slate-800" x-text="message"></div>
-                </template>
-                <template x-if="answer">
-                    <div class="max-w-[95%] rounded-xl rounded-tl-sm bg-white p-3 text-sm leading-relaxed text-slate-700 shadow-sm">
-                        <p x-text="answer.answer"></p>
-                        <div class="mt-3 border-t border-gray-100 pt-2">
-                        <template x-for="(source,index) in answer.sources" :key="index">
-                            <div class="mb-3 last:mb-0"><p x-text="source.excerpt"></p><a :href="source.url" class="mt-1 inline-block font-semibold text-primary underline" x-text="@js(__('Read: ')) + source.title"></a></div>
+
+            <div class="site-chat-log" x-ref="log" role="log" aria-label="{{ __('Chat conversation') }}">
+                <p class="site-chat-bubble">{{ __('Hello. Ask me about programmes, UNESCO initiatives, notices, or information published on this website.') }}</p>
+                <div class="site-chat-prompts" x-show="!messages.length">
+                    @foreach ([__('Education programmes'), __('World Heritage'), __('Public notices')] as $prompt)
+                        <button type="button" @click="ask(@js($prompt))">{{ $prompt }} <span aria-hidden="true">↗</span></button>
+                    @endforeach
+                </div>
+                <template x-for="(message, index) in messages" :key="index">
+                    <div class="site-chat-turn">
+                        <p class="site-chat-bubble site-chat-question" x-text="message.question"></p>
+                        <p class="site-chat-bubble site-chat-progress" x-show="message.pending">{{ __('Searching the website…') }}</p>
+                        <template x-if="message.answer">
+                            <div class="site-chat-bubble">
+                                <p x-text="message.answer.answer"></p>
+                                <div class="site-chat-sources" x-show="message.answer.sources?.length">
+                                    <p>{{ __('Sources') }}</p>
+                                    <template x-for="(source, sourceIndex) in message.answer.sources" :key="sourceIndex">
+                                        <div class="site-chat-source">
+                                            <a :href="source.url"><span x-text="source.title"></span><span aria-hidden="true">↗</span></a>
+                                            <p x-text="source.excerpt"></p>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
                         </template>
-                        </div>
+                        <p class="site-chat-bubble site-chat-error" x-show="message.error" x-text="message.error" role="alert"></p>
+                        <p class="site-chat-bubble" x-show="message.noAnswer">{{ __('I couldn’t find an answer in the website content. Please try another question or contact the Secretariat.') }}</p>
                     </div>
                 </template>
-                <p x-show="error" x-text="error" role="alert" class="rounded-xl bg-white p-3 text-sm text-red-700"></p>
-                <p x-show="noAnswer" class="max-w-[95%] rounded-xl rounded-tl-sm bg-white p-3 text-sm leading-relaxed text-slate-700 shadow-sm">{{ __('I couldn’t find an answer in the website content. Please try another question or contact the Secretariat.') }}</p>
             </div>
-            <form @submit.prevent="ask" class="flex gap-2 border-t border-gray-100 p-3">
+
+            <form @submit.prevent="ask(question)" class="site-chat-form">
                 <label for="website-question" class="sr-only">{{ __('Your question') }}</label>
-                <input id="website-question" x-model="question" minlength="2" maxlength="500" required placeholder="{{ __('Ask a question…') }}" class="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-primary focus:outline-none">
-                <button type="submit" :disabled="loading" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60" x-text="loading ? '…' : @js(__('Ask'))"></button>
+                <input id="website-question" type="text" x-model="question" minlength="2" maxlength="500" required autocomplete="off" placeholder="{{ __('Ask a question…') }}">
+                <button type="submit" :disabled="loading || question.trim().length < 2" aria-label="{{ __('Ask') }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                </button>
             </form>
         </section>
-        <button type="button" @click="open=!open" :aria-expanded="open" aria-label="{{ __('Ask the website') }}" class="ml-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg ring-4 ring-white/80 transition hover:scale-105 hover:bg-navy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-7 6 2.2-3H17a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1"/></svg>
+
+        <button type="button" x-ref="launcher" x-show="!open" @click="openChat()" :aria-expanded="open" aria-controls="website-chat" class="site-chat-launcher">
+            <x-ico name="communication" class="h-5 w-5" aria-hidden="true" />
+            {{ __('Ask the website') }}
         </button>
     </div>
     <script>
-        function siteChatbot(){return {open:false,question:'',messages:[],answer:null,noAnswer:false,error:null,loading:false,async ask(){const question=this.question.trim();if(!question||this.loading)return;this.messages.push(question);this.question='';this.answer=null;this.noAnswer=false;this.error=null;this.loading=true;try{const response=await fetch(@js(route('chatbot.ask',['language'=>app()->getLocale()])),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name=csrf-token]').content},body:JSON.stringify({question})});if(!response.ok)throw new Error(response.status===429?@js(__('Please wait a moment before asking another question.')):@js(__('The assistant is temporarily unavailable. Please try again or contact the Secretariat.')));const payload=await response.json();this.answer=payload.result;this.noAnswer=!payload.result;}catch(error){this.error=error.message || @js(__('The assistant is temporarily unavailable. Please try again.'));}finally{this.loading=false;}}}}
+        function siteChatbot() {
+            return {
+                open: false,
+                question: '',
+                messages: [],
+                loading: false,
+                openChat() {
+                    this.open = true;
+                    this.$nextTick(() => this.$refs.close.focus());
+                },
+                closeChat() {
+                    this.open = false;
+                    this.$nextTick(() => this.$refs.launcher.focus());
+                },
+                scrollToLatest() {
+                    this.$nextTick(() => {
+                        this.$refs.log.scrollTop = this.$refs.log.scrollHeight;
+                    });
+                },
+                async ask(value) {
+                    const question = value.trim();
+                    if (question.length < 2 || this.loading) return;
+
+                    const index = this.messages.length;
+                    this.messages.push({ question, pending: true, answer: null, noAnswer: false, error: null });
+                    this.question = '';
+                    this.loading = true;
+                    this.scrollToLatest();
+
+                    const unavailable = @js(__('The assistant is temporarily unavailable. Please try again or contact the Secretariat.'));
+                    try {
+                        const response = await fetch(@js(route('chatbot.ask', ['language' => app()->getLocale()])), {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            },
+                            body: JSON.stringify({ question }),
+                        });
+                        if (response.status === 429) {
+                            this.messages[index].error = @js(__('Please wait a moment before asking another question.'));
+                            return;
+                        }
+                        if (!response.ok) throw new Error(unavailable);
+                        const { result } = await response.json();
+                        this.messages[index].answer = result;
+                        this.messages[index].noAnswer = !result;
+                    } catch {
+                        this.messages[index].error = unavailable;
+                    } finally {
+                        this.messages[index].pending = false;
+                        this.loading = false;
+                        this.scrollToLatest();
+                    }
+                },
+            };
+        }
     </script>
 @endif
