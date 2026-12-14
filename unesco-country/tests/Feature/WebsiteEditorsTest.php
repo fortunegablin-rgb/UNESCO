@@ -86,10 +86,12 @@ class WebsiteEditorsTest extends TestCase
         $editor = Livewire::test(NoticesEditor::class);
         $key = array_key_first($editor->get('data.items'));
         $editor->set('data.items.'.$key.'.published', false)->assertHasNoErrors();
-        $this->get('/en')->assertDontSee('Community notice');
+        $this->get('/en')->assertSee('There are no notices at present.')->assertDontSee('Community notice');
         $editor->set('data.items.'.$key.'.published', true)->assertHasNoErrors();
         $this->get('/en')->assertSee('Community notice');
+        $olderTab = Livewire::test(NoticesEditor::class);
         $editor->set('data.notice_enabled', false);
+        $olderTab->call('save')->assertHasNoFormErrors();
         $this->assertFalse(Site::content()['home']['notice_enabled']);
         $this->get('/en')->assertDontSee('class="hero-bulletin"', false)->assertSee('Community notice');
         $editor->set('data.notice_enabled', true);

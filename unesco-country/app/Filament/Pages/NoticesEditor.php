@@ -111,9 +111,6 @@ class NoticesEditor extends WebsiteEditor
 
             return $item;
         })->values()->all();
-        foreach (['ticker_enabled', 'notice_enabled'] as $key) {
-            $overrides['home'][$key] = (bool) $data[$key];
-        }
         $overrides['home']['ticker_label'] = $data['ticker_label'];
         $overrides['home']['ticker_speed'] = (int) $data['speed'];
         Site::saveContentOverrides($overrides, $this->locale);
@@ -126,6 +123,6 @@ class NoticesEditor extends WebsiteEditor
 
     public function previewUrl(): string
     {
-        return url('/'.$this->locale.'/notices');
+        return url('/'.$this->locale);
     }
 }

@@ -105,10 +105,13 @@
                     @endif
                 </div>
 
-                @if (($content['home']['notice_enabled'] ?? true) && ! empty($notices['items']))
+                @if ($content['home']['notice_enabled'] ?? true)
                     <div class="lg:col-span-5">
                         <aside class="hero-bulletin" aria-labelledby="hero-notice-heading">
                             <header><h2 id="hero-notice-heading">{{ $notices['heading'] ?? __('Notices') }}</h2><a href="{{ zim_url('notices.index') }}">{{ __('All notices') }} <span aria-hidden="true">→</span></a></header>
+                            @if (empty($notices['items']))
+                                <p class="px-6 py-4 text-sm">{{ __('There are no notices at present.') }}</p>
+                            @else
                             <ol>
                                 @foreach (array_slice($notices['items'], 0, 2) as $notice)
                                     <li>
@@ -119,6 +122,7 @@
                                     </li>
                                 @endforeach
                             </ol>
+                            @endif
                             <footer>{{ __('Official notices') }}</footer>
                         </aside>
                     </div>
