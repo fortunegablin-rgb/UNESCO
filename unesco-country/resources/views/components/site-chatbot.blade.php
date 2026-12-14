@@ -4,8 +4,8 @@
             <header class="site-chat-header">
                 <span class="site-chat-mark"><x-ico name="communication" class="h-5 w-5" aria-hidden="true" /></span>
                 <div>
-                    <h2 id="website-chat-heading">{{ __('Ask UNESCO Zimbabwe') }}</h2>
-                    <p>{{ __('Answers from this website') }}</p>
+                    <h2 id="website-chat-heading">{{ __('Ask ZIMNATCOM') }}</h2>
+                    <p>{{ __('Answers from the ZIMNATCOM website') }}</p>
                 </div>
                 <button type="button" x-ref="close" @click="closeChat()" class="site-chat-close" aria-label="{{ __('Close chat') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-5 w-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
@@ -54,7 +54,7 @@
 
         <button type="button" x-ref="launcher" x-show="!open" @click="openChat()" :aria-expanded="open" aria-controls="website-chat" class="site-chat-launcher">
             <x-ico name="communication" class="h-5 w-5" aria-hidden="true" />
-            {{ __('Ask the website') }}
+            {{ __('Ask ZIMNATCOM') }}
         </button>
     </div>
     <script>
