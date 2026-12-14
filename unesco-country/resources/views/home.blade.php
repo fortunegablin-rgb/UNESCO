@@ -128,10 +128,6 @@
                         <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">{{ $content['home']['hero']['lead'] }}</p>
                     @endif
 
-                    <div class="mt-6 flex items-center gap-4" aria-hidden="true">
-                        <span class="h-[2px] w-16 bg-gradient-to-r from-copper to-amber"></span>
-                        <span class="h-1 w-1 rotate-45 bg-amber"></span>
-                    </div>
                     @if (! empty($content['home']['hero']['supporting']))
                         <p class="mt-5 max-w-lg text-sm font-medium text-amber-soft">{{ $content['home']['hero']['supporting'] }}</p>
                     @endif
