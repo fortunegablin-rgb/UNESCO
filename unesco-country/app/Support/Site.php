@@ -351,7 +351,7 @@ class Site
             [
                 'label' => __('messages.nav.news_events'),
                 'href' => self::href(['name' => 'news.index']),
-                'secondary' => true,
+                'active_prefixes' => ['news.', 'events.'],
                 'children' => [
                     ['label' => __('messages.nav.news'), 'description' => 'Updates from the Commission and UNESCO programmes.', 'href' => self::href(['name' => 'news.index'])],
                     ['label' => __('messages.nav.events'), 'description' => 'Meetings, workshops, conferences and UNESCO international days.', 'href' => self::href(['name' => 'events.index'])],

@@ -33,6 +33,13 @@ return [
         'blurb' => 'The Zimbabwe National Commission for UNESCO facilitates Zimbabwe\'s engagement with UNESCO across education, sciences, social and human sciences, culture, and communication and information.',
     ],
 
+    // Official UNESCO Regional Office for Southern Africa accounts in UNESCO DataHub.
+    'regional_social' => [
+        'facebook' => 'https://www.facebook.com/unescoROSA',
+        'x' => 'https://twitter.com/unescoROSA',
+        'youtube' => 'https://www.youtube.com/channel/UCJN3jAOFbVb-m4gvLrwkc_g',
+    ],
+
     /* =====================================================================
        Contact — only confirmed details are rendered.
        'email' and 'phone' are null until published by the Secretariat.

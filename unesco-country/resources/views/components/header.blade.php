@@ -1,14 +1,12 @@
 @php
     use App\Support\Site;
 
-    $org = Site::content()['org'];
     $nav = Site::navigation();
     $currentLanguage = app()->getLocale();
 
-    // UNESCO in Zimbabwe and News & Events live in the utility strip as
-    // secondary navigation; the pill row carries the primary six.
     $primaryNav = array_values(array_filter($nav, fn ($item) => empty($item['secondary'])));
-    $secondaryNav = array_values(array_filter($nav, fn ($item) => ! empty($item['secondary'])));
+    $heritageLink = route('heritage.index', ['language' => $currentLanguage]);
+    $socialLinks = config('zimnatcom.regional_social', []);
 
     $currentRoute = request()->route();
     $routeName = $currentRoute?->getName();
@@ -21,6 +19,10 @@
 
 
     $isActive = function (array $item) use ($routeName, $currentLanguage) {
+        if (isset($item['active_prefixes'])) {
+            return \Illuminate\Support\Str::startsWith($routeName ?? '', $item['active_prefixes']);
+        }
+
         $href = $item['href'] ?? '';
         if ($href && $href !== '#' && str_starts_with(request()->url(), $href) && $href !== url('/' . $currentLanguage)) {
             return true;
@@ -74,14 +76,28 @@
     <header class="sticky top-0 z-50 bg-sky transition-colors duration-300"
             :data-scrolled="scrolled ? 'true' : 'false'">
         <div class="shell">
-            <div class="masthead-pad pt-4 pb-3 transition-all duration-500 md:pt-6">
+            <div class="hidden items-center justify-end gap-3 pt-2 text-xs font-semibold text-navy lg:flex">
+                <a href="{{ $heritageLink }}" class="focus-ring rounded-md px-2 py-1.5 hover:underline">{{ __('messages.nav.unesco_in_zimbabwe') }}</a>
+                <a href="{{ route('search', ['language' => $currentLanguage]) }}" class="focus-ring rounded-md p-1.5 hover:bg-white/60" aria-label="{{ __('messages.ui.search_website') }}" title="{{ __('messages.ui.search_website') }}">
+                    <x-ico name="search" class="size-4" />
+                </a>
+                <div class="flex items-center gap-1 border-s border-primary/20 ps-3" aria-label="{{ __('Language') }}">
+                    @foreach (['en' => 'EN', 'fr' => 'FR'] as $locale => $label)
+                        <a href="{{ $switchLanguageUrl($locale) }}" hreflang="{{ $locale }}" lang="{{ $locale }}"
+                           @if ($currentLanguage === $locale) aria-current="true" @endif
+                           class="focus-ring rounded-md px-2 py-1.5 hover:bg-white/60 aria-current:bg-white/80">{{ $label }}</a>
+                    @endforeach
+                </div>
+                @include('components.header-social', ['class' => 'border-s border-primary/20 ps-3'])
+            </div>
+            <div class="masthead-pad pt-4 pb-3 transition-all duration-500 md:pt-6 lg:pt-2">
 
               <div class="flex items-center gap-3">
 
                 {{-- National flag, small, in the corner between the top of the
                      page and the banner — clear of the rounded shell. Fades out
                      once the masthead is pinned so only the pill remains. --}}
-                <span data-flag-tile class="relative hidden h-11 w-20 shrink-0 transition-opacity duration-300 sm:block"
+                <span data-flag-tile class="relative hidden h-11 w-20 shrink-0 transition-opacity duration-300 sm:block lg:hidden xl:block"
                       :class="scrolled ? 'opacity-0' : 'opacity-100'">
                     {{-- No frame: the clip is multiplied into the band and its
                          edges are masked away, so the flag blooms out of the
@@ -104,8 +120,8 @@
                         <img src="{{ \App\Support\Site::image('Logo_UNESCO_2021_blue.webp') }}"
                              alt="UNESCO"
                              class="h-8 w-auto shrink-0 lg:h-9" width="3840" height="960" loading="eager">
-                        <span class="hidden h-8 w-px bg-border xl:block" aria-hidden="true"></span>
-                        <span class="hidden flex-col leading-[1.1] xl:flex">
+                        <span class="hidden h-8 w-px bg-border 2xl:block" aria-hidden="true"></span>
+                        <span class="hidden flex-col leading-[1.1] 2xl:flex">
                             <span class="text-[11px] font-bold tracking-[0.1em] text-unesco-deep uppercase lg:text-[12px]">
                                 {{ __('Zimbabwe National Commission') }}
                             </span>
@@ -117,8 +133,7 @@
 
                     {{-- Desktop nav — pill track --}}
                     <div class="hidden min-w-0 lg:block">
-                        <div class="flex items-center gap-0 rounded-full bg-sky-deeper p-0.5 ring-1 ring-primary/20"
->
+                        <div class="flex items-center gap-0 rounded-full bg-sky-deeper p-0.5 ring-1 ring-primary/20">
                             @foreach ($primaryNav as $i => $item)
                                 @php
                                     $active = $isActive($item);
@@ -135,7 +150,7 @@
                                                 :aria-expanded="open === {{ $i }} ? 'true' : 'false'"
                                                 aria-haspopup="true"
                                                 aria-controls="menu-panel-{{ $i }}"
-                                                class="focus-ring flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-semibold transition-all hover:bg-background hover:text-primary hover:shadow-xs {{ $active ? 'bg-background text-primary shadow-xs ring-1 ring-primary/20' : 'text-navy' }}">
+                                                class="focus-ring flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] xl:px-3 xl:text-sm font-semibold transition-all hover:bg-background hover:text-primary hover:shadow-xs {{ $active ? 'bg-background text-primary shadow-xs ring-1 ring-primary/20' : 'text-navy' }}">
                                             {{ __($item['label']) }}
                                             <svg class="h-3 w-3 transition-transform duration-200" :class="open === {{ $i }} && 'rotate-180'"
                                                  fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
@@ -173,7 +188,7 @@
                                     @else
                                         <a href="{{ $item['href'] }}"
                                            @if ($active) aria-current="page" @endif
-                                           class="focus-ring flex rounded-full px-3 py-2 text-[14px] font-semibold transition-all hover:bg-background hover:text-primary hover:shadow-xs {{ $active ? 'bg-background text-primary shadow-xs ring-1 ring-primary/20' : 'text-navy' }}">
+                                           class="focus-ring flex whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] xl:px-3 xl:text-sm font-semibold transition-all hover:bg-background hover:text-primary hover:shadow-xs {{ $active ? 'bg-background text-primary shadow-xs ring-1 ring-primary/20' : 'text-navy' }}">
                                             {{ __($item['label']) }}
                                         </a>
                                     @endif
@@ -183,18 +198,7 @@
                         </div>
                     </div>
 
-                    {{-- Actions --}}
-                    <div class="relative z-[60] flex shrink-0 items-center gap-2">
-
-                        {{-- shadcnspace pill CTA with rotating arrow badge --}}
-                        <a href="{{ route('contact', ['language' => $currentLanguage]) }}"
-                           class="focus-ring group hidden items-center gap-2.5 rounded-full border-0 bg-primary py-1 pr-1 pl-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 2xl:inline-flex">
-                            {{ __('messages.nav.contact') }}
-                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-background transition-transform duration-300 ease-in-out group-hover:rotate-45">
-                                <x-ico name="arrow-up-right" class="h-4 w-4 text-foreground" />
-                            </span>
-                        </a>
-
+                    <div class="relative z-[60] shrink-0 lg:hidden">
                         {{-- Overflow menu — compact dropdown, not a full-height drawer --}}
                         <div class="relative" @click.outside="mobileOpen = false">
                             <button type="button"
@@ -285,6 +289,7 @@
                                         @endforeach
                                     </div>
                                 </div>
+                                @include('components.header-social', ['class' => 'border-t border-border px-3 pt-2'])
                                 <div class="mt-2 border-t border-border pt-2">
                                     <x-button href="{{ route('contact', ['language' => $currentLanguage]) }}" size="sm" icon-trailing="arrow-right" class="w-full">
                                         {{ __('messages.ui.contact_secretariat') }}
