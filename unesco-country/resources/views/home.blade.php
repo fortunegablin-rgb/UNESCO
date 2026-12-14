@@ -79,10 +79,12 @@
         <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-copper/70 to-transparent" aria-hidden="true"></div>
 
         @if ($content['home']['notice_enabled'] ?? true)
-            <div class="shell relative pt-5 sm:pt-7">
+            <div @class(['shell relative pt-5 sm:pt-7', 'hero-notice-active' => ! empty($notices['items'])])>
                 <aside class="hero-bulletin" aria-labelledby="hero-notice-heading">
                     <header>
-                        <h2 id="hero-notice-heading">{{ $notices['heading'] ?? __('Notices') }}</h2>
+                        <h2 id="hero-notice-heading">
+                            {{ empty($notices['items']) ? ($notices['heading'] ?? __('Notices')) : __('Important Notice') }}
+                        </h2>
                         <a href="{{ zim_url('notices.index') }}">{{ __('All notices') }} <span aria-hidden="true">→</span></a>
                     </header>
                     @if (empty($notices['items']))

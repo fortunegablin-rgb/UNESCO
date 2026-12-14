@@ -1119,6 +1119,26 @@ header[data-scrolled="true"] .masthead-rule {
 }
 .hero-bulletin header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; }
 .hero-bulletin header h2 { margin: 0; color: #784609; font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.hero-notice-active .hero-bulletin {
+    border-inline-start-color: #398867;
+    box-shadow: 0 0 20px rgb(93 207 145 / 38%), 0 10px 28px rgb(15 26 39 / 24%);
+}
+.hero-notice-active .hero-bulletin header h2 {
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #e0f2e7;
+    color: #17563a;
+    font-size: .8125rem;
+    letter-spacing: .07em;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-notice-active .hero-bulletin { animation: hero-notice-glow 1.8s ease-in-out 2; }
+}
+@keyframes hero-notice-glow {
+    50% {
+        box-shadow: 0 0 30px rgb(93 207 145 / 65%), 0 10px 28px rgb(15 26 39 / 24%);
+    }
+}
 .hero-bulletin header > a { font-size: .875rem; font-weight: 650; color: #18506b; text-decoration: underline; text-underline-offset: 3px; }
 .hero-bulletin ol { margin: 10px 0 0; padding: 0; list-style: none; }
 .hero-bulletin li + li { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e0d5c3; }
