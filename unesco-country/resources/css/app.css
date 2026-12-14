@@ -1108,18 +1108,27 @@ header[data-scrolled="true"] .masthead-rule {
 }
 
 /* Notice board: an editorial register on the opening photograph. */
-.hero-bulletin { background: #fafaf7; color: #1d303b; border: 1px solid #d9dedc; border-top: 3px solid #274a59; border-radius: 3px; }
-.hero-bulletin header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 20px 24px 15px; border-bottom: 1px solid #dce0dc; }
-.hero-bulletin header h2 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
-.hero-bulletin header > a { font-size: 11px; color: #46616c; white-space: nowrap; }
-.hero-bulletin ol { margin: 0; padding: 0 24px; list-style: none; }
-.hero-bulletin li { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 17px; padding: 20px 0; border-bottom: 1px solid #dce0dc; }
-.hero-bulletin li:last-child { border-bottom: 0; }
-.hero-bulletin time, .hero-notice-date { padding-top: 3px; font-size: 11px; line-height: 1.5; color: #67746e; font-weight: 500; }
-.hero-bulletin h3 { margin: 0; font-family: var(--font-serif, Georgia, serif); font-size: 19px; line-height: 1.27; font-weight: 600; letter-spacing: -.012em; }
-.hero-bulletin h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.hero-bulletin li p { margin: 9px 0 0; color: #56645f; font-size: 12px; line-height: 1.6; }
-.hero-bulletin footer { padding: 11px 24px; border-top: 1px solid #dce0dc; color: #728079; font-size: 10px; letter-spacing: .035em; }
+.hero-bulletin {
+    max-width: 48rem;
+    background: #fffaf0;
+    color: #142c3a;
+    border-inline-start: 5px solid #d89c43;
+    border-radius: 4px;
+    padding: clamp(14px, 2.2vw, 24px);
+    box-shadow: 0 10px 28px rgb(15 26 39 / 24%);
+}
+.hero-bulletin header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; }
+.hero-bulletin header h2 { margin: 0; color: #784609; font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.hero-bulletin header > a { font-size: .875rem; font-weight: 650; color: #18506b; text-decoration: underline; text-underline-offset: 3px; }
+.hero-bulletin ol { margin: 10px 0 0; padding: 0; list-style: none; }
+.hero-bulletin li + li { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e0d5c3; }
+.hero-bulletin h3 { margin: 0; font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.18; font-weight: 700; overflow-wrap: anywhere; }
+.hero-bulletin li + li h3 { font-size: clamp(1.125rem, 2vw, 1.4rem); }
+.hero-bulletin h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-bulletin a:focus-visible { outline: 2px solid #18506b; outline-offset: 4px; }
+.hero-bulletin time, .hero-bulletin p { display: block; margin: 6px 0 0; color: #46565b; font-size: .875rem; line-height: 1.5; }
+.hero-bulletin time { font-weight: 650; }
+.hero-bulletin .hero-bulletin-empty { margin-top: 8px; }
 .homepage-news-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; margin-top: 36px; }
 .homepage-news-item img { aspect-ratio: 16/10; object-fit: cover; width: 100%; margin-bottom: 16px; }
 .homepage-news-item time { color: #64736e; font-size: 11px; }
@@ -1135,4 +1144,4 @@ header[data-scrolled="true"] .masthead-rule {
 .site-advertisement-copy h2 { font-family: var(--font-serif, Georgia, serif); font-size: 27px; color: #173c4c; line-height: 1.15; }
 .site-advertisement-copy > p:not(.site-advertisement-label) { font-size: 14px; line-height: 1.6; margin-top: 12px; color: #586863; }
 .site-advertisement-link { display: inline-block; margin-top: 17px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 700px) { .homepage-news-grid { grid-template-columns: 1fr; } .site-advertisement { flex-direction: column; } .site-advertisement-image { width: 100%; } .site-advertisement-copy { padding: 22px; } .hero-bulletin header { padding: 17px 20px; } .hero-bulletin ol { padding: 0 20px; } }
+@media (max-width: 700px) { .homepage-news-grid { grid-template-columns: 1fr; } .site-advertisement { flex-direction: column; } .site-advertisement-image { width: 100%; } .site-advertisement-copy { padding: 22px; } }

@@ -78,10 +78,40 @@
         {{-- Brass hairline across the crown --}}
         <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-copper/70 to-transparent" aria-hidden="true"></div>
 
-        <div class="shell relative flex min-h-[540px] flex-col justify-end pt-28 md:min-h-[620px] lg:min-h-[700px]">
+        @if ($content['home']['notice_enabled'] ?? true)
+            <div class="shell relative pt-5 sm:pt-7">
+                <aside class="hero-bulletin" aria-labelledby="hero-notice-heading">
+                    <header>
+                        <h2 id="hero-notice-heading">{{ $notices['heading'] ?? __('Notices') }}</h2>
+                        <a href="{{ zim_url('notices.index') }}">{{ __('All notices') }} <span aria-hidden="true">→</span></a>
+                    </header>
+                    @if (empty($notices['items']))
+                        <p class="hero-bulletin-empty">{{ __('There are no notices at present.') }}</p>
+                    @else
+                        <ol>
+                            @foreach (array_slice($notices['items'], 0, 2) as $notice)
+                                <li>
+                                    <h3>
+                                        <a href="{{ ($notice['url'] ?? null) ?: (zim_url('notices.index').'#'.\App\Support\WebsiteCms::noticeAnchor($notice)) }}">{{ $notice['title'] }}</a>
+                                    </h3>
+                                    @if (! empty($notice['date']))
+                                        <time datetime="{{ $notice['date'] }}">{{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M') }}</time>
+                                    @endif
+                                    @if ($loop->first && ! empty($notice['body']))
+                                        <p>{{ \Illuminate\Support\Str::limit($notice['body'], 115) }}</p>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ol>
+                    @endif
+                </aside>
+            </div>
+        @endif
+
+        <div class="shell relative flex flex-col justify-end {{ ($content['home']['notice_enabled'] ?? true) ? 'min-h-[410px] pt-12 md:min-h-[475px]' : 'min-h-[540px] pt-28 md:min-h-[620px] lg:min-h-[700px]' }}">
             <div class="grid items-end gap-10 pb-12 md:pb-16 lg:grid-cols-12 lg:gap-14">
 
-                {{-- Left: editable hero copy --}}
+                {{-- Editable hero copy --}}
                 <div class="lg:col-span-7">
                     @if (! empty($content['home']['hero']['eyebrow']))
                         <p class="eyebrow text-amber-soft">{{ $content['home']['hero']['eyebrow'] }}</p>
@@ -104,29 +134,6 @@
                         <p class="mt-5 max-w-lg text-sm font-medium text-amber-soft">{{ $content['home']['hero']['supporting'] }}</p>
                     @endif
                 </div>
-
-                @if ($content['home']['notice_enabled'] ?? true)
-                    <div class="lg:col-span-5">
-                        <aside class="hero-bulletin" aria-labelledby="hero-notice-heading">
-                            <header><h2 id="hero-notice-heading">{{ $notices['heading'] ?? __('Notices') }}</h2><a href="{{ zim_url('notices.index') }}">{{ __('All notices') }} <span aria-hidden="true">→</span></a></header>
-                            @if (empty($notices['items']))
-                                <p class="px-6 py-4 text-sm">{{ __('There are no notices at present.') }}</p>
-                            @else
-                            <ol>
-                                @foreach (array_slice($notices['items'], 0, 2) as $notice)
-                                    <li>
-                                        @if (! empty($notice['date']))<time datetime="{{ $notice['date'] }}">{{ \Illuminate\Support\Carbon::parse($notice['date'])->locale(app()->getLocale())->translatedFormat('j M') }}</time>@else<span class="hero-notice-date">{{ __('Notice') }}</span>@endif
-                                        <div><h3><a href="{{ ($notice['url'] ?? null) ?: (zim_url('notices.index').'#'.\App\Support\WebsiteCms::noticeAnchor($notice)) }}">{{ $notice['title'] }}</a></h3>
-                                            @if ($loop->first && ! empty($notice['body']))<p>{{ \Illuminate\Support\Str::limit($notice['body'], 115) }}</p>@endif
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ol>
-                            @endif
-                            <footer>{{ __('Official notices') }}</footer>
-                        </aside>
-                    </div>
-                @endif
             </div>
 
             {{-- Showreel controls --}}
